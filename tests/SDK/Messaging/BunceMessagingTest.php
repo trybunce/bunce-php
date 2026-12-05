@@ -96,4 +96,17 @@ final class BunceMessagingTest extends TestCase
         self::assertFalse($bunce->V1->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 't1']));
     }
 
+    public function testGetTemplateRejectsUnsafeIds(): void
+    {
+        foreach (['', 'a/b'] as $id) {
+            $bunce = $this->bunce([]);
+            try {
+                $bunce->V1->Messaging->getTemplate($id);
+                self::fail('Unsafe template ID must be rejected.');
+            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+                self::assertSame([], $this->requests());
+            }
+        }
+    }
+
 }

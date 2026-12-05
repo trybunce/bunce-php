@@ -15,4 +15,13 @@ final class SegmentsLiveTest extends LiveTestCase
 
         self::assertGreaterThanOrEqual(0, count($segments));
     }
+
+    public function testGetReturnsTheFirstListedSegment(): void
+    {
+        $id = $this->firstId($this->bunce->V1->Segments->list(), 'id');
+
+        $segment = $this->bunce->V1->Segments->get($id);
+
+        self::assertArrayHasKey('id', $segment);
+    }
 }

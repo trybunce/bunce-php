@@ -174,4 +174,16 @@ final class BunceApiExceptionTest extends TestCase
         self::assertSame([], $exception->getErrors());
         self::assertSame(['message' => 'Method Not Allowed'], $exception->getResponseBody());
     }
+
+    public function testReadsErrorsFromTheBulkCreateErrorEnvelope(): void
+    {
+        $exception = BunceApiException::fromResponse($this->jsonResponse([
+            'status' => false,
+            'message' => 'Invalid customers',
+            'errors' => ['customers.0.email is invalid'],
+        ], 422));
+
+        self::assertSame('Invalid customers', $exception->getMessage());
+        self::assertSame(['customers.0.email is invalid'], $exception->getErrors());
+    }
 }

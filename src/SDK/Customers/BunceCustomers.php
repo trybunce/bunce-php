@@ -101,7 +101,7 @@ class BunceCustomers
     }
 
     /**
-     * @param  array<string, mixed>  $device
+     * @param  array{current_device_token: string, device_type?: ?string, device_token?: ?string}  $device
      * @return array<string, mixed>
      */
     public function updateDevice(string $customerId, array $device): array

@@ -123,6 +123,14 @@ Fetch customer devices.
 $result = $bunce->V1->Customers->getDevices('0000');
 ```
 
+#### updateDevice()
+
+Update a device by its current token.
+
+```php
+$result = $bunce->V1->Customers->updateDevice('0000', ['current_device_token' => 'old-token', 'device_token' => 'new-token']);
+```
+
 ### Events
 
 Create and trigger events.

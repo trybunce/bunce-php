@@ -335,13 +335,18 @@ class BunceClient
     /**
      * @param array<mixed> $options
      */
-    private static function readSecretKey(array $options): string
+    private static function readSecretKey(#[\SensitiveParameter] array $options): string
     {
         $authentication = $options['authentication'] ?? null;
         $secretKey = is_array($authentication) ? ($authentication['secretKey'] ?? null) : null;
 
         if (! is_string($secretKey) || trim($secretKey) === '') {
             throw new BunceConfigurationException('The Bunce client was created without a secret key.');
+        }
+
+        // Guzzle rejects a header value with CR, LF or other control characters and its exception trace holds the key.
+        if (preg_match('/[\x00-\x1F\x7F]/', $secretKey) === 1) {
+            throw new BunceConfigurationException('The Bunce secret key must not contain control characters.');
         }
 
         return $secretKey;

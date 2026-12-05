@@ -62,6 +62,28 @@ final class BunceClientTest extends TestCase
         self::clientFromInvalidOptions($options);
     }
 
+    public function testRejectsSecretKeysWithControlCharacters(): void
+    {
+        // Built here, not in a data provider: provider data and test arguments would show up in the trace.
+        $secretKeys = [self::SECRET_KEY . "\n", "sk\rx", self::SECRET_KEY . "\0", "sk_test\tsecret", self::SECRET_KEY . "\x7F"];
+        $previous = ini_set('zend.exception_ignore_args', '0');
+
+        try {
+            foreach ($secretKeys as $secretKey) {
+                try {
+                    new BunceClient(['authentication' => ['secretKey' => $secretKey]]);
+                    self::fail('Expected a BunceConfigurationException.');
+                } catch (BunceConfigurationException $exception) {
+                    self::assertSame('The Bunce secret key must not contain control characters.', $exception->getMessage());
+                    self::assertStringNotContainsString($secretKey, print_r($exception, true));
+                    self::assertStringNotContainsString('sk_test', print_r($exception, true));
+                }
+            }
+        } finally {
+            ini_set('zend.exception_ignore_args', $previous === false ? '1' : $previous);
+        }
+    }
+
     public function testUsesTheV1ApiByDefault(): void
     {
         self::assertSame('https://api.bunce.so/v1', self::client()->getBaseUrl());

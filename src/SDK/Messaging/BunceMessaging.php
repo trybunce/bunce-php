@@ -75,4 +75,10 @@ class BunceMessaging
         return ($this->client->post('/messaging/transactional/send/push-notification', $notification)['success'] ?? false) === true;
     }
 
+    /** @param array<string, mixed> $message */
+    public function sendWhatsapp(array $message): bool
+    {
+        return ($this->client->post('/messaging/transactional/send/whatsapp', $message)['success'] ?? false) === true;
+    }
+
 }

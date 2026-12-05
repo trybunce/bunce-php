@@ -86,4 +86,14 @@ final class BunceMessagingTest extends TestCase
         self::assertFalse($bunce->V1->Messaging->sendPushNotification(['customer_id' => '1', 'title' => 'Hi', 'provider' => 'firebase']));
     }
 
+    public function testSendWhatsapp(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true]), $this->jsonResponse(['success' => false])]);
+        self::assertTrue($bunce->V1->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 't1']));
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/messaging/transactional/send/whatsapp', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"phone_no":"+2348100000000","whatsapp_template_id":"t1"}', (string) $this->lastRequest()->getBody());
+        self::assertFalse($bunce->V1->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 't1']));
+    }
+
 }

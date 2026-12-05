@@ -44,4 +44,14 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/broadcast/send/whatsapp', (string) $this->lastRequest()->getUri());
         self::assertSame(json_encode($payload, JSON_THROW_ON_ERROR), (string) $this->lastRequest()->getBody());
     }
+    public function testListSendsQueryAndReturnsPage(): void
+    {
+        $data = [['id' => 'broadcast-1', 'subject' => 'News']];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data, 'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next']])]);
+        $result = $bunce->V1->Broadcasts->list(['per_page' => 10, 'cursor' => 'abc']);
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/broadcast?per_page=10&cursor=abc', (string) $this->lastRequest()->getUri());
+        self::assertSame($data, $result->data);
+        self::assertSame('next', $result->nextCursor());
+    }
 }

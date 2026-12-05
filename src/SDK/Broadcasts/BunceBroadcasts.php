@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK\Broadcasts;
 
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce broadcasts API.
@@ -37,5 +38,10 @@ class BunceBroadcasts
     {
         $response = $this->client->post('/broadcast/send/whatsapp', $broadcast);
         return ($response['success'] ?? false) === true;
+    }
+    /** @param array{per_page?: int, cursor?: string} $query */
+    public function list(array $query = []): BuncePaginatedResult
+    {
+        return BuncePaginatedResult::fromResponse($this->client->get('/broadcast', $query));
     }
 }

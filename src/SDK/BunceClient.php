@@ -5,15 +5,21 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
-use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\TransferException;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Bunce;
+use trybunce\Bunce\Exceptions\BunceApiException;
+use trybunce\Bunce\Exceptions\BunceAuthenticationException;
+use trybunce\Bunce\Exceptions\BunceBadRequestException;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
+use trybunce\Bunce\Exceptions\BunceNotFoundException;
+use trybunce\Bunce\Exceptions\BunceRateLimitException;
+use trybunce\Bunce\Exceptions\BunceServerException;
 use trybunce\Bunce\Exceptions\BunceTransportException;
+use trybunce\Bunce\Exceptions\BunceValidationException;
 
 class BunceClient
 {
@@ -142,9 +148,6 @@ class BunceClient
 
         try {
             $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
-        } catch (BadResponseException $exception) {
-            // The 4xx and 5xx status path. Guzzle only throws it while http_errors is on.
-            throw $exception;
         } catch (TransferException $exception) {
             throw self::transportFailure($exception::class, $exception->getMessage(), (int) $exception->getCode());
         }
@@ -153,7 +156,40 @@ class BunceClient
             throw new BunceException('The Bunce API returned an unexpected redirect.');
         }
 
+        $this->throwIfFailed($response);
+
         return self::decode($response);
+    }
+
+    /**
+     * Turns an error response into the matching typed exception.
+     *
+     * Guzzle no longer throws for 4xx and 5xx (`http_errors` is false), so every response that is not a redirect
+     * reaches this method. A 2xx response returns without doing anything. For any other status, pick the exception
+     * class for the status code and `throw $class::fromResponse($response)`:
+     * 400 BunceBadRequestException, 401 BunceAuthenticationException, 404 BunceNotFoundException,
+     * 422 BunceValidationException, 429 BunceRateLimitException, 5xx BunceServerException, and any other
+     * error status (405, 409, ...) the base BunceApiException.
+     */
+    protected function throwIfFailed(ResponseInterface $response): void
+    {
+        $status = $response->getStatusCode();
+
+        if ($status >= 200 && $status < 300) {
+            return;
+        }
+
+        $class = match (true) {
+            $status === 400 => BunceBadRequestException::class,
+            $status === 401 => BunceAuthenticationException::class,
+            $status === 404 => BunceNotFoundException::class,
+            $status === 422 => BunceValidationException::class,
+            $status === 429 => BunceRateLimitException::class,
+            $status >= 500 && $status <= 599 => BunceServerException::class,
+            default => BunceApiException::class,
+        };
+
+        throw $class::fromResponse($response);
     }
 
     /**
@@ -212,6 +248,7 @@ class BunceClient
     private static function guzzleConfig(array $clientOptions): array
     {
         $config = [
+            'http_errors' => false,
             'allow_redirects' => false,
             'timeout' => self::DEFAULT_TIMEOUT,
             'connect_timeout' => self::DEFAULT_CONNECT_TIMEOUT,

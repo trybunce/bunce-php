@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Broadcasts;
 
+use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceBroadcastsTest extends TestCase
@@ -76,5 +77,53 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('2026-11-30', $query['to']);
         self::assertSame($data, $result->data);
         self::assertSame('next', $result->nextCursor());
+    }
+    public function testSendSchedulesSegmentRecipientsForLater(): void
+    {
+        $broadcast = [
+            'subject' => 'News',
+            'message' => 'Hello',
+            'schedule_type' => 'send-later',
+            'schedule_date' => ['schedule_date' => '2026-12-12T09:00:00Z', 'timezone' => 'UTC'],
+            'recipients' => ['type' => 'segment', 'segments' => ['seg-1']],
+        ];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        self::assertTrue($bunce->V1->Broadcasts->sendPushNotification($broadcast));
+        self::assertSame('{"subject":"News","message":"Hello","schedule_type":"send-later","schedule_date":{"schedule_date":"2026-12-12T09:00:00Z","timezone":"UTC"},"recipients":{"type":"segment","segments":["seg-1"]}}', (string) $this->lastRequest()->getBody());
+    }
+
+    public function testSendToAllCustomersDoesNotAddRecipients(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        self::assertTrue($bunce->V1->Broadcasts->sendPushNotification(['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'all_customers' => true]));
+        self::assertSame('{"subject":"News","message":"Hello","schedule_type":"send-now","all_customers":true}', (string) $this->lastRequest()->getBody());
+    }
+
+    public function testGetRejectsUnsafeIdsBeforeSending(): void
+    {
+        foreach (['', ' ', '.', '..', 'a/b'] as $id) {
+            $bunce = $this->bunce([]);
+            try {
+                $bunce->V1->Broadcasts->get($id);
+                self::fail('Expected an invalid broadcast ID to be rejected.');
+            } catch (BunceInvalidArgumentException) {
+                self::assertSame([], $this->requests());
+            }
+        }
+    }
+
+    public function testListsOmitQueryByDefault(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []]), $this->jsonResponse(['success' => true, 'data' => []])]);
+        $bunce->V1->Broadcasts->list();
+        self::assertSame('https://api.bunce.so/v1/broadcast', (string) $this->lastRequest()->getUri());
+        $bunce->V1->Broadcasts->listLogs();
+        self::assertSame('https://api.bunce.so/v1/broadcast/logs', (string) $this->lastRequest()->getUri());
+    }
+
+    public function testSendReturnsFalseWhenSuccessIsAbsent(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['message' => 'not successful'])]);
+        self::assertFalse($bunce->V1->Broadcasts->sendEmail(['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now']));
     }
 }

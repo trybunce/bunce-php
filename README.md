@@ -354,6 +354,13 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
+#### update()
+
+```php
+$result = $bunce->V1->Attributes->update('attribute-id', ['name' => 'Birth date']);
+```
+
+
 #### list()
 
 ```php

@@ -39,6 +39,10 @@ class BunceWebhooks
             throw new BunceInvalidArgumentException('The webhook payload has no event name.');
         }
 
+        if (! isset($event['event_id']) || ! is_string($event['event_id']) || $event['event_id'] === '') {
+            throw new BunceInvalidArgumentException('The webhook payload has no event id.');
+        }
+
         /** @var array<string, mixed> $event */
         return $event;
     }

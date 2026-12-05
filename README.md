@@ -99,6 +99,24 @@ Handle outgoing Bunce webhook events.
 
 This section describes the types used by the SDK.
 
+### BuncePaginatedResult
+
+Cursor-based list methods return a `BuncePaginatedResult`. Its `data` and `meta` properties contain the current page and normalized cursor metadata. Use `hasNextPage()`, `hasPrevPage()`, `nextCursor()`, `prevCursor()`, and `perPage()` to inspect the page. The result is countable and iterable.
+
+```php
+$cursor = null;
+do {
+    $query = $cursor === null ? [] : ['cursor' => $cursor];
+    $page = $bunce->V1->Customers->list($query);
+
+    foreach ($page as $customer) {
+        // Process the customer.
+    }
+
+    $cursor = $page->hasNextPage() ? $page->nextCursor() : null;
+} while ($cursor !== null);
+```
+
 ## Things to Know
 
 See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for API conventions.

@@ -140,4 +140,11 @@ final class BunceBroadcastsTest extends TestCase
         self::assertTrue($bunce->V1->Broadcasts->sendSms($broadcast));
         self::assertFalse($bunce->V1->Broadcasts->sendSms($broadcast));
     }
+    public function testSendPushNotificationReturnsTrueOnlyWhenSuccessIsTrue(): void
+    {
+        $broadcast = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now'];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'message' => 'Broadcast queued', 'data' => null]), $this->jsonResponse(['success' => false, 'message' => 'Broadcast rejected'])]);
+        self::assertTrue($bunce->V1->Broadcasts->sendPushNotification($broadcast));
+        self::assertFalse($bunce->V1->Broadcasts->sendPushNotification($broadcast));
+    }
 }

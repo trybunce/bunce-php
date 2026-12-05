@@ -9,6 +9,8 @@ use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce broadcasts API.
+ *
+ * @phpstan-type BroadcastSummary array{id: string, channel: string, subject: string, title: string, message: string, message_type: string, created_at: string, total_sent: int, total_delivered: int, total_failed: int, total_complained: int|null, total_bounced: int, ...}
  */
 class BunceBroadcasts
 {
@@ -39,7 +41,11 @@ class BunceBroadcasts
         $response = $this->client->post('/broadcast/send/whatsapp', $broadcast);
         return ($response['success'] ?? false) === true;
     }
-    /** @param array{per_page?: int, cursor?: string} $query */
+    /**
+     * Fetches one page of broadcasts. Each item in the result's data is a BroadcastSummary.
+     *
+     * @param array{per_page?: int, cursor?: string} $query
+     */
     public function list(array $query = []): BuncePaginatedResult
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/broadcast', $query));

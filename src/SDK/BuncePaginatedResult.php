@@ -36,4 +36,14 @@ class BuncePaginatedResult
 
         return new self($data, $meta);
     }
+    public function hasNextPage(): bool
+    {
+        return $this->meta['has_next_page'];
+    }
+
+    public function hasPrevPage(): bool
+    {
+        return $this->meta['has_prev_page'];
+    }
+
 }

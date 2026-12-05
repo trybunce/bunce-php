@@ -62,4 +62,15 @@ final class BuncePaginatedResultTest extends TestCase
         self::assertSame([], $result->data);
     }
 
+    public function testReportsPageAvailability(): void
+    {
+        $result = BuncePaginatedResult::fromResponse([
+            'data' => [],
+            'meta' => ['has_next_page' => true, 'has_prev_page' => false],
+        ]);
+
+        self::assertTrue($result->hasNextPage());
+        self::assertFalse($result->hasPrevPage());
+    }
+
 }

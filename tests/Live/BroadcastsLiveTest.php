@@ -26,4 +26,12 @@ final class BroadcastsLiveTest extends LiveTestCase
 
         self::assertArrayHasKey('id', $broadcast);
     }
+
+    public function testListLogsReturnsAPage(): void
+    {
+        $page = $this->bunce->V1->Broadcasts->listLogs();
+
+        self::assertInstanceOf(BuncePaginatedResult::class, $page);
+        self::assertSame($page->count(), count($page->data));
+    }
 }

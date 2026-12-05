@@ -55,4 +55,11 @@ final class BuncePaginatedResultTest extends TestCase
         ], $result->meta);
     }
 
+    public function testDefaultsMissingDataToAnEmptyPage(): void
+    {
+        $result = BuncePaginatedResult::fromResponse([]);
+
+        self::assertSame([], $result->data);
+    }
+
 }

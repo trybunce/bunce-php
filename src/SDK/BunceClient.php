@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
+use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Bunce;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 
@@ -108,9 +109,17 @@ class BunceClient
             'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,
         ];
 
-        $this->http->request($method, $this->baseUrl . $endpoint, $options);
+        $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
 
-        return [];
+        return self::decode($response);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function decode(ResponseInterface $response): array
+    {
+        return json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
     }
 
     /**

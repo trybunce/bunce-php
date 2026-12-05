@@ -333,6 +333,24 @@ final class BunceClientTest extends TestCase
         self::assertSame('', (string) $this->lastRequest()->getBody());
     }
 
+    public function testDecodesTheJsonResponseEnvelope(): void
+    {
+        $envelope = [
+            'success' => true,
+            'message' => 'Customer fetched',
+            'data' => ['id' => '0000', 'attributes' => ['plan' => 'pro']],
+            'meta' => ['has_next_page' => false, 'per_page' => 10],
+        ];
+
+        $client = $this->clientWith(array_fill(0, 5, $this->jsonResponse($envelope)));
+
+        self::assertSame($envelope, $client->get('/customers/0000'));
+        self::assertSame($envelope, $client->post('/customers'));
+        self::assertSame($envelope, $client->put('/customers/0000'));
+        self::assertSame($envelope, $client->patch('/customers/0000'));
+        self::assertSame($envelope, $client->delete('/customers/0000'));
+    }
+
     /**
      * @return array<string, array{array<string, mixed>, string}>
      */

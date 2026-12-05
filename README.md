@@ -107,6 +107,14 @@ Update multiple customers.
 $result = $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]);
 ```
 
+#### createDevices()
+
+Add devices to a customer.
+
+```php
+$result = $bunce->V1->Customers->createDevices('0000', [['device_type' => 'ios', 'device_token' => 'device-token']]);
+```
+
 ### Events
 
 Create and trigger events.

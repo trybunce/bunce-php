@@ -17,7 +17,34 @@ class BunceWebhooks
     /**
      * Decode the raw body of an incoming webhook request.
      *
-     * @return array<string, mixed>
+     * Every event has `event` and `event_id`. A broadcast event adds the fields
+     * below. Fields marked optional depend on the event and the channel:
+     * `url` (clicked), `failure_reason` (failed), `not_contacted_reason`
+     * (not_contacted) and `reason` (complained, unsubscribed).
+     *
+     * @return array{
+     *     event: string,
+     *     event_id: string,
+     *     broadcast_id?: string,
+     *     subject?: string,
+     *     timestamp?: string,
+     *     channel?: string,
+     *     page_count?: int,
+     *     sender?: array{name: string, email: string|null},
+     *     recipient?: array{
+     *         id: string,
+     *         first_name: string,
+     *         last_name: string,
+     *         email: string|null,
+     *         phone: string|null,
+     *         company_customer_id: string
+     *     },
+     *     url?: string,
+     *     failure_reason?: string|null,
+     *     not_contacted_reason?: string|null,
+     *     reason?: string|null,
+     *     ...
+     * }
      *
      * @throws BunceInvalidArgumentException
      */
@@ -43,7 +70,7 @@ class BunceWebhooks
             throw new BunceInvalidArgumentException('The webhook payload has no event id.');
         }
 
-        /** @var array<string, mixed> $event */
+        /** @var array{event: string, event_id: string} $event */
         return $event;
     }
 }

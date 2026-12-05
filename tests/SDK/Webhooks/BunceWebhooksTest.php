@@ -39,8 +39,8 @@ final class BunceWebhooksTest extends TestCase
 
         self::assertSame(BunceWebhookEvents::BROADCAST_CLICKED, $event['event']);
         self::assertSame('01j8z6f3q2m9r7t1v4x5y6z7d1', $event['event_id']);
-        self::assertSame(['id' => '01j8x1y2z3a4b5c6d7e8f9g0h1', 'email' => null], $event['recipient']);
-        self::assertSame('https://acme.test/offer', $event['url']);
+        self::assertSame(['id' => '01j8x1y2z3a4b5c6d7e8f9g0h1', 'email' => null], $event['recipient'] ?? null);
+        self::assertSame('https://acme.test/offer', $event['url'] ?? null);
     }
 
     public function testRejectsAPayloadThatIsNotValidJson(): void

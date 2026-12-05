@@ -9,7 +9,7 @@ use trybunce\Bunce\SDK\BunceClient;
 /**
  * Access the Bunce segments API.
  *
- * @phpstan-type SegmentData array{id: string, name: string, description: ?string, conditions: mixed, type: string, all_customers: int|bool, customers_count?: int, created_at: ?string, updated_at?: ?string}
+ * @phpstan-type SegmentData array{id: string, name: string, description: ?string, conditions: mixed, type: string, all_customers: int|bool, customers_count?: int, created_at: ?string, updated_at?: ?string, ...}
  */
 class BunceSegments
 {
@@ -17,7 +17,7 @@ class BunceSegments
     {
     }
     /**
-     * @param array{name: string, description?: ?string, add_all_customers?: ?bool} $segment
+     * @param array{name: string, description?: ?string, add_all_customers?: ?bool, ...} $segment
      * @return SegmentData
      */
     public function create(array $segment): array
@@ -45,7 +45,7 @@ class BunceSegments
         return $data;
     }
     /**
-     * @param array{name?: ?string, description?: ?string} $segment
+     * @param array{name?: ?string, description?: ?string, ...} $segment
      * @return SegmentData
      */
     public function update(string $segmentId, array $segment): array
@@ -55,7 +55,7 @@ class BunceSegments
         $data = BunceClient::data($this->client->patch('/segments/' . $id, $segment));
         return $data;
     }
-    /** @param list<array{customer_id?: string, email?: string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>}> $customers */
+    /** @param list<array{customer_id?: string, email?: string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string, ...}>, ...}> $customers */
     public function addCustomers(string $segmentId, array $customers): bool
     {
         $id = BunceClient::pathSegment($segmentId, 'segment ID');

@@ -560,6 +560,10 @@ if ($event['event'] === BunceWebhookEvents::BROADCAST_FAILED) {
 
 `BunceWebhookEvents` holds the event names: `BROADCAST_SENT`, `BROADCAST_DELIVERED`, `BROADCAST_OPENED`, `BROADCAST_CLICKED`, `BROADCAST_FAILED`, `BROADCAST_NOT_CONTACTED`, `BROADCAST_COMPLAINED` and `BROADCAST_UNSUBSCRIBED`.
 
+#### Webhook security
+
+Bunce does not sign webhooks, so `parse()` cannot verify who sent a request. The `X-Sender: Bunce` header is not authentication, because anyone can set it. Keep your webhook URL secret, serve it over HTTPS, and treat the payload as untrusted input.
+
 ## Types Reference
 
 This section describes the types used by the SDK.

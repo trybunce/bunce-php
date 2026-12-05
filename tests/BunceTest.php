@@ -59,4 +59,21 @@ final class BunceTest extends TestCase
             'clientOptions' => ['baseUrl' => 'http://x.test'],
         ]);
     }
+
+    public function testKeepsTheSecretKeyOutOfStackTraces(): void
+    {
+        $previous = ini_set('zend.exception_ignore_args', '0');
+
+        try {
+            new Bunce([
+                'authentication' => ['secretKey' => self::SECRET_KEY],
+                'clientOptions' => ['baseUrl' => 'http://x.test'],
+            ]);
+            self::fail('Expected a BunceConfigurationException.');
+        } catch (BunceConfigurationException $exception) {
+            self::assertStringNotContainsString(self::SECRET_KEY, print_r($exception, true));
+        } finally {
+            ini_set('zend.exception_ignore_args', $previous === false ? '1' : $previous);
+        }
+    }
 }

@@ -45,7 +45,7 @@ class BunceAPIV1
      *     }
      * } $options
      */
-    public function __construct(array $options)
+    public function __construct(#[\SensitiveParameter] array $options)
     {
         $this->client = new BunceClient($options);
     }

@@ -37,7 +37,7 @@ class BunceClient
      *     }
      * } $options
      */
-    public function __construct(array $options)
+    public function __construct(#[\SensitiveParameter] array $options)
     {
         $this->secretKey = self::readSecretKey($options);
 
@@ -128,7 +128,7 @@ class BunceClient
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */
-    private function send(string $method, string $endpoint, array $options = []): array
+    private function send(string $method, string $endpoint, #[\SensitiveParameter] array $options = []): array
     {
         $options['headers'] = [
             'X-Authorization' => $this->secretKey,

@@ -19,6 +19,9 @@
         "ext-json": "*",
         "guzzlehttp/guzzle": "^7.9 || ^8.0"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
     "autoload": {
         "psr-4": {
             "trybunce\\Bunce\\": "src/"

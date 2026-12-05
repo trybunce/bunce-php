@@ -173,6 +173,13 @@ final class BunceClientTest extends TestCase
         self::assertSame(['application/json'], $this->lastRequest()->getHeader('Content-Type'));
     }
 
+    public function testSendsABunceUserAgent(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->get('/customers');
+
+        self::assertSame(['bunce-php/0.1.0 php/' . PHP_VERSION], $this->lastRequest()->getHeader('User-Agent'));
+    }
+
     /**
      * @param ClientOptions $clientOptions
      */

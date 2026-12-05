@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
+use trybunce\Bunce\Bunce;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 
 class BunceClient
@@ -61,6 +62,7 @@ class BunceClient
                 'X-Authorization' => $this->secretKey,
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',
+                'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,
             ],
         ]);
 

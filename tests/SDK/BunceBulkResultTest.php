@@ -37,4 +37,10 @@ final class BunceBulkResultTest extends TestCase
         self::assertSame([1 => 'invalid', 4 => 'missing'], $result->errors);
     }
 
+    public function testReportsWhetherBulkErrorsExist(): void
+    {
+        self::assertFalse(BunceBulkResult::fromResponse([])->hasErrors());
+        self::assertTrue(BunceBulkResult::fromResponse(['data' => ['errors' => [1 => 'invalid']]])->hasErrors());
+    }
+
 }

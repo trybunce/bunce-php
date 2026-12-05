@@ -22,4 +22,9 @@ class BunceBulkResult
 
         return new self($data['saved'] ?? [], $data['errors'] ?? []);
     }
+    public function hasErrors(): bool
+    {
+        return $this->errors !== [];
+    }
+
 }

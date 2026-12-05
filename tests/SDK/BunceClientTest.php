@@ -205,6 +205,42 @@ final class BunceClientTest extends TestCase
     }
 
     /**
+     * @return array<string, array{array<string, mixed>, string}>
+     */
+    public static function invalidTimeoutProvider(): array
+    {
+        $timeout = 'The Bunce timeout must be a number greater than zero.';
+        $connectTimeout = 'The Bunce connect timeout must be a number greater than zero.';
+
+        return [
+            'zero timeout' => [['timeout' => 0], $timeout],
+            'negative timeout' => [['timeout' => -1], $timeout],
+            'negative float timeout' => [['timeout' => -0.5], $timeout],
+            'not a number timeout' => [['timeout' => NAN], $timeout],
+            'string timeout' => [['timeout' => '10'], $timeout],
+            'zero connect timeout' => [['connectTimeout' => 0], $connectTimeout],
+            'negative connect timeout' => [['connectTimeout' => -2], $connectTimeout],
+            'zero float connect timeout' => [['connectTimeout' => 0.0], $connectTimeout],
+            'string connect timeout' => [['connectTimeout' => 'fast'], $connectTimeout],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $clientOptions
+     */
+    #[DataProvider('invalidTimeoutProvider')]
+    public function testRejectsTimeoutsThatAreNotPositiveNumbers(array $clientOptions, string $message): void
+    {
+        $this->expectException(BunceConfigurationException::class);
+        $this->expectExceptionMessage($message);
+
+        self::clientFromInvalidOptions([
+            'authentication' => ['secretKey' => self::SECRET_KEY],
+            'clientOptions' => $clientOptions,
+        ]);
+    }
+
+    /**
      * The Guzzle options of the last request the client sent.
      *
      * @return array<array-key, mixed>

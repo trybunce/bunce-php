@@ -85,11 +85,11 @@ class BunceClient
         ];
 
         if (isset($clientOptions['timeout'])) {
-            $config['timeout'] = $clientOptions['timeout'];
+            $config['timeout'] = self::readTimeout($clientOptions['timeout'], 'timeout');
         }
 
         if (isset($clientOptions['connectTimeout'])) {
-            $config['connect_timeout'] = $clientOptions['connectTimeout'];
+            $config['connect_timeout'] = self::readTimeout($clientOptions['connectTimeout'], 'connect timeout');
         }
 
         if (isset($clientOptions['handler'])) {
@@ -126,6 +126,15 @@ class BunceClient
         self::assertSecureBaseUrl($baseUrl);
 
         return preg_match('#/v\d+$#', $baseUrl) === 1 ? $baseUrl : $baseUrl . '/v1';
+    }
+
+    private static function readTimeout(mixed $timeout, string $label): int|float
+    {
+        if ((! is_int($timeout) && ! is_float($timeout)) || ! ($timeout > 0)) {
+            throw new BunceConfigurationException(sprintf('The Bunce %s must be a number greater than zero.', $label));
+        }
+
+        return $timeout;
     }
 
     private static function assertSecureBaseUrl(string $baseUrl): void

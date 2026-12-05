@@ -28,4 +28,13 @@ final class BunceBulkResultTest extends TestCase
         }
     }
 
+    public function testPreservesErrorIndexesFromJson(): void
+    {
+        /** @var array<string, mixed> $envelope */
+        $envelope = json_decode('{"data":{"saved":[],"errors":{"1":"invalid","4":"missing"}}}', true, 512, JSON_THROW_ON_ERROR);
+        $result = BunceBulkResult::fromResponse($envelope);
+
+        self::assertSame([1 => 'invalid', 4 => 'missing'], $result->errors);
+    }
+
 }

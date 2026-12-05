@@ -19,4 +19,16 @@ final class BunceEventsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/events', (string) $this->lastRequest()->getUri());
         self::assertSame('{"name":"Purchase","description":"A purchase","parameters":[{"name":"amount","type":"numeric","required":true}]}', (string) $this->lastRequest()->getBody());
     }
+    public function testListSendsQueryAndReturnsPage(): void
+    {
+        $data = [['id' => 'event-1', 'name' => 'Purchase']];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data, 'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next']])]);
+
+        $result = $bunce->V1->Events->list(['per_page' => 10, 'cursor' => 'abc']);
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/events?per_page=10&cursor=abc', (string) $this->lastRequest()->getUri());
+        self::assertSame($data, $result->data);
+        self::assertTrue($result->hasNextPage());
+        self::assertSame('next', $result->nextCursor());
+    }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK\Events;
 
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce events API.
@@ -24,5 +25,12 @@ class BunceEvents
         $data = $this->client->post('/events', $event)['data'];
 
         return $data;
+    }
+    /**
+     * @param  array{per_page?: int, cursor?: string}  $query
+     */
+    public function list(array $query = []): BuncePaginatedResult
+    {
+        return BuncePaginatedResult::fromResponse($this->client->get('/events', $query));
     }
 }

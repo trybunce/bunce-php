@@ -95,6 +95,14 @@ Handle outgoing Bunce webhook events.
 
 <!-- module:webhooks -->
 
+## Types Reference
+
+This section describes the types used by the SDK.
+
+## Things to Know
+
+See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for API conventions.
+
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. This project follows its [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, see [SECURITY.md](SECURITY.md).

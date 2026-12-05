@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
-use GuzzleHttp\Exception\ClientException;
-use GuzzleHttp\Exception\ServerException;
-use GuzzleHttp\Psr7\Request;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Bunce;
@@ -142,17 +139,8 @@ class BunceClient
 
         $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
 
-        $status = $response->getStatusCode();
-        if ($status >= 400 && $status < 600) {
-            $request = new Request($method, $this->baseUrl . $endpoint);
-            $message = sprintf('The Bunce API returned HTTP %d.', $status);
-            throw $status < 500
-                ? new ClientException($message, $request, $response)
-                : new ServerException($message, $request, $response);
-        }
-
-        if ($status < 200 || $status >= 300) {
-            throw new BunceException('The Bunce API returned an unexpected HTTP status.');
+        if ($response->getStatusCode() >= 300 && $response->getStatusCode() < 400) {
+            throw new BunceException('The Bunce API returned an unexpected redirect.');
         }
 
         return self::decode($response);

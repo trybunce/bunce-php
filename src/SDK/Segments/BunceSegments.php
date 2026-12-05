@@ -8,6 +8,8 @@ use trybunce\Bunce\SDK\BunceClient;
 
 /**
  * Access the Bunce segments API.
+ *
+ * @phpstan-type SegmentData array{id: string, name: string, description: ?string, conditions: mixed, type: string, all_customers: int|bool, customers_count?: int, created_at: ?string, updated_at?: ?string}
  */
 class BunceSegments
 {
@@ -16,40 +18,40 @@ class BunceSegments
     }
     /**
      * @param array{name: string, description?: ?string, add_all_customers?: ?bool} $segment
-     * @return array<string, mixed>
+     * @return SegmentData
      */
     public function create(array $segment): array
     {
-        /** @var array<string, mixed> $data */
+        /** @var SegmentData $data */
         $data = $this->client->post('/segments', $segment)['data'];
         return $data;
     }
     /**
      * @param array{page?: int, per_page?: int} $query
-     * @return list<array<string, mixed>>
+     * @return list<SegmentData>
      */
     public function list(array $query = []): array
     {
-        /** @var list<array<string, mixed>> $data */
+        /** @var list<SegmentData> $data */
         $data = $this->client->get('/segments', $query)['data'];
         return $data;
     }
-    /** @return array<string, mixed> */
+    /** @return SegmentData */
     public function get(string $segmentId): array
     {
         $id = BunceClient::pathSegment($segmentId, 'segment ID');
-        /** @var array<string, mixed> $data */
+        /** @var SegmentData $data */
         $data = $this->client->get('/segments/' . $id)['data'];
         return $data;
     }
     /**
      * @param array{name?: ?string, description?: ?string} $segment
-     * @return array<string, mixed>
+     * @return SegmentData
      */
     public function update(string $segmentId, array $segment): array
     {
         $id = BunceClient::pathSegment($segmentId, 'segment ID');
-        /** @var array<string, mixed> $data */
+        /** @var SegmentData $data */
         $data = $this->client->patch('/segments/' . $id, $segment)['data'];
         return $data;
     }

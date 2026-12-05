@@ -89,4 +89,11 @@ final class BunceAttributesTest extends TestCase
         }
     }
 
+    public function testListHasNoDefaultQuery(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
+        $bunce->V1->Attributes->list();
+        self::assertSame('https://api.bunce.so/v1/attributes', (string) $this->lastRequest()->getUri());
+    }
+
 }

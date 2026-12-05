@@ -276,6 +276,18 @@ Manage customer segments.
 
 <!-- module:segments -->
 
+
+#### `create()`
+
+```php
+$segment = $bunce->V1->Segments->create([
+    'name' => 'Loyal customers',
+    'description' => 'Customers in the loyalty program',
+]);
+
+print_r($segment);
+```
+
 ### Attributes
 
 Manage customer attributes.

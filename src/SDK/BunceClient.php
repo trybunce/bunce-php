@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
+use GuzzleHttp\Exception\TransferException;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Bunce;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
+use trybunce\Bunce\Exceptions\BunceTransportException;
 
 class BunceClient
 {
@@ -137,13 +139,36 @@ class BunceClient
             'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,
         ];
 
-        $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
+        try {
+            $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
+        } catch (TransferException $exception) {
+            // Guzzle 7 and 8 put getResponse() on different classes, so ask the object itself.
+            if (method_exists($exception, 'getResponse') && $exception->getResponse() !== null) {
+                throw $exception;
+            }
+
+            throw self::transportFailure($exception::class, $exception->getMessage(), (int) $exception->getCode());
+        }
 
         if ($response->getStatusCode() >= 300 && $response->getStatusCode() < 400) {
             throw new BunceException('The Bunce API returned an unexpected redirect.');
         }
 
         return self::decode($response);
+    }
+
+    /**
+     * Guzzle exceptions hold the request, and the request holds the X-Authorization header.
+     * The previous exception only keeps the Guzzle class name and message, so dumping the chain never leaks the key.
+     * The arguments are plain strings because a stack trace would otherwise carry the Guzzle exception itself.
+     */
+    private static function transportFailure(string $causeClass, string $causeMessage, int $causeCode): BunceTransportException
+    {
+        return new BunceTransportException(
+            'The Bunce API request failed before a response was received.',
+            0,
+            new \RuntimeException($causeClass . ': ' . $causeMessage, $causeCode)
+        );
     }
 
     /**

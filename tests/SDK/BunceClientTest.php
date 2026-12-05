@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK;
 
+use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\TransferException;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -12,6 +18,7 @@ use ReflectionClass;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
+use trybunce\Bunce\Exceptions\BunceTransportException;
 use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -412,6 +419,55 @@ final class BunceClientTest extends TestCase
         }
     }
 
+    public function testWrapsAConnectionFailureInATransportException(): void
+    {
+        $request = new Request('GET', 'https://api.bunce.so/v1/customers', ['X-Authorization' => self::SECRET_KEY]);
+        $client = $this->clientWith([new ConnectException('cURL error 7: Failed to connect to api.bunce.so', $request)]);
+
+        try {
+            $client->get('/customers');
+            self::fail('Expected a BunceTransportException.');
+        } catch (BunceTransportException $exception) {
+            self::assertSame('The Bunce API request failed before a response was received.', $exception->getMessage());
+            self::assertCount(1, $this->requests());
+        }
+    }
+
+    public function testKeepsTheSecretKeyOutOfTheTransportException(): void
+    {
+        $request = new Request('GET', 'https://api.bunce.so/v1/customers', ['X-Authorization' => self::SECRET_KEY]);
+        // No history middleware here: it would keep the request, and the PHPUnit trace frames hold this test object.
+        $client = self::client(['handler' => HandlerStack::create(
+            new MockHandler([new ConnectException('cURL error 28: Connection timed out', $request)])
+        )]);
+
+        try {
+            $client->get('/customers');
+            self::fail('Expected a BunceTransportException.');
+        } catch (BunceTransportException $exception) {
+            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
+            self::assertStringNotContainsString(self::SECRET_KEY, print_r($exception, true));
+            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getTraceAsString());
+
+            $previous = $exception->getPrevious();
+
+            self::assertInstanceOf(\RuntimeException::class, $previous);
+            self::assertNotInstanceOf(TransferException::class, $previous);
+            self::assertSame(ConnectException::class . ': cURL error 28: Connection timed out', $previous->getMessage());
+            self::assertStringNotContainsString(self::SECRET_KEY, print_r($previous, true));
+        }
+    }
+
+    public function testWrapsATransferFailureWithoutAResponse(): void
+    {
+        $request = new Request('GET', 'https://api.bunce.so/v1/customers', ['X-Authorization' => self::SECRET_KEY]);
+        $client = $this->clientWith([new RequestException('cURL error 56: Recv failure', $request)]);
+
+        $this->expectException(BunceTransportException::class);
+
+        $client->get('/customers');
+    }
+
     public function testRejectsBaseUrlsWithUserInfoQueryOrFragment(): void
     {
         foreach (['https://user:pass@example.test', 'https://example.test?key=value', 'https://example.test#fragment'] as $baseUrl) {
@@ -548,7 +604,7 @@ final class BunceClientTest extends TestCase
     /**
      * A client that answers with the given responses and records its requests.
      *
-     * @param list<ResponseInterface> $responses
+     * @param list<ResponseInterface|\Throwable> $responses
      * @param array{baseUrl?: string, timeout?: int|float, connectTimeout?: int|float} $clientOptions
      */
     private function clientWith(array $responses, array $clientOptions = []): BunceClient

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Events;
 
+use trybunce\Bunce\Bunce;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -20,6 +22,7 @@ final class BunceEventsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/events', (string) $this->lastRequest()->getUri());
         self::assertSame('{"name":"Purchase","description":"A purchase","parameters":[{"name":"amount","type":"numeric","required":true}]}', (string) $this->lastRequest()->getBody());
     }
+
     public function testListSendsQueryAndReturnsPage(): void
     {
         $data = [['id' => 'event-1', 'name' => 'Purchase']];
@@ -32,6 +35,7 @@ final class BunceEventsTest extends TestCase
         self::assertTrue($result->hasNextPage());
         self::assertSame('next', $result->nextCursor());
     }
+
     public function testGetEncodesIdAndReturnsEvent(): void
     {
         $event = ['id' => 'a b@c', 'name' => 'Purchase'];
@@ -41,6 +45,7 @@ final class BunceEventsTest extends TestCase
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/events/a%20b%40c', (string) $this->lastRequest()->getUri());
     }
+
     public function testTriggerSendsPayloadAndReturnsSuccess(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => true])]);
@@ -51,12 +56,14 @@ final class BunceEventsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/events/trigger', (string) $this->lastRequest()->getUri());
         self::assertSame('{"event_id":"event-1","payload":{"customer":{"customer_id":"customer-1","email":"a@example.com"},"purchased_at":"2012-09-03T14:30:00Z"}}', (string) $this->lastRequest()->getBody());
     }
+
     public function testTriggerSendsAnEmptyPayloadAsAnObject(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
         self::assertTrue($bunce->V1->Events->trigger('event-1', []));
         self::assertSame('{"event_id":"event-1","payload":{}}', (string) $this->lastRequest()->getBody());
     }
+
     public function testDeleteSendsEventIdInBodyAndReturnsSuccess(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => true])]);
@@ -66,6 +73,7 @@ final class BunceEventsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/events', (string) $this->lastRequest()->getUri());
         self::assertSame('{"event_id":"event-1"}', (string) $this->lastRequest()->getBody());
     }
+
     public function testGetRejectsUnsafeIdsWithoutSendingRequests(): void
     {
         foreach (['', '  ', '.', '..', 'a/b'] as $id) {
@@ -91,5 +99,22 @@ final class BunceEventsTest extends TestCase
         $bunce = $this->bunce([$this->jsonResponse(['success' => false]), $this->jsonResponse(['message' => 'ok'])]);
         self::assertFalse($bunce->V1->Events->trigger('event-1', ['email' => 'a@example.com']));
         self::assertFalse($bunce->V1->Events->delete('event-1'));
+    }
+
+    public function testArrayMethodsRejectAResponseWithoutData(): void
+    {
+        $calls = [
+            'create' => static fn (Bunce $bunce): array => $bunce->V1->Events->create(['name' => 'signup', 'description' => 'Signed up', 'parameters' => []]),
+            'get' => static fn (Bunce $bunce): array => $bunce->V1->Events->get('event-1'),
+        ];
+
+        foreach ($calls as $method => $call) {
+            try {
+                $call($this->bunce([$this->jsonResponse(['success' => true])]));
+                self::fail(sprintf('Expected %s() to throw a BunceException.', $method));
+            } catch (BunceException $exception) {
+                self::assertSame('The Bunce API response has no data.', $exception->getMessage(), $method);
+            }
+        }
     }
 }

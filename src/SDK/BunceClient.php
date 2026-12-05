@@ -29,7 +29,10 @@ class BunceClient
 
     private const DEFAULT_CONNECT_TIMEOUT = 10;
 
-    private readonly string $secretKey;
+    /**
+     * Wrapped so object dumps (`var_export()`, `(array)` casts, Symfony VarDumper) never show the key.
+     */
+    private readonly \SensitiveParameterValue $secretKey;
 
     private readonly string $baseUrl;
 
@@ -48,7 +51,7 @@ class BunceClient
      */
     public function __construct(#[\SensitiveParameter] array $options)
     {
-        $this->secretKey = self::readSecretKey($options);
+        $this->secretKey = new \SensitiveParameterValue(self::readSecretKey($options));
 
         $clientOptions = self::readClientOptions($options);
 
@@ -71,6 +74,29 @@ class BunceClient
         }
 
         return rawurlencode($value);
+    }
+
+    /**
+     * Reads the `data` of a success envelope for the methods that return an array.
+     *
+     * A 2xx response without array data throws, so a caller never gets a warning or a TypeError instead.
+     *
+     * @param array<string, mixed> $envelope
+     * @return array<mixed>
+     */
+    public static function data(array $envelope): array
+    {
+        $data = $envelope['data'] ?? null;
+
+        if (is_array($data)) {
+            return $data;
+        }
+
+        $message = $envelope['message'] ?? null;
+
+        throw new BunceException(
+            is_string($message) && $message !== '' ? $message : 'The Bunce API response has no data.'
+        );
     }
 
     /**
@@ -140,7 +166,7 @@ class BunceClient
     private function send(string $method, string $endpoint, #[\SensitiveParameter] array $options = []): array
     {
         $options['headers'] = [
-            'X-Authorization' => $this->secretKey,
+            'X-Authorization' => $this->secretKey->getValue(),
             'Accept' => 'application/json',
             'Content-Type' => 'application/json',
             'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,
@@ -152,8 +178,10 @@ class BunceClient
             throw self::transportFailure($exception::class, $exception->getMessage(), (int) $exception->getCode());
         }
 
-        if ($response->getStatusCode() >= 300 && $response->getStatusCode() < 400) {
-            throw new BunceException('The Bunce API returned an unexpected redirect.');
+        $status = $response->getStatusCode();
+
+        if ($status >= 300 && $status < 400) {
+            throw new BunceException(sprintf('The Bunce API returned an unexpected redirect (HTTP %d).', $status));
         }
 
         $this->throwIfFailed($response);
@@ -332,13 +360,18 @@ class BunceClient
     /**
      * @param array<mixed> $options
      */
-    private static function readSecretKey(array $options): string
+    private static function readSecretKey(#[\SensitiveParameter] array $options): string
     {
         $authentication = $options['authentication'] ?? null;
         $secretKey = is_array($authentication) ? ($authentication['secretKey'] ?? null) : null;
 
         if (! is_string($secretKey) || trim($secretKey) === '') {
             throw new BunceConfigurationException('The Bunce client was created without a secret key.');
+        }
+
+        // Guzzle rejects a header value with CR, LF or other control characters and its exception trace holds the key.
+        if (preg_match('/[\x00-\x1F\x7F]/', $secretKey) === 1) {
+            throw new BunceConfigurationException('The Bunce secret key must not contain control characters.');
         }
 
         return $secretKey;

@@ -62,6 +62,28 @@ final class BunceClientTest extends TestCase
         self::clientFromInvalidOptions($options);
     }
 
+    public function testRejectsSecretKeysWithControlCharacters(): void
+    {
+        // Built here, not in a data provider: provider data and test arguments would show up in the trace.
+        $secretKeys = [self::SECRET_KEY . "\n", "sk\rx", self::SECRET_KEY . "\0", "sk_test\tsecret", self::SECRET_KEY . "\x7F"];
+        $previous = ini_set('zend.exception_ignore_args', '0');
+
+        try {
+            foreach ($secretKeys as $secretKey) {
+                try {
+                    new BunceClient(['authentication' => ['secretKey' => $secretKey]]);
+                    self::fail('Expected a BunceConfigurationException.');
+                } catch (BunceConfigurationException $exception) {
+                    self::assertSame('The Bunce secret key must not contain control characters.', $exception->getMessage());
+                    self::assertStringNotContainsString($secretKey, print_r($exception, true));
+                    self::assertStringNotContainsString('sk_test', print_r($exception, true));
+                }
+            }
+        } finally {
+            ini_set('zend.exception_ignore_args', $previous === false ? '1' : $previous);
+        }
+    }
+
     public function testUsesTheV1ApiByDefault(): void
     {
         self::assertSame('https://api.bunce.so/v1', self::client()->getBaseUrl());
@@ -414,6 +436,7 @@ final class BunceClientTest extends TestCase
             $client->get('/customers');
             self::fail('Expected a BunceException.');
         } catch (BunceException $exception) {
+            self::assertSame('The Bunce API returned an unexpected redirect (HTTP 302).', $exception->getMessage());
             self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
             self::assertCount(1, $this->requests());
             self::assertSame('api.bunce.so', $this->lastRequest()->getUri()->getHost());
@@ -522,6 +545,76 @@ final class BunceClientTest extends TestCase
         $output = (string) ob_get_clean();
         self::assertStringNotContainsString(self::SECRET_KEY, $output);
         self::assertSame(['baseUrl' => 'https://api.bunce.so/v1', 'secretKey' => '[redacted]'], $client->__debugInfo());
+    }
+
+    public function testKeepsTheSecretOutOfArrayCastsAndVarExport(): void
+    {
+        $client = $this->clientWith([]);
+
+        self::assertStringNotContainsString(self::SECRET_KEY, print_r((array) $client, true));
+        self::assertStringNotContainsString(self::SECRET_KEY, var_export($client, true));
+    }
+
+    public function testKeepsTheSecretOutOfSerializedOutput(): void
+    {
+        $client = $this->clientWith([]);
+
+        try {
+            self::assertStringNotContainsString(self::SECRET_KEY, serialize($client));
+        } catch (\Exception $exception) {
+            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
+        }
+    }
+
+    public function testStillSendsTheSecretKeyAfterRedaction(): void
+    {
+        $client = $this->clientWith([new Response(200, [], '{}')]);
+
+        $client->get('/customers');
+
+        self::assertSame(self::SECRET_KEY, $this->lastRequest()->getHeaderLine('X-Authorization'));
+    }
+
+    public function testDataReturnsTheDataOfTheEnvelope(): void
+    {
+        self::assertSame(['id' => '1'], BunceClient::data(['success' => true, 'data' => ['id' => '1']]));
+        self::assertSame([['id' => '1']], BunceClient::data(['success' => true, 'data' => [['id' => '1']]]));
+        self::assertSame([], BunceClient::data(['success' => true, 'data' => []]));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>, string}>
+     */
+    public static function envelopeWithoutDataProvider(): array
+    {
+        $noData = 'The Bunce API response has no data.';
+
+        return [
+            'missing data' => [['success' => true], $noData],
+            'null data' => [['success' => true, 'data' => null], $noData],
+            'true data' => [['success' => true, 'data' => true], $noData],
+            'string data' => [['success' => true, 'data' => 'ok'], $noData],
+            'integer data' => [['success' => true, 'data' => 1], $noData],
+            'empty envelope' => [[], $noData],
+            'empty message' => [['success' => true, 'message' => ''], $noData],
+            'message that is not a string' => [['success' => true, 'message' => ['x']], $noData],
+            'message' => [['success' => true, 'message' => 'Customer not found'], 'Customer not found'],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $envelope
+     */
+    #[DataProvider('envelopeWithoutDataProvider')]
+    public function testDataRejectsAnEnvelopeWithoutArrayData(array $envelope, string $message): void
+    {
+        try {
+            BunceClient::data($envelope);
+            self::fail('Expected a BunceException.');
+        } catch (BunceException $exception) {
+            self::assertSame(BunceException::class, $exception::class);
+            self::assertSame($message, $exception->getMessage());
+        }
     }
 
     public function testEncodesPathSegments(): void

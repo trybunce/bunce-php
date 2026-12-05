@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\SDK;
 
+use trybunce\Bunce\Exceptions\BunceException;
+
 /**
  * @implements \IteratorAggregate<int, array<string, mixed>>
  *
@@ -20,7 +22,11 @@ class BuncePaginatedResult implements \Countable, \IteratorAggregate
     }
 
     /**
+     * A missing or null `data` gives an empty page; any other value that is not a list throws.
+     *
      * @param  array<string, mixed>  $envelope
+     *
+     * @throws BunceException
      */
     public static function fromResponse(array $envelope): self
     {
@@ -28,8 +34,12 @@ class BuncePaginatedResult implements \Countable, \IteratorAggregate
             $envelope = $envelope['data'];
         }
 
-        /** @var list<array<string, mixed>> $data */
         $data = $envelope['data'] ?? [];
+
+        if (! is_array($data) || ! array_is_list($data)) {
+            throw new BunceException('The Bunce API returned page data that is not a list.');
+        }
+
         $rawMeta = is_array($envelope['meta'] ?? null) ? $envelope['meta'] : [];
         $meta = [
             'has_next_page' => is_bool($rawMeta['has_next_page'] ?? null) ? $rawMeta['has_next_page'] : false,
@@ -39,8 +49,10 @@ class BuncePaginatedResult implements \Countable, \IteratorAggregate
             'per_page' => is_int($rawMeta['per_page'] ?? null) ? $rawMeta['per_page'] : null,
         ];
 
+        /** @var list<array<string, mixed>> $data */
         return new self($data, $meta);
     }
+
     public function hasNextPage(): bool
     {
         return $this->meta['has_next_page'];
@@ -76,5 +88,4 @@ class BuncePaginatedResult implements \Countable, \IteratorAggregate
     {
         return new \ArrayIterator($this->data);
     }
-
 }

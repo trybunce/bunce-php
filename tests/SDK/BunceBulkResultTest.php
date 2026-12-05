@@ -19,6 +19,7 @@ final class BunceBulkResultTest extends TestCase
         self::assertSame($saved, $result->saved);
         self::assertSame($errors, $result->errors);
     }
+
     public function testDefaultsMissingRowsAndErrors(): void
     {
         foreach ([[], ['data' => []], ['data' => null]] as $envelope) {
@@ -42,5 +43,4 @@ final class BunceBulkResultTest extends TestCase
         self::assertFalse(BunceBulkResult::fromResponse([])->hasErrors());
         self::assertTrue(BunceBulkResult::fromResponse(['data' => ['errors' => [1 => 'invalid']]])->hasErrors());
     }
-
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK\Customers;
 
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce customers API.
@@ -17,18 +18,19 @@ class BunceCustomers
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /**
      * Requires first_name, last_name, phone_no, and at least one of customer_id or email.
      * The returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
+     * @param  array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}  $customer
      * @return CustomerResponse
      */
     public function create(array $customer): array
     {
         $response = $this->client->post('/customers', $customer);
         /** @var CustomerResponse $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -37,14 +39,14 @@ class BunceCustomers
      * Each customer requires first_name, last_name, phone_no, and a customer_id or email.
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  list<array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
+     * @param  list<array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}>  $customers
      * @return list<CustomerResponse>
      */
     public function bulkCreate(array $customers): array
     {
         $response = $this->client->post('/customers/bulk', ['customers' => $customers]);
         /** @var list<CustomerResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -58,13 +60,13 @@ class BunceCustomers
     {
         $response = $this->client->get('/customers/' . BunceClient::pathSegment($customerId, 'customer ID'));
         /** @var CustomerResponse $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
 
     /**
-     * @param  array{email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
+     * @param  array{email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}  $customer
      */
     public function update(string $customerId, array $customer): bool
     {
@@ -76,14 +78,14 @@ class BunceCustomers
     /**
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  list<array{customer_id?: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
+     * @param  list<array{customer_id?: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}>  $customers
      * @return list<CustomerResponse>
      */
     public function bulkUpdate(array $customers): array
     {
         $response = $this->client->put('/customers/bulk-update', ['customers' => $customers]);
         /** @var list<CustomerResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -91,14 +93,14 @@ class BunceCustomers
     /**
      * Each returned device includes device_id, device_type, token and created_at.
      *
-     * @param  list<array{device_type: string, device_token: string}>  $devices
+     * @param  list<array{device_type: string, device_token: string, ...}>  $devices
      * @return list<DeviceResponse>
      */
     public function createDevices(string $customerId, array $devices): array
     {
         $response = $this->client->post('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', ['devices' => $devices]);
         /** @var list<DeviceResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -112,7 +114,7 @@ class BunceCustomers
     {
         $response = $this->client->get('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices');
         /** @var list<DeviceResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -120,14 +122,14 @@ class BunceCustomers
     /**
      * Returns a device with device_id, device_type, token and created_at.
      *
-     * @param  array{current_device_token: string, device_type?: ?string, device_token?: ?string}  $device
+     * @param  array{current_device_token: string, device_type?: ?string, device_token?: ?string, ...}  $device
      * @return DeviceResponse
      */
     public function updateDevice(string $customerId, array $device): array
     {
         $response = $this->client->patch('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', $device);
         /** @var DeviceResponse $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -137,7 +139,7 @@ class BunceCustomers
      *
      * @param  array{per_page?: int, cursor?: string, customer_ids?: string|list<string>, emails?: string|list<string>}  $query
      */
-    public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    public function list(array $query = []): BuncePaginatedResult
     {
         if (isset($query['customer_ids']) && is_array($query['customer_ids'])) {
             $query['customer_ids'] = implode(',', $query['customer_ids']);
@@ -147,7 +149,6 @@ class BunceCustomers
             $query['emails'] = implode(',', $query['emails']);
         }
 
-        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
+        return BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
     }
-
 }

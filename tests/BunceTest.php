@@ -36,6 +36,14 @@ final class BunceTest extends TestCase
         self::assertStringNotContainsString(self::SECRET_KEY, (string) ob_get_clean());
     }
 
+    public function testKeepsTheSecretOutOfVarExport(): void
+    {
+        $bunce = $this->bunce([]);
+
+        self::assertStringNotContainsString(self::SECRET_KEY, var_export($bunce, true));
+        self::assertStringNotContainsString(self::SECRET_KEY, var_export($bunce->V1, true));
+    }
+
     public function testExposesTheSdkVersion(): void
     {
         self::assertSame('0.1.0', Bunce::VERSION);

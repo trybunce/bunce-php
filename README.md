@@ -694,7 +694,7 @@ See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for AP
 - **Phone numbers use the international format.** Write phone numbers with the country code, for example `+2348100000000`.
 - **Sends use your plan quota or wallet balance.** Transactional sends, and event triggers that start automations, use your plan quota or wallet balance. When it is too low, the call fails with an API error. Top up the wallet or upgrade the plan in the dashboard.
 - **Some failures are partial.** `Customers->bulkCreate()` answers a rejected batch with a 422, which throws a `BunceValidationException`; read the failed rows from `getErrors()`. `Attributes->setCustomerValues()` answers HTTP 200 even when some rows fail, so it returns a `BunceBulkResult`: check `hasErrors()` and read `errors`.
-- **Empty arrays encode as `[]`.** PHP encodes an empty array as a JSON list, not an object. Where Bunce needs an empty object, pass `new \stdClass()`. The SDK already does this for the calls that need it: `Events->trigger()` with an empty payload sends `{}`, and `Segments->addAllCustomers()` sends `{}`.
+- **Empty arrays encode as `[]`.** PHP encodes an empty array as a JSON list, not an object. Where Bunce needs an empty object, pass `new \stdClass()`. The SDK already does this for the calls that need it: `Events->trigger()` with an empty payload sends `{}`, `Segments->addAllCustomers()` sends `{}`, and an empty `variables` array sends `{}` in `Messaging->sendEmail()`, `sendSms()` and `sendWhatsapp()` and in every `Broadcasts` send (`sendEmail()`, `sendSms()`, `sendPushNotification()` and `sendWhatsapp()`).
 
 ## Coming from @bunce/node
 

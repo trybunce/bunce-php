@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Attributes;
 
+use trybunce\Bunce\Bunce;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceAttributesTest extends TestCase
@@ -106,4 +108,20 @@ final class BunceAttributesTest extends TestCase
         self::assertFalse($result->hasErrors());
     }
 
+    public function testArrayMethodsRejectAResponseWithoutData(): void
+    {
+        $calls = [
+            'create' => static fn (Bunce $bunce): array => $bunce->V1->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']),
+            'update' => static fn (Bunce $bunce): array => $bunce->V1->Attributes->update('a1', ['name' => 'New name']),
+        ];
+
+        foreach ($calls as $method => $call) {
+            try {
+                $call($this->bunce([$this->jsonResponse(['success' => true])]));
+                self::fail(sprintf('Expected %s() to throw a BunceException.', $method));
+            } catch (BunceException $exception) {
+                self::assertSame('The Bunce API response has no data.', $exception->getMessage(), $method);
+            }
+        }
+    }
 }

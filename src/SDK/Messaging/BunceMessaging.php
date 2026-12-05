@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK\Messaging;
 
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce messaging API.
@@ -17,14 +18,15 @@ class BunceMessaging
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /**
-     * @param array{subject: string, message: string, channel: string} $template
+     * @param array{subject: string, message: string, channel: string, ...} $template
      * @return TemplateData
      */
     public function createTemplate(array $template): array
     {
         /** @var TemplateData $data */
-        $data = $this->client->post('/messaging/transactional/templates', $template)['data'];
+        $data = BunceClient::data($this->client->post('/messaging/transactional/templates', $template));
         return $data;
     }
 
@@ -33,9 +35,9 @@ class BunceMessaging
      *
      * @param array{per_page?: int, cursor?: string} $query
      */
-    public function listTemplates(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    public function listTemplates(array $query = []): BuncePaginatedResult
     {
-        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional/templates', $query));
+        return BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional/templates', $query));
     }
 
     /**
@@ -43,16 +45,16 @@ class BunceMessaging
      *
      * @param array{per_page?: int, cursor?: string} $query
      */
-    public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    public function list(array $query = []): BuncePaginatedResult
     {
-        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional', $query));
+        return BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional', $query));
     }
 
     /** @return TemplateData */
     public function getTemplate(string $templateId): array
     {
         /** @var TemplateData $data */
-        $data = $this->client->get('/messaging/transactional/templates/' . BunceClient::pathSegment($templateId, 'template ID'))['data'];
+        $data = BunceClient::data($this->client->get('/messaging/transactional/templates/' . BunceClient::pathSegment($templateId, 'template ID')));
         return $data;
     }
 
@@ -60,7 +62,7 @@ class BunceMessaging
     public function get(string $messageId): array
     {
         /** @var MessageData $data */
-        $data = $this->client->get('/messaging/transactional/' . BunceClient::pathSegment($messageId, 'message ID'))['data'];
+        $data = BunceClient::data($this->client->get('/messaging/transactional/' . BunceClient::pathSegment($messageId, 'message ID')));
         return $data;
     }
 
@@ -103,5 +105,4 @@ class BunceMessaging
 
         return ($this->client->post('/messaging/transactional/send/whatsapp', $message)['success'] ?? false) === true;
     }
-
 }

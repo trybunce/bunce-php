@@ -100,4 +100,17 @@ class BunceCustomers
         return $data;
     }
 
+    /**
+     * @param  array<string, mixed>  $device
+     * @return array<string, mixed>
+     */
+    public function updateDevice(string $customerId, array $device): array
+    {
+        $response = $this->client->patch('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', $device);
+        /** @var array<string, mixed> $data */
+        $data = $response['data'];
+
+        return $data;
+    }
+
 }

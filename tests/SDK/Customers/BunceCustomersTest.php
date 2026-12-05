@@ -165,4 +165,13 @@ final class BunceCustomersTest extends TestCase
         }
     }
 
+    public function testUpdateDeviceSendsTheExpectedRequest(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
+        $bunce->V1->Customers->updateDevice('a b@c', ['current_device_token' => 'old', 'device_token' => 'new']);
+        self::assertSame('PATCH', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c/devices', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"current_device_token":"old","device_token":"new"}', (string) $this->lastRequest()->getBody());
+    }
+
 }

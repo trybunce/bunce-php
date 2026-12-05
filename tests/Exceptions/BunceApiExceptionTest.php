@@ -79,4 +79,39 @@ final class BunceApiExceptionTest extends TestCase
 
         self::assertSame([], $exception->getErrors());
     }
+
+    public function testKeepsTheDecodedAndTheRawBody(): void
+    {
+        $raw = '{"success":false,"message":"Validation failed","errors":{"email":["required"]}}';
+        $exception = BunceApiException::fromResponse(new Response(422, ['Content-Type' => 'application/json'], $raw));
+
+        self::assertSame(
+            ['success' => false, 'message' => 'Validation failed', 'errors' => ['email' => ['required']]],
+            $exception->getResponseBody()
+        );
+        self::assertSame($raw, $exception->getRawBody());
+    }
+
+    public function testHasNoBodyByDefault(): void
+    {
+        $exception = new BunceApiException('Nope', 500);
+
+        self::assertNull($exception->getResponseBody());
+        self::assertSame('', $exception->getRawBody());
+    }
+
+    public function testKeepsTheBodyThatIsNotAnObject(): void
+    {
+        $exception = BunceApiException::fromResponse(new Response(500, [], '"oops"'));
+
+        self::assertNull($exception->getResponseBody());
+        self::assertSame('"oops"', $exception->getRawBody());
+    }
+
+    public function testKeepsThePreviousException(): void
+    {
+        $previous = new \RuntimeException('cause');
+
+        self::assertSame($previous, (new BunceApiException('Nope', 500, [], null, '', $previous))->getPrevious());
+    }
 }

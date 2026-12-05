@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Customers;
 
+use trybunce\Bunce\Bunce;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceCustomersTest extends TestCase
@@ -250,4 +252,27 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('{"customers":[{"email":"ada@example.com","first_name":"Ada"}]}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testArrayMethodsRejectAResponseWithoutData(): void
+    {
+        $customer = ['customer_id' => '0000', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000'];
+        $device = ['device_type' => 'ios', 'device_token' => 'token'];
+        $calls = [
+            'create' => static fn (Bunce $bunce): array => $bunce->V1->Customers->create($customer),
+            'bulkCreate' => static fn (Bunce $bunce): array => $bunce->V1->Customers->bulkCreate([$customer]),
+            'get' => static fn (Bunce $bunce): array => $bunce->V1->Customers->get('0000'),
+            'bulkUpdate' => static fn (Bunce $bunce): array => $bunce->V1->Customers->bulkUpdate([$customer]),
+            'createDevices' => static fn (Bunce $bunce): array => $bunce->V1->Customers->createDevices('0000', [$device]),
+            'getDevices' => static fn (Bunce $bunce): array => $bunce->V1->Customers->getDevices('0000'),
+            'updateDevice' => static fn (Bunce $bunce): array => $bunce->V1->Customers->updateDevice('0000', ['current_device_token' => 'token']),
+        ];
+
+        foreach ($calls as $method => $call) {
+            try {
+                $call($this->bunce([$this->jsonResponse(['success' => true])]));
+                self::fail(sprintf('Expected %s() to throw a BunceException.', $method));
+            } catch (BunceException $exception) {
+                self::assertSame('The Bunce API response has no data.', $exception->getMessage(), $method);
+            }
+        }
+    }
 }

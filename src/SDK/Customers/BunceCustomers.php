@@ -28,7 +28,7 @@ class BunceCustomers
     {
         $response = $this->client->post('/customers', $customer);
         /** @var CustomerResponse $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -44,7 +44,7 @@ class BunceCustomers
     {
         $response = $this->client->post('/customers/bulk', ['customers' => $customers]);
         /** @var list<CustomerResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -58,7 +58,7 @@ class BunceCustomers
     {
         $response = $this->client->get('/customers/' . BunceClient::pathSegment($customerId, 'customer ID'));
         /** @var CustomerResponse $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -83,7 +83,7 @@ class BunceCustomers
     {
         $response = $this->client->put('/customers/bulk-update', ['customers' => $customers]);
         /** @var list<CustomerResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -98,7 +98,7 @@ class BunceCustomers
     {
         $response = $this->client->post('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', ['devices' => $devices]);
         /** @var list<DeviceResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -112,7 +112,7 @@ class BunceCustomers
     {
         $response = $this->client->get('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices');
         /** @var list<DeviceResponse> $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }
@@ -127,7 +127,7 @@ class BunceCustomers
     {
         $response = $this->client->patch('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', $device);
         /** @var DeviceResponse $data */
-        $data = $response['data'];
+        $data = BunceClient::data($response);
 
         return $data;
     }

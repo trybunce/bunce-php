@@ -195,6 +195,10 @@ $deleted = $bunce->V1->Events->delete('event-id');
 var_dump($deleted);
 ```
 
+#### Event parameter types
+
+Use `BunceEventParameterTypes::TEXT`, `::NUMERIC`, or `::TIMESTAMP` from the `trybunce\Bunce\SDK\Events` namespace.
+
 ### Messaging
 
 Send transactional messages and manage templates.

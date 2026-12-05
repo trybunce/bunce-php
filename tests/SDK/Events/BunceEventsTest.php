@@ -40,4 +40,14 @@ final class BunceEventsTest extends TestCase
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/events/a%20b%40c', (string) $this->lastRequest()->getUri());
     }
+    public function testTriggerSendsPayloadAndReturnsSuccess(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => true])]);
+        $payload = ['customer' => ['customer_id' => 'customer-1', 'email' => 'a@example.com'], 'purchased_at' => '2012-09-03T14:30:00Z'];
+
+        self::assertTrue($bunce->V1->Events->trigger('event-1', $payload));
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/events/trigger', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"event_id":"event-1","payload":{"customer":{"customer_id":"customer-1","email":"a@example.com"},"purchased_at":"2012-09-03T14:30:00Z"}}', (string) $this->lastRequest()->getBody());
+    }
 }

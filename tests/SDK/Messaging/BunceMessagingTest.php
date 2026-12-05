@@ -76,4 +76,14 @@ final class BunceMessagingTest extends TestCase
         self::assertFalse($bunce->V1->Messaging->sendSms(['phone_no' => '+2348100000000', 'message' => 'Hello']));
     }
 
+    public function testSendPushNotification(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true]), $this->jsonResponse(['success' => false])]);
+        self::assertTrue($bunce->V1->Messaging->sendPushNotification(['customer_id' => '1', 'title' => 'Hi', 'provider' => 'firebase']));
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/messaging/transactional/send/push-notification', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"customer_id":"1","title":"Hi","provider":"firebase"}', (string) $this->lastRequest()->getBody());
+        self::assertFalse($bunce->V1->Messaging->sendPushNotification(['customer_id' => '1', 'title' => 'Hi', 'provider' => 'firebase']));
+    }
+
 }

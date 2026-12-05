@@ -69,4 +69,10 @@ class BunceMessaging
         return ($this->client->post('/messaging/transactional/send/sms', $sms)['success'] ?? false) === true;
     }
 
+    /** @param array<string, mixed> $notification */
+    public function sendPushNotification(array $notification): bool
+    {
+        return ($this->client->post('/messaging/transactional/send/push-notification', $notification)['success'] ?? false) === true;
+    }
+
 }

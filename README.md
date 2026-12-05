@@ -397,6 +397,26 @@ Send and inspect broadcasts.
 
 <!-- module:broadcasts -->
 
+#### sendEmail()
+
+Sends an email broadcast. Returns `true` when the API reports success. Set `schedule_type` to `send-now` or `send-later`; `send-later` also needs `schedule_date`. Send to everyone with `all_customers`, or pass `recipients` of type `customer` or `segment`.
+
+```php
+$sent = $bunce->V1->Broadcasts->sendEmail([
+    'subject' => 'Our October newsletter',
+    'message' => 'Hello from Bunce',
+    'sender_email' => 'news@example.com',
+    'sender_name' => 'Example News',
+    'email' => 'news@example.com',
+    'message_type' => 'broadcast',
+    'schedule_type' => 'send-now',
+    'recipients' => [
+        'type' => 'customer',
+        'customers' => [['customer_id' => 'CUS-1', 'email' => 'ada@example.com']],
+    ],
+]);
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

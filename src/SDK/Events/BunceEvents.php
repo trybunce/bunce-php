@@ -14,4 +14,15 @@ class BunceEvents
     public function __construct(protected readonly BunceClient $client)
     {
     }
+    /**
+     * @param  array{name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>}  $event
+     * @return array<string, mixed>
+     */
+    public function create(array $event): array
+    {
+        /** @var array<string, mixed> $data */
+        $data = $this->client->post('/events', $event)['data'];
+
+        return $data;
+    }
 }

@@ -68,6 +68,13 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://x.test/v1', self::client(['baseUrl' => 'https://x.test/v1///'])->getBaseUrl());
     }
 
+    public function testAppendsV1WhenTheBaseUrlHasNoVersion(): void
+    {
+        self::assertSame('https://x.test/v1', self::client(['baseUrl' => 'https://x.test'])->getBaseUrl());
+        self::assertSame('https://x.test/v1', self::client(['baseUrl' => 'https://x.test/'])->getBaseUrl());
+        self::assertSame('https://x.test/api/v1', self::client(['baseUrl' => 'https://x.test/api'])->getBaseUrl());
+    }
+
     public function testRejectsABaseUrlThatIsNotAString(): void
     {
         $this->expectException(BunceConfigurationException::class);

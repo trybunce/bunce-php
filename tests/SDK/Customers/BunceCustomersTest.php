@@ -215,4 +215,11 @@ final class BunceCustomersTest extends TestCase
         self::assertFalse($result->hasNextPage());
     }
 
+    public function testListJoinsCustomerIds(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['data' => []]])]);
+        $bunce->V1->Customers->list(['customer_ids' => ['0000', '1111']]);
+        self::assertSame('customer_ids=0000%2C1111', $this->lastRequest()->getUri()->getQuery());
+    }
+
 }

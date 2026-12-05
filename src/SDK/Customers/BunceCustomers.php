@@ -118,6 +118,10 @@ class BunceCustomers
      */
     public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
     {
+        if (isset($query['customer_ids']) && is_array($query['customer_ids'])) {
+            $query['customer_ids'] = implode(',', $query['customer_ids']);
+        }
+
         return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
     }
 

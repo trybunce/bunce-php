@@ -58,6 +58,15 @@ class BunceClient
     }
 
     /**
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
+     */
+    public function post(string $endpoint, array $payload = []): array
+    {
+        return $this->send('POST', $endpoint, ['json' => $payload]);
+    }
+
+    /**
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */

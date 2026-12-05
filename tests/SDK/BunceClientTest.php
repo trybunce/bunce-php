@@ -254,6 +254,22 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/customers?search=a%20b%26c%3Dd', (string) $this->lastRequest()->getUri());
     }
 
+    public function testSendsPostRequestsWithAJsonBody(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->post('/customers', [
+            'email' => 'ada@example.test',
+            'attributes' => ['plan' => 'pro', 'seats' => 3],
+        ]);
+
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
+        self::assertSame(
+            '{"email":"ada@example.test","attributes":{"plan":"pro","seats":3}}',
+            (string) $this->lastRequest()->getBody()
+        );
+        self::assertSame(['application/json'], $this->lastRequest()->getHeader('Content-Type'));
+    }
+
     /**
      * @return array<string, array{array<string, mixed>, string}>
      */

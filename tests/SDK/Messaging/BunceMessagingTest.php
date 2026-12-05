@@ -47,4 +47,13 @@ final class BunceMessagingTest extends TestCase
         self::assertSame(['id' => 'item-1'], $result);
     }
 
+    public function testGet(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['id' => 'item-1']])]);
+        $result = $bunce->V1->Messaging->get('item @1');
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/messaging/transactional/item%20%401', (string) $this->lastRequest()->getUri());
+        self::assertSame(['id' => 'item-1'], $result);
+    }
+
 }

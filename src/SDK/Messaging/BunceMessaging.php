@@ -49,4 +49,12 @@ class BunceMessaging
         return $data;
     }
 
+    /** @return array<string, mixed> */
+    public function get(string $messageId): array
+    {
+        /** @var array<string, mixed> $data */
+        $data = $this->client->get('/messaging/transactional/' . BunceClient::pathSegment($messageId, 'message ID'))['data'];
+        return $data;
+    }
+
 }

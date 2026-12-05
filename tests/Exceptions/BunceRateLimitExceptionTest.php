@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\Tests\Exceptions;
 
 use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use trybunce\Bunce\Exceptions\BunceApiException;
 use trybunce\Bunce\Exceptions\BunceRateLimitException;
 use trybunce\Bunce\Tests\TestCase;
@@ -66,6 +67,40 @@ final class BunceRateLimitExceptionTest extends TestCase
     public function testReadsTheObsoleteRfc850DateForm(): void
     {
         self::assertSame(60, self::parse('Saturday, 05-Dec-26 10:01:00 GMT', self::NOW));
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function invalidRetryAfterProvider(): array
+    {
+        return [
+            'empty' => [''],
+            'words' => ['soon'],
+            'relative date words' => ['tomorrow'],
+            'negative seconds' => ['-5'],
+            'decimal seconds' => ['1.5'],
+            'seconds with a unit' => ['30s'],
+            'date without a time zone' => ['Sat, 05 Dec 2026 10:01:30'],
+            'date that does not exist' => ['Sat, 31 Feb 2026 10:01:30 GMT'],
+        ];
+    }
+
+    #[DataProvider('invalidRetryAfterProvider')]
+    public function testReturnsNullForAnInvalidRetryAfter(string $value): void
+    {
+        $exception = BunceRateLimitException::fromResponse($this->rateLimited(['Retry-After' => $value]));
+
+        self::assertNull($exception->getRetryAfter());
+        self::assertSame(429, $exception->getStatusCode());
+    }
+
+    public function testReturnsNullForAMissingRetryAfter(): void
+    {
+        $exception = BunceRateLimitException::fromResponse($this->rateLimited([]));
+
+        self::assertNull($exception->getRetryAfter());
+        self::assertSame('Too many requests', $exception->getMessage());
     }
 
     private static function parse(string $value, int $now): ?int

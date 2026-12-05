@@ -4,6 +4,9 @@
 
 `trybunce/bunce-php` is the PHP SDK for the [Bunce API](https://developers.bunce.so). It wraps the v1 REST API in a small, typed client.
 
+> [!NOTE]
+> This SDK is under development and is not yet published on Packagist. The features below describe the planned scope, and `composer require` will work once the first release is published.
+
 ## Features
 
 - **Six resources**: Customers, Events, Messaging, Segments, Attributes and Broadcasts from the Bunce v1 API, reached through `$bunce->V1`.

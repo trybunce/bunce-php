@@ -207,4 +207,12 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('next', $result->nextCursor());
     }
 
+    public function testListDoesNotSendAnEmptyQuery(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['data' => []]])]);
+        $result = $bunce->V1->Customers->list();
+        self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
+        self::assertFalse($result->hasNextPage());
+    }
+
 }

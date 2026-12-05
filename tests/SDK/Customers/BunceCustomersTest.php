@@ -118,4 +118,10 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('{"devices":[{"device_type":"ios","device_token":"token"}]}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testCreateDevicesReturnsTheApiResult(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
+        self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->createDevices('a b@c', [['device_type' => 'ios', 'device_token' => 'token']]));
+    }
+
 }

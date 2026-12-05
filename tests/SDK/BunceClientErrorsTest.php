@@ -10,6 +10,7 @@ use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Exceptions\BunceApiException;
+use trybunce\Bunce\Exceptions\BunceAuthenticationException;
 use trybunce\Bunce\Exceptions\BunceBadRequestException;
 use trybunce\Bunce\Exceptions\BunceRateLimitException;
 use trybunce\Bunce\SDK\BunceClient;
@@ -31,6 +32,10 @@ final class BunceClientErrorsTest extends TestCase
             '400 bad request' => [
                 new Response(400, $json, '{"success":false,"message":"Bad request"}'),
                 BunceBadRequestException::class,
+            ],
+            '401 authentication' => [
+                new Response(401, $json, '{"success":false,"message":"X-Authorization is required in headers"}'),
+                BunceAuthenticationException::class,
             ],
         ];
     }

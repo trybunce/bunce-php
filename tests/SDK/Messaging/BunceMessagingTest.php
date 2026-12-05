@@ -163,4 +163,29 @@ final class BunceMessagingTest extends TestCase
         self::assertSame('{"customer_id":"c1","whatsapp_template_id":"t1"}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testSendEmailWithEmptyVariables(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        $bunce->V1->Messaging->sendEmail(['template_id' => 't1', 'variables' => []]);
+        self::assertSame('{"template_id":"t1","variables":{}}', (string) $this->lastRequest()->getBody());
+    }
+
+    public function testSendSmsWithEmptyAndPopulatedVariables(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true]), $this->jsonResponse(['success' => true])]);
+        $bunce->V1->Messaging->sendSms(['template_id' => 't1', 'variables' => []]);
+        self::assertSame('{"template_id":"t1","variables":{}}', (string) $this->lastRequest()->getBody());
+        $bunce->V1->Messaging->sendSms(['template_id' => 't1', 'variables' => ['code' => '1234']]);
+        self::assertSame('{"template_id":"t1","variables":{"code":"1234"}}', (string) $this->lastRequest()->getBody());
+    }
+
+    public function testSendWhatsappWithEmptyAndPopulatedVariables(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true]), $this->jsonResponse(['success' => true])]);
+        $bunce->V1->Messaging->sendWhatsapp(['whatsapp_template_id' => 't1', 'variables' => []]);
+        self::assertSame('{"whatsapp_template_id":"t1","variables":{}}', (string) $this->lastRequest()->getBody());
+        $bunce->V1->Messaging->sendWhatsapp(['whatsapp_template_id' => 't1', 'variables' => ['code' => '1234']]);
+        self::assertSame('{"whatsapp_template_id":"t1","variables":{"code":"1234"}}', (string) $this->lastRequest()->getBody());
+    }
+
 }

@@ -67,12 +67,20 @@ class BunceMessaging
     /** @param  array{sender_email?: string, sender_name?: string, email?: string, message_type?: string, subject?: string, text?: string, html?: string, customer_id?: string, template_id?: string, email_template_id?: string, variables?: array<string, mixed>, customer?: array<string, mixed>, ...}  $email */
     public function sendEmail(array $email): bool
     {
+        if (($email['variables'] ?? null) === []) {
+            $email['variables'] = new \stdClass();
+        }
+
         return ($this->client->post('/messaging/transactional/send/email', $email)['success'] ?? false) === true;
     }
 
     /** @param  array{sender_id?: string, email?: string, customer_id?: string, subject?: string, message?: string, phone_no?: string, message_type?: string, template_id?: string, variables?: array<string, mixed>, customer?: array<string, mixed>, ...}  $sms */
     public function sendSms(array $sms): bool
     {
+        if (($sms['variables'] ?? null) === []) {
+            $sms['variables'] = new \stdClass();
+        }
+
         return ($this->client->post('/messaging/transactional/send/sms', $sms)['success'] ?? false) === true;
     }
 
@@ -89,6 +97,10 @@ class BunceMessaging
      */
     public function sendWhatsapp(array $message): bool
     {
+        if (($message['variables'] ?? null) === []) {
+            $message['variables'] = new \stdClass();
+        }
+
         return ($this->client->post('/messaging/transactional/send/whatsapp', $message)['success'] ?? false) === true;
     }
 

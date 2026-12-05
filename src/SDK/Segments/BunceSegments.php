@@ -53,4 +53,11 @@ class BunceSegments
         $data = $this->client->patch('/segments/' . $id, $segment)['data'];
         return $data;
     }
+    /** @param list<array{customer_id?: string, email?: string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>}> $customers */
+    public function addCustomers(string $segmentId, array $customers): bool
+    {
+        $id = BunceClient::pathSegment($segmentId, 'segment ID');
+        $response = $this->client->post('/segments/' . $id . '/customers', ['customers' => $customers]);
+        return ($response['success'] ?? false) === true;
+    }
 }

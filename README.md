@@ -91,6 +91,14 @@ Fetch one customer by ID.
 $result = $bunce->V1->Customers->get('0000');
 ```
 
+#### update()
+
+Update one customer.
+
+```php
+$result = $bunce->V1->Customers->update('0000', ['first_name' => 'Ada']);
+```
+
 ### Events
 
 Create and trigger events.

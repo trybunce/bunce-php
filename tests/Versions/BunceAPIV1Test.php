@@ -6,6 +6,7 @@ namespace trybunce\Bunce\Tests\Versions;
 
 use trybunce\Bunce\SDK\Customers\BunceCustomers;
 use trybunce\Bunce\SDK\Events\BunceEvents;
+use trybunce\Bunce\SDK\Messaging\BunceMessaging;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceAPIV1Test extends TestCase
@@ -21,5 +22,11 @@ final class BunceAPIV1Test extends TestCase
         $v1 = $this->bunce([])->V1;
         self::assertInstanceOf(BunceEvents::class, $v1->__get('Events'));
         self::assertSame($v1->__get('Events'), $v1->__get('Events'));
+    }
+    public function testExposesMessagingResource(): void
+    {
+        $v1 = $this->bunce([])->V1;
+        self::assertInstanceOf(BunceMessaging::class, $v1->__get('Messaging'));
+        self::assertSame($v1->__get('Messaging'), $v1->__get('Messaging'));
     }
 }

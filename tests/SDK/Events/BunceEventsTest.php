@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Events;
 
+use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceEventsTest extends TestCase
@@ -64,5 +65,31 @@ final class BunceEventsTest extends TestCase
         self::assertSame('DELETE', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/events', (string) $this->lastRequest()->getUri());
         self::assertSame('{"event_id":"event-1"}', (string) $this->lastRequest()->getBody());
+    }
+    public function testGetRejectsUnsafeIdsWithoutSendingRequests(): void
+    {
+        foreach (['', '  ', '.', '..', 'a/b'] as $id) {
+            $bunce = $this->bunce([]);
+            try {
+                $bunce->V1->Events->get($id);
+                self::fail('Expected an invalid event ID to be rejected.');
+            } catch (BunceInvalidArgumentException) {
+                self::assertSame([], $this->requests());
+            }
+        }
+    }
+
+    public function testListOmitsQueryByDefault(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
+        $bunce->V1->Events->list();
+        self::assertSame('https://api.bunce.so/v1/events', (string) $this->lastRequest()->getUri());
+    }
+
+    public function testMutationReturnsFalseWhenSuccessIsNotTrue(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => false]), $this->jsonResponse(['message' => 'ok'])]);
+        self::assertFalse($bunce->V1->Events->trigger('event-1', ['email' => 'a@example.com']));
+        self::assertFalse($bunce->V1->Events->delete('event-1'));
     }
 }

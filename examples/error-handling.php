@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-use trybunce\Bunce\Exceptions\BunceApiException;
-use trybunce\Bunce\Exceptions\BunceConfigurationException;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Exceptions\BunceRateLimitException;
-use trybunce\Bunce\Exceptions\BunceTransportException;
-use trybunce\Bunce\Exceptions\BunceValidationException;
+use Bunce\Exceptions\BunceApiException;
+use Bunce\Exceptions\BunceConfigurationException;
+use Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceRateLimitException;
+use Bunce\Exceptions\BunceTransportException;
+use Bunce\Exceptions\BunceValidationException;
 
 try {
     // The bootstrap throws a BunceConfigurationException when BUNCE_SECRET_KEY is not set.
-    /** @var \trybunce\Bunce\Bunce $bunce */
+    /** @var \Bunce\Bunce $bunce */
     $bunce = require __DIR__ . '/bootstrap.php';
 
-    $customer = $bunce->V1->Customers->get('0000');
+    $customer = $bunce->Customers->get('0000');
 
     echo 'Found the customer.' . PHP_EOL;
 } catch (BunceValidationException $e) {

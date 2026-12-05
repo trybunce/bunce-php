@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-/** @var \trybunce\Bunce\Bunce $bunce */
+/** @var \Bunce\Bunce $bunce */
 $bunce = require __DIR__ . '/../bootstrap.php';
 
-$event = $bunce->V1->Events->create([
+$event = $bunce->Events->create([
     'name' => 'Purchase',
     'description' => 'A completed purchase',
     'parameters' => [['name' => 'amount', 'type' => 'numeric', 'required' => true]],

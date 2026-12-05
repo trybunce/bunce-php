@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK;
+namespace Bunce\Tests\SDK;
 
+use Bunce\SDK\BunceBulkResult;
 use PHPUnit\Framework\TestCase;
-use trybunce\Bunce\SDK\BunceBulkResult;
 
 final class BunceBulkResultTest extends TestCase
 {

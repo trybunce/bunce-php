@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\Exceptions;
+namespace Bunce\Tests\Exceptions;
 
+use Bunce\Exceptions\BunceApiException;
+use Bunce\Exceptions\BunceException;
+use Bunce\Tests\TestCase;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
-use trybunce\Bunce\Exceptions\BunceApiException;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Tests\TestCase;
 
 final class BunceApiExceptionTest extends TestCase
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK;
+namespace Bunce\SDK;
 
-use trybunce\Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceException;
 
 /**
  * @implements \IteratorAggregate<int, array<string, mixed>>

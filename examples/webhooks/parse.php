@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
-use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
-use trybunce\Bunce\SDK\Webhooks\BunceWebhooks;
+use Bunce\Exceptions\BunceInvalidArgumentException;
+use Bunce\SDK\Webhooks\BunceWebhookEvents;
+use Bunce\SDK\Webhooks\BunceWebhooks;
 
 // Parsing a webhook needs no secret key, so this file skips examples/bootstrap.php.
 require __DIR__ . '/../../vendor/autoload.php';

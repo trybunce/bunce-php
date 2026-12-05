@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK\Attributes;
+namespace Bunce\Tests\SDK\Attributes;
 
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Tests\TestCase;
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceException;
+use Bunce\Tests\TestCase;
 
 final class BunceAttributesTest extends TestCase
 {
     public function testCreate(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['id' => 'a1', 'name' => 'Birthday', 'data_type' => 'timestamp']])]);
-        $result = $bunce->V1->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']);
+        $result = $bunce->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']);
         self::assertSame('POST', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/attributes', (string) $this->lastRequest()->getUri());
         self::assertSame('{"name":"Birthday","data_type":"timestamp"}', (string) $this->lastRequest()->getBody());
@@ -23,7 +23,7 @@ final class BunceAttributesTest extends TestCase
     public function testList(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['id' => 'a1', 'name' => 'Birthday', 'data_type' => 'timestamp']], 'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next']])]);
-        $result = $bunce->V1->Attributes->list(['per_page' => 5, 'cursor' => 'first']);
+        $result = $bunce->Attributes->list(['per_page' => 5, 'cursor' => 'first']);
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/attributes?per_page=5&cursor=first', (string) $this->lastRequest()->getUri());
         self::assertSame([['id' => 'a1', 'name' => 'Birthday', 'data_type' => 'timestamp']], $result->data);
@@ -33,7 +33,7 @@ final class BunceAttributesTest extends TestCase
     public function testUpdate(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['id' => 'a1', 'name' => 'New name', 'data_type' => 'text']])]);
-        $result = $bunce->V1->Attributes->update('a @1', ['name' => 'New name']);
+        $result = $bunce->Attributes->update('a @1', ['name' => 'New name']);
         self::assertSame('PATCH', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/attributes/a%20%401', (string) $this->lastRequest()->getUri());
         self::assertSame('{"name":"New name"}', (string) $this->lastRequest()->getBody());
@@ -43,17 +43,17 @@ final class BunceAttributesTest extends TestCase
     public function testDelete(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => true]), $this->jsonResponse(['success' => false])]);
-        self::assertTrue($bunce->V1->Attributes->delete('a @1'));
+        self::assertTrue($bunce->Attributes->delete('a @1'));
         self::assertSame('DELETE', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/attributes/a%20%401', (string) $this->lastRequest()->getUri());
         self::assertSame('', (string) $this->lastRequest()->getBody());
-        self::assertFalse($bunce->V1->Attributes->delete('a1'));
+        self::assertFalse($bunce->Attributes->delete('a1'));
     }
 
     public function testSetCustomerValues(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['saved' => [['id' => 'a1']], 'errors' => ['1' => 'Invalid value']]])]);
-        $result = $bunce->V1->Attributes->setCustomerValues([
+        $result = $bunce->Attributes->setCustomerValues([
             ['id' => 'a1', 'customer_email' => 'user@example.com', 'value' => 'Developer'],
             ['id' => 'a2', 'customer_id' => 'c1', 'value' => 'bad'],
         ]);
@@ -70,9 +70,9 @@ final class BunceAttributesTest extends TestCase
         foreach (['', 'a/b'] as $id) {
             $bunce = $this->bunce([]);
             try {
-                $bunce->V1->Attributes->update($id, ['name' => 'x']);
+                $bunce->Attributes->update($id, ['name' => 'x']);
                 self::fail('Unsafe attribute ID must be rejected.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -83,9 +83,9 @@ final class BunceAttributesTest extends TestCase
         foreach (['', 'a/b'] as $id) {
             $bunce = $this->bunce([]);
             try {
-                $bunce->V1->Attributes->delete($id);
+                $bunce->Attributes->delete($id);
                 self::fail('Unsafe attribute ID must be rejected.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -94,14 +94,14 @@ final class BunceAttributesTest extends TestCase
     public function testListHasNoDefaultQuery(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
-        $bunce->V1->Attributes->list();
+        $bunce->Attributes->list();
         self::assertSame('https://api.bunce.so/v1/attributes', (string) $this->lastRequest()->getUri());
     }
 
     public function testSetCustomerValuesWithEmbeddedCustomer(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['saved' => [], 'errors' => []]])]);
-        $result = $bunce->V1->Attributes->setCustomerValues([
+        $result = $bunce->Attributes->setCustomerValues([
             ['id' => 'a1', 'value' => 'Developer', 'customer' => ['customer_id' => 'c1', 'email' => 'user@example.com']],
         ]);
         self::assertSame('{"attributes":[{"id":"a1","value":"Developer","customer":{"customer_id":"c1","email":"user@example.com"}}]}', (string) $this->lastRequest()->getBody());
@@ -111,8 +111,8 @@ final class BunceAttributesTest extends TestCase
     public function testArrayMethodsRejectAResponseWithoutData(): void
     {
         $calls = [
-            'create' => static fn (Bunce $bunce): array => $bunce->V1->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']),
-            'update' => static fn (Bunce $bunce): array => $bunce->V1->Attributes->update('a1', ['name' => 'New name']),
+            'create' => static fn (Bunce $bunce): array => $bunce->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']),
+            'update' => static fn (Bunce $bunce): array => $bunce->Attributes->update('a1', ['name' => 'New name']),
         ];
 
         foreach ($calls as $method => $call) {

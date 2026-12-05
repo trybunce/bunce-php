@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Attributes;
+namespace Bunce\SDK\Attributes;
 
-use trybunce\Bunce\SDK\BunceBulkResult;
-use trybunce\Bunce\SDK\BunceClient;
-use trybunce\Bunce\SDK\BuncePaginatedResult;
+use Bunce\SDK\BunceBulkResult;
+use Bunce\SDK\BunceClient;
+use Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce attributes API.

@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests;
+namespace Bunce\Tests;
 
 use ArrayObject;
+use Bunce\Bunce;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
@@ -15,7 +16,6 @@ use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
 use Throwable;
-use trybunce\Bunce\Bunce;
 
 /**
  * Base class for unit tests: a Bunce client whose requests never leave the process.

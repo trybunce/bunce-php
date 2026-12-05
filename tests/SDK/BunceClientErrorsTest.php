@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK;
+namespace Bunce\Tests\SDK;
 
+use Bunce\Exceptions\BunceApiException;
+use Bunce\Exceptions\BunceAuthenticationException;
+use Bunce\Exceptions\BunceBadRequestException;
+use Bunce\Exceptions\BunceNotFoundException;
+use Bunce\Exceptions\BunceRateLimitException;
+use Bunce\Exceptions\BunceServerException;
+use Bunce\Exceptions\BunceValidationException;
+use Bunce\SDK\BunceClient;
+use Bunce\Tests\TestCase;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
-use trybunce\Bunce\Exceptions\BunceApiException;
-use trybunce\Bunce\Exceptions\BunceAuthenticationException;
-use trybunce\Bunce\Exceptions\BunceBadRequestException;
-use trybunce\Bunce\Exceptions\BunceNotFoundException;
-use trybunce\Bunce\Exceptions\BunceRateLimitException;
-use trybunce\Bunce\Exceptions\BunceServerException;
-use trybunce\Bunce\Exceptions\BunceValidationException;
-use trybunce\Bunce\SDK\BunceClient;
-use trybunce\Bunce\Tests\TestCase;
 
 /**
  * Maps the status code of an error response to a typed exception.

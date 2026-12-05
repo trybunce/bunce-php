@@ -10,7 +10,7 @@ First release of the PHP SDK for the Bunce v1 API.
 
 ### Added
 
-- `Bunce` entry class. Resources are reached through `$bunce->V1`, with PascalCase names (`Customers`, `Events`, `Messaging`, `Segments`, `Attributes`, `Broadcasts`).
+- `Bunce` entry class. Resources are properties of `Bunce` with PascalCase names, for example `$bunce->Customers` (`Customers`, `Events`, `Messaging`, `Segments`, `Attributes`, `Broadcasts`).
 - `Customers`: `create()`, `bulkCreate()`, `get()`, `update()`, `bulkUpdate()`, `list()`, `createDevices()`, `getDevices()` and `updateDevice()`.
 - `Events`: `create()`, `list()`, `get()`, `trigger()` and `delete()`.
 - `Messaging`: `createTemplate()`, `listTemplates()`, `getTemplate()`, `list()`, `get()`, `sendEmail()`, `sendSms()`, `sendPushNotification()` and `sendWhatsapp()`.

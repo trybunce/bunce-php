@@ -38,7 +38,7 @@
 
 ## Features
 
-- **Six resources**: Customers, Events, Messaging, Segments, Attributes and Broadcasts from the Bunce v1 API, reached through `$bunce->V1`.
+- **Six resources**: Customers, Events, Messaging, Segments, Attributes and Broadcasts from the Bunce v1 API, reached as properties, for example `$bunce->Customers`.
 - **Node SDK method names**: the methods follow `@bunce/node`, so code and docs carry over between the two SDKs. See [Coming from @bunce/node](#coming-from-buncenode).
 - **Plain return values**: arrays, booleans, and two small result objects, `BuncePaginatedResult` for cursor-paginated lists and `BunceBulkResult` for partial-success bulk calls.
 - **Typed exceptions**: API and transport failures raise typed `Bunce*Exception` classes that keep the response details.
@@ -66,7 +66,7 @@ composer require trybunce/bunce-php
 ### Configuration
 
 ```php
-use trybunce\Bunce\Bunce;
+use Bunce\Bunce;
 
 $bunce = new Bunce([
     'authentication' => ['secretKey' => (string) getenv('BUNCE_SECRET_KEY')],
@@ -83,20 +83,20 @@ $bunce = new Bunce([
 
 ## Error handling
 
-Every exception the SDK throws extends `trybunce\Bunce\Exceptions\BunceException`. A response with an error status throws a `BunceApiException` (or a subclass chosen by the status code). A request that gets no usable response throws a `BunceTransportException`. Catch the most specific class first.
+Every exception the SDK throws extends `Bunce\Exceptions\BunceException`. A response with an error status throws a `BunceApiException` (or a subclass chosen by the status code). A request that gets no usable response throws a `BunceTransportException`. Catch the most specific class first.
 
 ```php
-use trybunce\Bunce\Exceptions\BunceApiException;
-use trybunce\Bunce\Exceptions\BunceAuthenticationException;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Exceptions\BunceNotFoundException;
-use trybunce\Bunce\Exceptions\BunceRateLimitException;
-use trybunce\Bunce\Exceptions\BunceServerException;
-use trybunce\Bunce\Exceptions\BunceTransportException;
-use trybunce\Bunce\Exceptions\BunceValidationException;
+use Bunce\Exceptions\BunceApiException;
+use Bunce\Exceptions\BunceAuthenticationException;
+use Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceNotFoundException;
+use Bunce\Exceptions\BunceRateLimitException;
+use Bunce\Exceptions\BunceServerException;
+use Bunce\Exceptions\BunceTransportException;
+use Bunce\Exceptions\BunceValidationException;
 
 try {
-    $customer = $bunce->V1->Customers->get('0000');
+    $customer = $bunce->Customers->get('0000');
 } catch (BunceValidationException $e) {
     // 422: getErrors() holds the validation errors, as a map or a list.
     foreach ($e->getErrors() as $field => $messages) {
@@ -138,7 +138,7 @@ Manage customers and devices.
 Create a customer. The API requires a first name, last name, and phone number, plus a customer ID or email.
 
 ```php
-$result = $bunce->V1->Customers->create(['customer_id' => '0000', 'first_name' => 'Ada', 'last_name' => 'Doe', 'phone_no' => '+2348100000000']);
+$result = $bunce->Customers->create(['customer_id' => '0000', 'first_name' => 'Ada', 'last_name' => 'Doe', 'phone_no' => '+2348100000000']);
 ```
 
 #### bulkCreate()
@@ -146,7 +146,7 @@ $result = $bunce->V1->Customers->create(['customer_id' => '0000', 'first_name' =
 Create multiple customers.
 
 ```php
-$result = $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'first_name' => 'Ada', 'last_name' => 'Doe', 'phone_no' => '+2348100000000']]);
+$result = $bunce->Customers->bulkCreate([['customer_id' => '0000', 'first_name' => 'Ada', 'last_name' => 'Doe', 'phone_no' => '+2348100000000']]);
 ```
 
 #### list()
@@ -154,7 +154,7 @@ $result = $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'first_na
 List customers and page through results. Customer IDs and emails may be strings or lists.
 
 ```php
-$result = $bunce->V1->Customers->list(['per_page' => 20, 'customer_ids' => ['0000', '1111']]);
+$result = $bunce->Customers->list(['per_page' => 20, 'customer_ids' => ['0000', '1111']]);
 ```
 
 #### get()
@@ -162,7 +162,7 @@ $result = $bunce->V1->Customers->list(['per_page' => 20, 'customer_ids' => ['000
 Fetch one customer by ID.
 
 ```php
-$result = $bunce->V1->Customers->get('0000');
+$result = $bunce->Customers->get('0000');
 ```
 
 #### update()
@@ -170,7 +170,7 @@ $result = $bunce->V1->Customers->get('0000');
 Update one customer.
 
 ```php
-$result = $bunce->V1->Customers->update('0000', ['first_name' => 'Ada']);
+$result = $bunce->Customers->update('0000', ['first_name' => 'Ada']);
 ```
 
 #### bulkUpdate()
@@ -178,7 +178,7 @@ $result = $bunce->V1->Customers->update('0000', ['first_name' => 'Ada']);
 Update multiple customers.
 
 ```php
-$result = $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]);
+$result = $bunce->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]);
 ```
 
 #### createDevices()
@@ -186,7 +186,7 @@ $result = $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_na
 Add devices to a customer.
 
 ```php
-$result = $bunce->V1->Customers->createDevices('0000', [['device_type' => 'ios', 'device_token' => 'device-token']]);
+$result = $bunce->Customers->createDevices('0000', [['device_type' => 'ios', 'device_token' => 'device-token']]);
 ```
 
 #### getDevices()
@@ -194,7 +194,7 @@ $result = $bunce->V1->Customers->createDevices('0000', [['device_type' => 'ios',
 Fetch customer devices.
 
 ```php
-$result = $bunce->V1->Customers->getDevices('0000');
+$result = $bunce->Customers->getDevices('0000');
 ```
 
 #### updateDevice()
@@ -202,7 +202,7 @@ $result = $bunce->V1->Customers->getDevices('0000');
 Update a device by its current token.
 
 ```php
-$result = $bunce->V1->Customers->updateDevice('0000', ['current_device_token' => 'old-token', 'device_token' => 'new-token']);
+$result = $bunce->Customers->updateDevice('0000', ['current_device_token' => 'old-token', 'device_token' => 'new-token']);
 ```
 
 #### Constants
@@ -219,7 +219,7 @@ Create and trigger events.
 #### `create()`
 
 ```php
-$event = $bunce->V1->Events->create([
+$event = $bunce->Events->create([
     'name' => 'Purchase',
     'description' => 'A completed purchase',
     'parameters' => [['name' => 'amount', 'type' => 'numeric', 'required' => true]],
@@ -232,7 +232,7 @@ print_r($event);
 #### `list()`
 
 ```php
-$page = $bunce->V1->Events->list(['per_page' => 20]);
+$page = $bunce->Events->list(['per_page' => 20]);
 
 foreach ($page as $event) {
     print_r($event);
@@ -243,7 +243,7 @@ foreach ($page as $event) {
 #### `get()`
 
 ```php
-$event = $bunce->V1->Events->get('event-id');
+$event = $bunce->Events->get('event-id');
 
 print_r($event);
 ```
@@ -252,7 +252,7 @@ print_r($event);
 #### `trigger()`
 
 ```php
-$triggered = $bunce->V1->Events->trigger('event-id', [
+$triggered = $bunce->Events->trigger('event-id', [
     'email' => 'customer@example.com',
     'amount' => 42,
 ]);
@@ -264,14 +264,14 @@ var_dump($triggered);
 #### `delete()`
 
 ```php
-$deleted = $bunce->V1->Events->delete('event-id');
+$deleted = $bunce->Events->delete('event-id');
 
 var_dump($deleted);
 ```
 
 #### Event parameter types
 
-Use `BunceEventParameterTypes::TEXT`, `::NUMERIC`, or `::TIMESTAMP` from the `trybunce\Bunce\SDK\Events` namespace.
+Use `BunceEventParameterTypes::TEXT`, `::NUMERIC`, or `::TIMESTAMP` from the `Bunce\SDK\Events` namespace.
 
 ### Messaging
 
@@ -279,60 +279,60 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
-Messaging constants: `BunceTemplateChannels`, `BunceMessageChannels`, and `BuncePushProviders` in the `trybunce\Bunce\SDK\Messaging` namespace.
+Messaging constants: `BunceTemplateChannels`, `BunceMessageChannels`, and `BuncePushProviders` in the `Bunce\SDK\Messaging` namespace.
 
 #### createTemplate()
 
 ```php
-$result = $bunce->V1->Messaging->createTemplate(['subject' => 'Verification', 'message' => 'Code: {{code}}', 'channel' => 'sms']);
+$result = $bunce->Messaging->createTemplate(['subject' => 'Verification', 'message' => 'Code: {{code}}', 'channel' => 'sms']);
 ```
 
 #### listTemplates()
 
 ```php
-$result = $bunce->V1->Messaging->listTemplates(['per_page' => 20]);
+$result = $bunce->Messaging->listTemplates(['per_page' => 20]);
 ```
 
 #### getTemplate()
 
 ```php
-$result = $bunce->V1->Messaging->getTemplate('template-id');
+$result = $bunce->Messaging->getTemplate('template-id');
 ```
 
 #### sendEmail()
 
 ```php
-$result = $bunce->V1->Messaging->sendEmail(['sender_email' => 'sender@example.com', 'sender_name' => 'Sender', 'email' => 'user@example.com', 'message_type' => 'notification', 'subject' => 'Welcome', 'text' => 'Hello']);
+$result = $bunce->Messaging->sendEmail(['sender_email' => 'sender@example.com', 'sender_name' => 'Sender', 'email' => 'user@example.com', 'message_type' => 'notification', 'subject' => 'Welcome', 'text' => 'Hello']);
 ```
 
 #### sendSms()
 
 ```php
-$result = $bunce->V1->Messaging->sendSms(['sender_id' => 'Bunce', 'customer_id' => 'customer-id', 'phone_no' => '+2348100000000', 'subject' => 'Welcome', 'message' => 'Hello']);
+$result = $bunce->Messaging->sendSms(['sender_id' => 'Bunce', 'customer_id' => 'customer-id', 'phone_no' => '+2348100000000', 'subject' => 'Welcome', 'message' => 'Hello']);
 ```
 
 #### sendPushNotification()
 
 ```php
-$result = $bunce->V1->Messaging->sendPushNotification(['customer_id' => 'customer-id', 'title' => 'Hello', 'message' => 'Welcome', 'provider' => 'firebase']);
+$result = $bunce->Messaging->sendPushNotification(['customer_id' => 'customer-id', 'title' => 'Hello', 'message' => 'Welcome', 'provider' => 'firebase']);
 ```
 
 #### sendWhatsapp()
 
 ```php
-$result = $bunce->V1->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 'template-id']);
+$result = $bunce->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 'template-id']);
 ```
 
 #### list()
 
 ```php
-$result = $bunce->V1->Messaging->list(['per_page' => 20]);
+$result = $bunce->Messaging->list(['per_page' => 20]);
 ```
 
 #### get()
 
 ```php
-$result = $bunce->V1->Messaging->get('message-id');
+$result = $bunce->Messaging->get('message-id');
 ```
 
 ### Segments
@@ -345,7 +345,7 @@ Manage customer segments.
 #### `create()`
 
 ```php
-$segment = $bunce->V1->Segments->create([
+$segment = $bunce->Segments->create([
     'name' => 'Loyal customers',
     'description' => 'Customers in the loyalty program',
 ]);
@@ -357,7 +357,7 @@ print_r($segment);
 #### `list()`
 
 ```php
-$segments = $bunce->V1->Segments->list(['page' => 1, 'per_page' => 20]);
+$segments = $bunce->Segments->list(['page' => 1, 'per_page' => 20]);
 
 print_r($segments);
 ```
@@ -366,7 +366,7 @@ print_r($segments);
 #### `get()`
 
 ```php
-$segment = $bunce->V1->Segments->get('segment-id');
+$segment = $bunce->Segments->get('segment-id');
 
 print_r($segment);
 ```
@@ -375,7 +375,7 @@ print_r($segment);
 #### `update()`
 
 ```php
-$segment = $bunce->V1->Segments->update('segment-id', ['name' => 'Loyal members']);
+$segment = $bunce->Segments->update('segment-id', ['name' => 'Loyal members']);
 
 print_r($segment);
 ```
@@ -384,7 +384,7 @@ print_r($segment);
 #### `addCustomers()`
 
 ```php
-$added = $bunce->V1->Segments->addCustomers('segment-id', [
+$added = $bunce->Segments->addCustomers('segment-id', [
     ['customer_id' => 'customer-1', 'email' => 'customer@example.com'],
 ]);
 
@@ -395,7 +395,7 @@ var_dump($added);
 #### `addAllCustomers()`
 
 ```php
-$added = $bunce->V1->Segments->addAllCustomers('segment-id');
+$added = $bunce->Segments->addAllCustomers('segment-id');
 
 var_dump($added);
 ```
@@ -404,14 +404,14 @@ var_dump($added);
 #### `removeCustomers()`
 
 ```php
-$removed = $bunce->V1->Segments->removeCustomers('segment-id', ['customer-1']);
+$removed = $bunce->Segments->removeCustomers('segment-id', ['customer-1']);
 
 var_dump($removed);
 ```
 
 #### Segment types
 
-Use `BunceSegmentTypes::AUTOMATIC` or `BunceSegmentTypes::MANUAL` from the `trybunce\Bunce\SDK\Segments` namespace. Adding customer objects creates or updates the customer records.
+Use `BunceSegmentTypes::AUTOMATIC` or `BunceSegmentTypes::MANUAL` from the `Bunce\SDK\Segments` namespace. Adding customer objects creates or updates the customer records.
 
 ### Attributes
 
@@ -419,36 +419,36 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
-`BunceAttributeDataTypes` provides `TEXT`, `TIMESTAMP`, and `NUMERIC` constants in the `trybunce\Bunce\SDK\Attributes` namespace. For timestamp values, use the documented UTC form `YYYY-MM-DDTHH:MM:SSZ`; Bunce skips invalid values. Check `BunceBulkResult::errors` for rejected rows.
+`BunceAttributeDataTypes` provides `TEXT`, `TIMESTAMP`, and `NUMERIC` constants in the `Bunce\SDK\Attributes` namespace. For timestamp values, use the documented UTC form `YYYY-MM-DDTHH:MM:SSZ`; Bunce skips invalid values. Check `BunceBulkResult::errors` for rejected rows.
 
 #### create()
 
 ```php
-$result = $bunce->V1->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']);
+$result = $bunce->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']);
 ```
 
 #### list()
 
 ```php
-$result = $bunce->V1->Attributes->list(['per_page' => 20]);
+$result = $bunce->Attributes->list(['per_page' => 20]);
 ```
 
 #### update()
 
 ```php
-$result = $bunce->V1->Attributes->update('attribute-id', ['name' => 'Birth date']);
+$result = $bunce->Attributes->update('attribute-id', ['name' => 'Birth date']);
 ```
 
 #### delete()
 
 ```php
-$result = $bunce->V1->Attributes->delete('attribute-id');
+$result = $bunce->Attributes->delete('attribute-id');
 ```
 
 #### setCustomerValues()
 
 ```php
-$result = $bunce->V1->Attributes->setCustomerValues([['id' => 'attribute-id', 'customer_id' => 'customer-id', 'value' => '1990-01-01T00:00:00Z']]);
+$result = $bunce->Attributes->setCustomerValues([['id' => 'attribute-id', 'customer_id' => 'customer-id', 'value' => '1990-01-01T00:00:00Z']]);
 ```
 
 ### Broadcasts
@@ -462,7 +462,7 @@ Send and inspect broadcasts.
 Sends an email broadcast. Returns `true` when the API reports success. Set `schedule_type` to `send-now` or `send-later`; `send-later` also needs `schedule_date`. Send to everyone with `all_customers`, or pass `recipients` of type `customer` or `segment`.
 
 ```php
-$sent = $bunce->V1->Broadcasts->sendEmail([
+$sent = $bunce->Broadcasts->sendEmail([
     'subject' => 'Our October newsletter',
     'message' => 'Hello from Bunce',
     'sender_email' => 'news@example.com',
@@ -482,7 +482,7 @@ $sent = $bunce->V1->Broadcasts->sendEmail([
 Sends an SMS broadcast. `track_links` and `include_unsubscribe_link` are required. Returns `true` when the API reports success.
 
 ```php
-$sent = $bunce->V1->Broadcasts->sendSms([
+$sent = $bunce->Broadcasts->sendSms([
     'subject' => 'Flash sale',
     'message' => 'Everything is 20% off today',
     'track_links' => true,
@@ -497,7 +497,7 @@ $sent = $bunce->V1->Broadcasts->sendSms([
 Sends a push notification broadcast. Customers in `recipients` need `devices`, each with a `device_type` and a `device_token`. Returns `true` when the API reports success.
 
 ```php
-$sent = $bunce->V1->Broadcasts->sendPushNotification([
+$sent = $bunce->Broadcasts->sendPushNotification([
     'subject' => 'New feature',
     'message' => 'Open the app to try it',
     'schedule_type' => 'send-now',
@@ -516,7 +516,7 @@ $sent = $bunce->V1->Broadcasts->sendPushNotification([
 Sends a WhatsApp broadcast. `whatsapp_template_id` is required. Returns `true` when the API reports success.
 
 ```php
-$sent = $bunce->V1->Broadcasts->sendWhatsapp([
+$sent = $bunce->Broadcasts->sendWhatsapp([
     'subject' => 'Order update',
     'message' => 'Your order has shipped',
     'whatsapp_template_id' => '77384334',
@@ -530,14 +530,14 @@ $sent = $bunce->V1->Broadcasts->sendWhatsapp([
 Returns one page of broadcasts as a `BuncePaginatedResult`. The optional query takes `per_page` and `cursor`.
 
 ```php
-$page = $bunce->V1->Broadcasts->list(['per_page' => 20]);
+$page = $bunce->Broadcasts->list(['per_page' => 20]);
 
 foreach ($page as $broadcast) {
     echo $broadcast['id'], ' ', $broadcast['channel'], PHP_EOL;
 }
 
 if ($page->hasNextPage()) {
-    $next = $bunce->V1->Broadcasts->list(['cursor' => $page->nextCursor()]);
+    $next = $bunce->Broadcasts->list(['cursor' => $page->nextCursor()]);
 }
 ```
 
@@ -546,7 +546,7 @@ if ($page->hasNextPage()) {
 Returns one broadcast as an array, with its totals and tracked `links`. The ID is checked before the request: an empty value, `.`, `..` or a value that contains `/` throws `BunceInvalidArgumentException`.
 
 ```php
-$broadcast = $bunce->V1->Broadcasts->get('9e73ddb2-1a6c-4165-8609-e225413f3226');
+$broadcast = $bunce->Broadcasts->get('9e73ddb2-1a6c-4165-8609-e225413f3226');
 
 echo $broadcast['subject'], ': ', $broadcast['total_sent'], ' sent', PHP_EOL;
 ```
@@ -556,7 +556,7 @@ echo $broadcast['subject'], ': ', $broadcast['total_sent'], ' sent', PHP_EOL;
 Returns one page of delivery and engagement logs as a `BuncePaginatedResult`, newest first. Every filter is optional: `statuses`, `channel`, `broadcast_id`, `customer_ids`, `from`, `to`, `per_page` and `cursor`. Logs cover the last 3 months. The `broadcast` and `customer` keys of a log are `null` when the record can no longer be resolved.
 
 ```php
-$logs = $bunce->V1->Broadcasts->listLogs([
+$logs = $bunce->Broadcasts->listLogs([
     'statuses' => ['sent', 'opened'],
     'customer_ids' => ['CUS-1'],
     'from' => '2026-11-01',
@@ -580,11 +580,11 @@ Use these constants instead of string literals.
 | `BunceBroadcastLogStatuses` | `SENT`, `DELIVERED`, `OPENED`, `CLICKED`, `BOUNCED`, `FAILED`, `COMPLAINED`, `UNSUBSCRIBED` |
 
 ```php
-use trybunce\Bunce\SDK\Broadcasts\BunceBroadcastLogStatuses;
-use trybunce\Bunce\SDK\Broadcasts\BunceRecipientTypes;
-use trybunce\Bunce\SDK\Broadcasts\BunceScheduleTypes;
+use Bunce\SDK\Broadcasts\BunceBroadcastLogStatuses;
+use Bunce\SDK\Broadcasts\BunceRecipientTypes;
+use Bunce\SDK\Broadcasts\BunceScheduleTypes;
 
-$bunce->V1->Broadcasts->sendWhatsapp([
+$bunce->Broadcasts->sendWhatsapp([
     'subject' => 'Order update',
     'message' => 'Your order has shipped',
     'whatsapp_template_id' => '77384334',
@@ -592,7 +592,7 @@ $bunce->V1->Broadcasts->sendWhatsapp([
     'recipients' => ['type' => BunceRecipientTypes::SEGMENT, 'segments' => ['seg-1']],
 ]);
 
-$logs = $bunce->V1->Broadcasts->listLogs(['statuses' => [BunceBroadcastLogStatuses::FAILED]]);
+$logs = $bunce->Broadcasts->listLogs(['statuses' => [BunceBroadcastLogStatuses::FAILED]]);
 ```
 
 ### Webhooks
@@ -603,11 +603,11 @@ Handle outgoing Bunce webhook events.
 
 #### BunceWebhooks::parse()
 
-Turn the raw request body of an incoming webhook into an array. `BunceWebhooks` is a static helper, not a `V1` resource. It needs no secret key and sends no request.
+Turn the raw request body of an incoming webhook into an array. `BunceWebhooks` is a static helper, not a resource on `Bunce`. It needs no secret key and sends no request.
 
 ```php
-use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
-use trybunce\Bunce\SDK\Webhooks\BunceWebhooks;
+use Bunce\SDK\Webhooks\BunceWebhookEvents;
+use Bunce\SDK\Webhooks\BunceWebhooks;
 
 $event = BunceWebhooks::parse((string) file_get_contents('php://input'));
 
@@ -640,7 +640,7 @@ Cursor-based list methods return a `BuncePaginatedResult`. Its `data` and `meta`
 $cursor = null;
 do {
     $query = $cursor === null ? [] : ['cursor' => $cursor];
-    $page = $bunce->V1->Customers->list($query);
+    $page = $bunce->Customers->list($query);
 
     foreach ($page as $customer) {
         // Process the customer.
@@ -655,7 +655,7 @@ do {
 Bulk attribute updates return a `BunceBulkResult`. Its `saved` property contains saved rows; `errors` maps failed row indexes to messages. Check `hasErrors()` even when the API request succeeds.
 
 ```php
-$result = $bunce->V1->Attributes->setCustomerValues($values);
+$result = $bunce->Attributes->setCustomerValues($values);
 
 if ($result->hasErrors()) {
     foreach ($result->errors as $row => $message) {
@@ -666,7 +666,7 @@ if ($result->hasErrors()) {
 
 ### Exception classes
 
-All classes live in `trybunce\Bunce\Exceptions`.
+All classes live in `Bunce\Exceptions`.
 
 | Class | Status | Thrown when | Extra methods |
 | --- | --- | --- | --- |
@@ -698,41 +698,41 @@ See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for AP
 
 ## Coming from @bunce/node
 
-The method names follow the [`@bunce/node`](https://github.com/trybunce/bunce-node) SDK, so a call carries over with two changes. The resource moves from `bunce.customers` to `$bunce->V1->Customers`, and the payload is a PHP array. `@bunce/node` resolves to the raw axios response, so you read `response.data.data`. A PHP method returns that `data` for you, or a `bool` or a result object.
+The method names follow the [`@bunce/node`](https://github.com/trybunce/bunce-node) SDK, so a call carries over with two changes. The resource moves from `bunce.customers` to `$bunce->Customers`, and the payload is a PHP array. `@bunce/node` resolves to the raw axios response, so you read `response.data.data`. A PHP method returns that `data` for you, or a `bool` or a result object.
 
 | `@bunce/node` | PHP | PHP returns |
 | --- | --- | --- |
 | `new Bunce(apiKey, { baseURL, timeout })` | `new Bunce(['authentication' => ['secretKey' => $key], 'clientOptions' => ['baseUrl' => $url, 'timeout' => 30]])` | `Bunce` (the `timeout` is in seconds) |
-| `bunce.customers.create(customer)` | `$bunce->V1->Customers->create($customer)` | `array` |
-| `bunce.customers.bulkCreate({ customers })` | `$bunce->V1->Customers->bulkCreate($customers)` | `array` (a `list` of customers) |
-| `bunce.customers.list(query)` | `$bunce->V1->Customers->list($query)` | `BuncePaginatedResult` |
-| `bunce.customers.get(id)` | `$bunce->V1->Customers->get($id)` | `array` |
-| `bunce.customers.update(id, customer)` | `$bunce->V1->Customers->update($id, $customer)` | `bool` |
-| `bunce.customers.bulkUpdate({ customers })` | `$bunce->V1->Customers->bulkUpdate($customers)` | `array` |
-| `bunce.customers.createDevices(id, { devices })` | `$bunce->V1->Customers->createDevices($id, $devices)` | `array` |
-| `bunce.customers.getDevices(id)` | `$bunce->V1->Customers->getDevices($id)` | `array` |
-| `bunce.customers.updateDevice(id, device)` | `$bunce->V1->Customers->updateDevice($id, $device)` | `array` |
-| `bunce.events.create(event)` | `$bunce->V1->Events->create($event)` | `array` |
-| `bunce.events.get(id)` | `$bunce->V1->Events->get($id)` | `array` |
-| `bunce.events.list(query)` | `$bunce->V1->Events->list($query)` | `BuncePaginatedResult` |
-| `bunce.events.trigger({ event_id, payload })` | `$bunce->V1->Events->trigger($eventId, $payload)` | `bool` |
-| `bunce.events.delete(id)` | `$bunce->V1->Events->delete($id)` | `bool` |
-| `bunce.messaging.createTemplate(template)` | `$bunce->V1->Messaging->createTemplate($template)` | `array` |
-| `bunce.messaging.listTemplates(query)` | `$bunce->V1->Messaging->listTemplates($query)` | `BuncePaginatedResult` |
-| `bunce.messaging.getTemplate(id)` | `$bunce->V1->Messaging->getTemplate($id)` | `array` |
-| `bunce.messaging.sendEmail(email)` | `$bunce->V1->Messaging->sendEmail($email)` | `bool` |
-| `bunce.messaging.sendSms(sms)` | `$bunce->V1->Messaging->sendSms($sms)` | `bool` |
-| `bunce.messaging.sendPushNotification(notification)` | `$bunce->V1->Messaging->sendPushNotification($notification)` | `bool` |
-| `bunce.messaging.sendWhatsapp(message)` | `$bunce->V1->Messaging->sendWhatsapp($message)` | `bool` |
-| `bunce.messaging.list(query)` | `$bunce->V1->Messaging->list($query)` | `BuncePaginatedResult` |
-| `bunce.messaging.get(id)` | `$bunce->V1->Messaging->get($id)` | `array` |
-| `bunce.segments.create(segment)` | `$bunce->V1->Segments->create($segment)` | `array` |
-| `bunce.segments.list(query)` | `$bunce->V1->Segments->list($query)` | `array` (page-based, no cursor) |
-| `bunce.segments.get(id)` | `$bunce->V1->Segments->get($id)` | `array` |
-| `bunce.segments.update(id, segment)` | `$bunce->V1->Segments->update($id, $segment)` | `array` |
-| `bunce.segments.addCustomers(id, { customers })` | `$bunce->V1->Segments->addCustomers($id, $customers)` | `bool` |
-| `bunce.segments.addAllCustomers(id)` | `$bunce->V1->Segments->addAllCustomers($id)` | `bool` |
-| `bunce.segments.removeCustomers(id, { customers })` | `$bunce->V1->Segments->removeCustomers($id, $customers)` | `bool` |
+| `bunce.customers.create(customer)` | `$bunce->Customers->create($customer)` | `array` |
+| `bunce.customers.bulkCreate({ customers })` | `$bunce->Customers->bulkCreate($customers)` | `array` (a `list` of customers) |
+| `bunce.customers.list(query)` | `$bunce->Customers->list($query)` | `BuncePaginatedResult` |
+| `bunce.customers.get(id)` | `$bunce->Customers->get($id)` | `array` |
+| `bunce.customers.update(id, customer)` | `$bunce->Customers->update($id, $customer)` | `bool` |
+| `bunce.customers.bulkUpdate({ customers })` | `$bunce->Customers->bulkUpdate($customers)` | `array` |
+| `bunce.customers.createDevices(id, { devices })` | `$bunce->Customers->createDevices($id, $devices)` | `array` |
+| `bunce.customers.getDevices(id)` | `$bunce->Customers->getDevices($id)` | `array` |
+| `bunce.customers.updateDevice(id, device)` | `$bunce->Customers->updateDevice($id, $device)` | `array` |
+| `bunce.events.create(event)` | `$bunce->Events->create($event)` | `array` |
+| `bunce.events.get(id)` | `$bunce->Events->get($id)` | `array` |
+| `bunce.events.list(query)` | `$bunce->Events->list($query)` | `BuncePaginatedResult` |
+| `bunce.events.trigger({ event_id, payload })` | `$bunce->Events->trigger($eventId, $payload)` | `bool` |
+| `bunce.events.delete(id)` | `$bunce->Events->delete($id)` | `bool` |
+| `bunce.messaging.createTemplate(template)` | `$bunce->Messaging->createTemplate($template)` | `array` |
+| `bunce.messaging.listTemplates(query)` | `$bunce->Messaging->listTemplates($query)` | `BuncePaginatedResult` |
+| `bunce.messaging.getTemplate(id)` | `$bunce->Messaging->getTemplate($id)` | `array` |
+| `bunce.messaging.sendEmail(email)` | `$bunce->Messaging->sendEmail($email)` | `bool` |
+| `bunce.messaging.sendSms(sms)` | `$bunce->Messaging->sendSms($sms)` | `bool` |
+| `bunce.messaging.sendPushNotification(notification)` | `$bunce->Messaging->sendPushNotification($notification)` | `bool` |
+| `bunce.messaging.sendWhatsapp(message)` | `$bunce->Messaging->sendWhatsapp($message)` | `bool` |
+| `bunce.messaging.list(query)` | `$bunce->Messaging->list($query)` | `BuncePaginatedResult` |
+| `bunce.messaging.get(id)` | `$bunce->Messaging->get($id)` | `array` |
+| `bunce.segments.create(segment)` | `$bunce->Segments->create($segment)` | `array` |
+| `bunce.segments.list(query)` | `$bunce->Segments->list($query)` | `array` (page-based, no cursor) |
+| `bunce.segments.get(id)` | `$bunce->Segments->get($id)` | `array` |
+| `bunce.segments.update(id, segment)` | `$bunce->Segments->update($id, $segment)` | `array` |
+| `bunce.segments.addCustomers(id, { customers })` | `$bunce->Segments->addCustomers($id, $customers)` | `bool` |
+| `bunce.segments.addAllCustomers(id)` | `$bunce->Segments->addAllCustomers($id)` | `bool` |
+| `bunce.segments.removeCustomers(id, { customers })` | `$bunce->Segments->removeCustomers($id, $customers)` | `bool` |
 
 Differences to know about:
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Webhooks;
+namespace Bunce\SDK\Webhooks;
 
 /**
  * Event names Bunce sends in the `event` field of an outgoing webhook.

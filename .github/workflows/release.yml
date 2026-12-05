@@ -54,7 +54,7 @@ jobs:
 
       - name: Check version against Bunce::VERSION
         run: |
-          declared="$(php -r 'require "vendor/autoload.php"; echo \trybunce\Bunce\Bunce::VERSION;')"
+          declared="$(php -r 'require "vendor/autoload.php"; echo \Bunce\Bunce::VERSION;')"
           if [ "$declared" != "$VERSION" ]; then
             echo "::error::Bunce::VERSION is $declared but the release input is $VERSION. Update src/Bunce.php first."
             exit 1

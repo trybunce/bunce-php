@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Exceptions;
+namespace Bunce\Exceptions;
 
 use Psr\Http\Message\ResponseInterface;
 

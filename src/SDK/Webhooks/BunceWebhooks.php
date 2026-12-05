@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Webhooks;
+namespace Bunce\SDK\Webhooks;
 
+use Bunce\Exceptions\BunceInvalidArgumentException;
 use JsonException;
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 
 /**
  * Parses outgoing Bunce webhook payloads.
  *
- * This class is not a V1 resource. It needs no secret key and sends no request.
+ * This class is not a resource on `Bunce`. It needs no secret key and sends no request.
  */
 class BunceWebhooks
 {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Versions;
+namespace Bunce\Versions;
 
-use trybunce\Bunce\SDK\Attributes\BunceAttributes;
-use trybunce\Bunce\SDK\Broadcasts\BunceBroadcasts;
-use trybunce\Bunce\SDK\BunceClient;
-use trybunce\Bunce\SDK\Customers\BunceCustomers;
-use trybunce\Bunce\SDK\Events\BunceEvents;
-use trybunce\Bunce\SDK\Messaging\BunceMessaging;
-use trybunce\Bunce\SDK\Segments\BunceSegments;
+use Bunce\SDK\Attributes\BunceAttributes;
+use Bunce\SDK\Broadcasts\BunceBroadcasts;
+use Bunce\SDK\BunceClient;
+use Bunce\SDK\Customers\BunceCustomers;
+use Bunce\SDK\Events\BunceEvents;
+use Bunce\SDK\Messaging\BunceMessaging;
+use Bunce\SDK\Segments\BunceSegments;
 
 /**
  * The v1 API: one shared client and the resources that use it.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Customers;
+namespace Bunce\SDK\Customers;
 
 abstract class BunceDeviceTypes
 {

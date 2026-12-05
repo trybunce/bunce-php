@@ -2,8 +2,14 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK;
+namespace Bunce\Tests\SDK;
 
+use Bunce\Exceptions\BunceConfigurationException;
+use Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceInvalidArgumentException;
+use Bunce\Exceptions\BunceTransportException;
+use Bunce\SDK\BunceClient;
+use Bunce\Tests\TestCase;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Exception\ResponseTimeoutException;
@@ -16,12 +22,6 @@ use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
-use trybunce\Bunce\Exceptions\BunceConfigurationException;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
-use trybunce\Bunce\Exceptions\BunceTransportException;
-use trybunce\Bunce\SDK\BunceClient;
-use trybunce\Bunce\Tests\TestCase;
 
 /**
  * @phpstan-type ClientOptions array{

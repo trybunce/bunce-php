@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Events;
+namespace Bunce\SDK\Events;
 
 abstract class BunceEventParameterTypes
 {

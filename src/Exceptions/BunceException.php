@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Exceptions;
+namespace Bunce\Exceptions;
 
 /**
  * Base class for every exception the Bunce SDK throws on its own.

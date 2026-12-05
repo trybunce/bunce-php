@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace trybunce\Bunce\Tests\SDK;
+
+use PHPUnit\Framework\TestCase;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
+
+final class BuncePaginatedResultTest extends TestCase
+{
+    public function testReadsTopLevelDataAndMeta(): void
+    {
+        $data = [['id' => 'one'], ['id' => 'two']];
+        $meta = [
+            'has_next_page' => true,
+            'has_prev_page' => false,
+            'next_page_cursor' => 'next',
+            'prev_page_cursor' => null,
+            'per_page' => 20,
+        ];
+
+        $result = BuncePaginatedResult::fromResponse(['data' => $data, 'meta' => $meta]);
+
+        self::assertSame($data, $result->data);
+        self::assertSame($meta, $result->meta);
+    }
+}

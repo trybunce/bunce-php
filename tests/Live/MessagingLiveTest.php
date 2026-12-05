@@ -17,4 +17,13 @@ final class MessagingLiveTest extends LiveTestCase
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
     }
+
+    public function testGetTemplateReturnsTheFirstListedTemplate(): void
+    {
+        $id = $this->firstId($this->bunce->V1->Messaging->listTemplates(), 'id');
+
+        $template = $this->bunce->V1->Messaging->getTemplate($id);
+
+        self::assertArrayHasKey('id', $template);
+    }
 }

@@ -205,6 +205,13 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+#### list()
+
+```php
+$result = $bunce->V1->Messaging->list(['per_page' => 20]);
+```
+
+
 #### sendWhatsapp()
 
 ```php

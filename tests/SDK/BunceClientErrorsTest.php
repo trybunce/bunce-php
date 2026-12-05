@@ -46,6 +46,10 @@ final class BunceClientErrorsTest extends TestCase
                 new Response(405, $json, '{"message":"Method Not Allowed"}'),
                 BunceApiException::class,
             ],
+            '409 conflict has no dedicated class' => [
+                new Response(409, $json, '{"success":false,"message":"Conflict"}'),
+                BunceApiException::class,
+            ],
         ];
     }
 

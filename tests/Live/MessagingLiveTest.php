@@ -34,4 +34,13 @@ final class MessagingLiveTest extends LiveTestCase
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
     }
+
+    public function testGetReturnsTheFirstListedMessage(): void
+    {
+        $id = $this->firstId($this->bunce->V1->Messaging->list(), 'id');
+
+        $message = $this->bunce->V1->Messaging->get($id);
+
+        self::assertArrayHasKey('id', $message);
+    }
 }

@@ -51,6 +51,50 @@ $bunce = new Bunce([
 | `clientOptions.connectTimeout` | Connection timeout in seconds | `10` |
 | `clientOptions.handler` | Custom Guzzle handler | Guzzle default |
 
+## Error handling
+
+Every exception the SDK throws extends `trybunce\Bunce\Exceptions\BunceException`. A response with an error status throws a `BunceApiException` (or a subclass chosen by the status code). A request that gets no usable response throws a `BunceTransportException`. Catch the most specific class first.
+
+```php
+use trybunce\Bunce\Exceptions\BunceApiException;
+use trybunce\Bunce\Exceptions\BunceAuthenticationException;
+use trybunce\Bunce\Exceptions\BunceException;
+use trybunce\Bunce\Exceptions\BunceNotFoundException;
+use trybunce\Bunce\Exceptions\BunceRateLimitException;
+use trybunce\Bunce\Exceptions\BunceServerException;
+use trybunce\Bunce\Exceptions\BunceTransportException;
+use trybunce\Bunce\Exceptions\BunceValidationException;
+
+try {
+    $customer = $bunce->V1->Customers->get('0000');
+} catch (BunceValidationException $e) {
+    // 422: getErrors() holds the validation errors, as a map or a list.
+    foreach ($e->getErrors() as $field => $messages) {
+        // Handle the error.
+    }
+} catch (BunceRateLimitException $e) {
+    // 429: wait for getRetryAfter() seconds, or null when the API did not say.
+    $seconds = $e->getRetryAfter();
+} catch (BunceAuthenticationException $e) {
+    // 401: the secret key is missing or wrong.
+} catch (BunceNotFoundException $e) {
+    // 404: the resource or the route does not exist.
+} catch (BunceServerException $e) {
+    // 5xx: a Bunce or proxy failure. $e->getRawBody() keeps a non-JSON body.
+} catch (BunceApiException $e) {
+    // Any other error status, such as 400, 405 or 409.
+    $status = $e->getStatusCode();
+} catch (BunceTransportException $e) {
+    // No complete response arrived: a refused connection or a timeout.
+} catch (BunceException $e) {
+    // Any other SDK error, such as a configuration or argument error.
+}
+```
+
+`BunceApiException` offers `getStatusCode()`, `getMessage()`, `getErrors()`, `getResponseBody()` (the decoded JSON body, or `null`), and `getRawBody()`. When the body is not JSON, such as an HTML 502 page, the message is `The Bunce API request failed with status <code>.`
+
+`BunceTransportException` keeps the cause as its previous exception, reduced to the original class name and message. It never chains the HTTP client exception, because that exception holds the request and its `X-Authorization` header.
+
 ## Modules
 
 ### Customers

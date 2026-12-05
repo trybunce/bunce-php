@@ -18,4 +18,14 @@ final class BunceAttributesTest extends TestCase
         self::assertSame(['id' => 'a1', 'name' => 'Birthday', 'data_type' => 'timestamp'], $result);
     }
 
+    public function testList(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['id' => 'a1', 'name' => 'Birthday', 'data_type' => 'timestamp']], 'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next']])]);
+        $result = $bunce->V1->Attributes->list(['per_page' => 5, 'cursor' => 'first']);
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/attributes?per_page=5&cursor=first', (string) $this->lastRequest()->getUri());
+        self::assertSame([['id' => 'a1', 'name' => 'Birthday', 'data_type' => 'timestamp']], $result->data);
+        self::assertSame('next', $result->nextCursor());
+    }
+
 }

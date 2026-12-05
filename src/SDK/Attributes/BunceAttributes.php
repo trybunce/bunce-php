@@ -25,4 +25,14 @@ class BunceAttributes
         return $data;
     }
 
+    /**
+     * Each page item contains the attribute's id, name, and data_type.
+     *
+     * @param array{per_page?: int, cursor?: string} $query
+     */
+    public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    {
+        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/attributes', $query));
+    }
+
 }

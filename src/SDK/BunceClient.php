@@ -49,26 +49,28 @@ class BunceClient
     }
 
     /**
+     * @param array<string, mixed> $query
      * @return array<string, mixed>
      */
-    public function get(string $endpoint): array
+    public function get(string $endpoint, array $query = []): array
     {
-        return $this->send('GET', $endpoint);
+        return $this->send('GET', $endpoint, ['query' => $query]);
     }
 
     /**
+     * @param array<string, mixed> $options
      * @return array<string, mixed>
      */
-    private function send(string $method, string $endpoint): array
+    private function send(string $method, string $endpoint, array $options = []): array
     {
-        $this->http->request($method, $this->baseUrl . $endpoint, [
-            'headers' => [
-                'X-Authorization' => $this->secretKey,
-                'Accept' => 'application/json',
-                'Content-Type' => 'application/json',
-                'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,
-            ],
-        ]);
+        $options['headers'] = [
+            'X-Authorization' => $this->secretKey,
+            'Accept' => 'application/json',
+            'Content-Type' => 'application/json',
+            'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,
+        ];
+
+        $this->http->request($method, $this->baseUrl . $endpoint, $options);
 
         return [];
     }

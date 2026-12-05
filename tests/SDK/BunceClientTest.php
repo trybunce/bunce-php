@@ -204,6 +204,20 @@ final class BunceClientTest extends TestCase
         self::assertSame(10, $this->lastOptions()['connect_timeout']);
     }
 
+    public function testSendsQueryParametersWithGetRequests(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->get('/customers', ['per_page' => 10, 'cursor' => 'abc']);
+
+        self::assertSame('https://api.bunce.so/v1/customers?per_page=10&cursor=abc', (string) $this->lastRequest()->getUri());
+    }
+
+    public function testEncodesQueryParameterValues(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->get('/customers', ['search' => 'a b&c=d']);
+
+        self::assertSame('https://api.bunce.so/v1/customers?search=a%20b%26c%3Dd', (string) $this->lastRequest()->getUri());
+    }
+
     /**
      * @return array<string, array{array<string, mixed>, string}>
      */

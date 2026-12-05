@@ -136,4 +136,13 @@ final class BunceMessagingTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/messaging/transactional', (string) $this->lastRequest()->getUri());
     }
 
+    public function testSendEmailFromTemplateWithVariables(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        self::assertTrue($bunce->V1->Messaging->sendEmail([
+            'email' => 'user@example.com', 'template_id' => 't1', 'variables' => ['code' => '1234'],
+        ]));
+        self::assertSame('{"email":"user@example.com","template_id":"t1","variables":{"code":"1234"}}', (string) $this->lastRequest()->getBody());
+    }
+
 }

@@ -1,0 +1,17 @@
+{
+    "name": "trybunce/bunce-php",
+    "description": "PHP SDK for the Bunce API",
+    "type": "library",
+    "keywords": ["bunce", "sdk", "api", "customer engagement"],
+    "homepage": "https://github.com/trybunce/bunce-php",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Damilare Anjorin"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/trybunce/bunce-php/issues",
+        "source": "https://github.com/trybunce/bunce-php"
+    }
+}

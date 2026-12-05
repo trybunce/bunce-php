@@ -67,6 +67,15 @@ class BunceClient
     }
 
     /**
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
+     */
+    public function put(string $endpoint, array $payload = []): array
+    {
+        return $this->send('PUT', $endpoint, ['json' => self::jsonBody($payload)]);
+    }
+
+    /**
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */

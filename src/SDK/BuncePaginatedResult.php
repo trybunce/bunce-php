@@ -24,7 +24,7 @@ class BuncePaginatedResult implements \Countable, \IteratorAggregate
      */
     public static function fromResponse(array $envelope): self
     {
-        if (is_array($envelope['data'] ?? null) && array_key_exists('data', $envelope['data'])) {
+        if (is_array($envelope['data'] ?? null) && (array_key_exists('data', $envelope['data']) || array_key_exists('meta', $envelope['data']))) {
             $envelope = $envelope['data'];
         }
 

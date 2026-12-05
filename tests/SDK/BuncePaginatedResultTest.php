@@ -100,4 +100,15 @@ final class BuncePaginatedResultTest extends TestCase
         self::assertSame($data, iterator_to_array($result));
     }
 
+    public function testReadsNestedMetaWhenThePageDataIsMissing(): void
+    {
+        $result = BuncePaginatedResult::fromResponse([
+            'data' => ['meta' => ['has_next_page' => true, 'next_page_cursor' => 'next']],
+        ]);
+
+        self::assertSame([], $result->data);
+        self::assertTrue($result->hasNextPage());
+        self::assertSame('next', $result->nextCursor());
+    }
+
 }

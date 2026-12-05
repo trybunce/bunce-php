@@ -17,4 +17,13 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/broadcast/send/email', (string) $this->lastRequest()->getUri());
         self::assertSame(json_encode($payload, JSON_THROW_ON_ERROR), (string) $this->lastRequest()->getBody());
     }
+    public function testSendSmsPostsPayloadAndReturnsSuccess(): void
+    {
+        $payload = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'track_links' => true, 'include_unsubscribe_link' => true];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => null])]);
+        self::assertTrue($bunce->V1->Broadcasts->sendSms($payload));
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/broadcast/send/sms', (string) $this->lastRequest()->getUri());
+        self::assertSame(json_encode($payload, JSON_THROW_ON_ERROR), (string) $this->lastRequest()->getBody());
+    }
 }

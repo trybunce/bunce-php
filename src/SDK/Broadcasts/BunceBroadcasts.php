@@ -20,4 +20,10 @@ class BunceBroadcasts
         $response = $this->client->post('/broadcast/send/email', $broadcast);
         return ($response['success'] ?? false) === true;
     }
+    /** @param array<string, mixed> $broadcast */
+    public function sendSms(array $broadcast): bool
+    {
+        $response = $this->client->post('/broadcast/send/sms', $broadcast);
+        return ($response['success'] ?? false) === true;
+    }
 }

@@ -157,6 +157,14 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
     }
 
+    public function testSendsTheSecretKeyInTheXAuthorizationHeader(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->get('/customers');
+
+        self::assertSame(['sk_test_secret'], $this->lastRequest()->getHeader('X-Authorization'));
+        self::assertFalse($this->lastRequest()->hasHeader('Authorization'));
+    }
+
     /**
      * @param ClientOptions $clientOptions
      */

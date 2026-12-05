@@ -11,6 +11,8 @@ class BunceClient
 {
     public const DEFAULT_BASE_URL = 'https://api.bunce.so/v1';
 
+    private readonly string $secretKey;
+
     private readonly string $baseUrl;
 
     private readonly GuzzleClient $http;
@@ -28,7 +30,7 @@ class BunceClient
      */
     public function __construct(array $options)
     {
-        self::readSecretKey($options);
+        $this->secretKey = self::readSecretKey($options);
 
         $clientOptions = self::readClientOptions($options);
 
@@ -54,7 +56,9 @@ class BunceClient
      */
     private function send(string $method, string $endpoint): array
     {
-        $this->http->request($method, $this->baseUrl . $endpoint);
+        $this->http->request($method, $this->baseUrl . $endpoint, [
+            'headers' => ['X-Authorization' => $this->secretKey],
+        ]);
 
         return [];
     }

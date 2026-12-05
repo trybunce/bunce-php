@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\Tests\Exceptions;
 
 use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use trybunce\Bunce\Exceptions\BunceApiException;
 use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Tests\TestCase;
@@ -113,5 +114,52 @@ final class BunceApiExceptionTest extends TestCase
         $previous = new \RuntimeException('cause');
 
         self::assertSame($previous, (new BunceApiException('Nope', 500, [], null, '', $previous))->getPrevious());
+    }
+
+    /**
+     * @return array<string, array{int, string}>
+     */
+    public static function bodyThatIsNotJsonProvider(): array
+    {
+        return [
+            'html page from a proxy' => [502, '<html><body><h1>502 Bad Gateway</h1></body></html>'],
+            'empty body' => [503, ''],
+            'plain text' => [500, 'Internal Server Error'],
+            'json list' => [500, '[1,2]'],
+            'json string' => [500, '"oops"'],
+        ];
+    }
+
+    #[DataProvider('bodyThatIsNotJsonProvider')]
+    public function testUsesAGenericMessageWhenTheBodyHasNoMessage(int $status, string $body): void
+    {
+        $exception = BunceApiException::fromResponse(new Response($status, [], $body));
+
+        self::assertSame(sprintf('The Bunce API request failed with status %d.', $status), $exception->getMessage());
+        self::assertSame($status, $exception->getStatusCode());
+        self::assertSame([], $exception->getErrors());
+        self::assertNull($exception->getResponseBody());
+        self::assertSame($body, $exception->getRawBody());
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function bodyWithoutAUsableMessageProvider(): array
+    {
+        return [
+            'no message' => ['{"success":false}'],
+            'empty message' => ['{"message":""}'],
+            'message that is not a string' => ['{"message":["a"]}'],
+        ];
+    }
+
+    #[DataProvider('bodyWithoutAUsableMessageProvider')]
+    public function testUsesAGenericMessageForAJsonBodyWithoutAUsableMessage(string $body): void
+    {
+        $exception = BunceApiException::fromResponse(new Response(500, [], $body));
+
+        self::assertSame('The Bunce API request failed with status 500.', $exception->getMessage());
+        self::assertSame(json_decode($body, true), $exception->getResponseBody());
     }
 }

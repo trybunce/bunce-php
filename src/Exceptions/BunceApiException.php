@@ -32,12 +32,14 @@ class BunceApiException extends BunceException
     {
         $rawBody = (string) $response->getBody();
         $body = json_decode($rawBody, true);
-        $message = is_array($body) && is_string($body['message'] ?? null) ? $body['message'] : '';
-
-        $errors = is_array($body) && is_array($body['errors'] ?? null) ? $body['errors'] : [];
 
         /** @var array<string, mixed>|null $responseBody */
-        $responseBody = is_array($body) ? $body : null;
+        $responseBody = is_array($body) && ($body === [] || ! array_is_list($body)) ? $body : null;
+
+        $message = is_string($responseBody['message'] ?? null) && $responseBody['message'] !== ''
+            ? $responseBody['message']
+            : sprintf('The Bunce API request failed with status %d.', $response->getStatusCode());
+        $errors = is_array($responseBody['errors'] ?? null) ? $responseBody['errors'] : [];
 
         return new static($message, $response->getStatusCode(), $errors, $responseBody, $rawBody);
     }

@@ -145,4 +145,13 @@ final class BunceMessagingTest extends TestCase
         self::assertSame('{"email":"user@example.com","template_id":"t1","variables":{"code":"1234"}}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testSendSmsWithEmbeddedCustomer(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        self::assertTrue($bunce->V1->Messaging->sendSms([
+            'message' => 'Hello', 'customer' => ['customer_id' => 'c1', 'phone_no' => '+2348100000000'],
+        ]));
+        self::assertSame('{"message":"Hello","customer":{"customer_id":"c1","phone_no":"+2348100000000"}}', (string) $this->lastRequest()->getBody());
+    }
+
 }

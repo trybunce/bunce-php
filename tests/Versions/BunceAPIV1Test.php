@@ -7,6 +7,7 @@ namespace trybunce\Bunce\Tests\Versions;
 use trybunce\Bunce\SDK\Customers\BunceCustomers;
 use trybunce\Bunce\SDK\Events\BunceEvents;
 use trybunce\Bunce\SDK\Messaging\BunceMessaging;
+use trybunce\Bunce\SDK\Segments\BunceSegments;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceAPIV1Test extends TestCase
@@ -28,5 +29,11 @@ final class BunceAPIV1Test extends TestCase
         $v1 = $this->bunce([])->V1;
         self::assertInstanceOf(BunceMessaging::class, $v1->__get('Messaging'));
         self::assertSame($v1->__get('Messaging'), $v1->__get('Messaging'));
+    }
+    public function testExposesSegmentsResource(): void
+    {
+        $v1 = $this->bunce([])->V1;
+        self::assertInstanceOf(BunceSegments::class, $v1->__get('Segments'));
+        self::assertSame($v1->__get('Segments'), $v1->__get('Segments'));
     }
 }

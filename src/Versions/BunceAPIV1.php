@@ -8,9 +8,12 @@ use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\SDK\Customers\BunceCustomers;
 use trybunce\Bunce\SDK\Events\BunceEvents;
 use trybunce\Bunce\SDK\Messaging\BunceMessaging;
+use trybunce\Bunce\SDK\Segments\BunceSegments;
 
 /**
  * The v1 API: one shared client and the resources that use it.
+ *
+ * @property-read BunceSegments $Segments
  *
  * @property-read BunceMessaging $Messaging
  *
@@ -53,6 +56,10 @@ class BunceAPIV1
 
         if ($name === 'Messaging') {
             return $this->resources[$name] ??= new BunceMessaging($this->client);
+        }
+
+        if ($name === 'Segments') {
+            return $this->resources[$name] ??= new BunceSegments($this->client);
         }
 
         return null;

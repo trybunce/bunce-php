@@ -3,32 +3,33 @@
 declare(strict_types=1);
 
 use trybunce\Bunce\Exceptions\BunceApiException;
+use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceRateLimitException;
 use trybunce\Bunce\Exceptions\BunceTransportException;
 use trybunce\Bunce\Exceptions\BunceValidationException;
-use trybunce\Bunce\SDK\BunceClient;
-
-// The bootstrap file loads the Composer autoloader.
-require __DIR__ . '/bootstrap.php';
-
-// The resource methods are covered by their own examples, so this one calls the shared client directly.
-$client = new BunceClient(['authentication' => ['secretKey' => (string) getenv('BUNCE_SECRET_KEY')]]);
 
 try {
-    $response = $client->get('/customers', ['per_page' => 1]);
+    // The bootstrap throws a BunceConfigurationException when BUNCE_SECRET_KEY is not set.
+    /** @var \trybunce\Bunce\Bunce $bunce */
+    $bunce = require __DIR__ . '/bootstrap.php';
 
-    echo 'Request succeeded: ' . ($response['message'] ?? 'ok') . PHP_EOL;
+    $customer = $bunce->V1->Customers->get('0000');
+
+    echo 'Found the customer.' . PHP_EOL;
 } catch (BunceValidationException $e) {
     echo 'Validation failed: ' . $e->getMessage() . PHP_EOL;
 
-    foreach ($e->getErrors() as $field => $messages) {
-        echo '- ' . $field . PHP_EOL;
+    // The API sends errors as a map keyed by field, or as a list of messages.
+    foreach ($e->getErrors() as $key => $error) {
+        echo '- ' . (is_string($key) ? $key : (is_string($error) ? $error : '')) . PHP_EOL;
     }
 } catch (BunceRateLimitException $e) {
     echo 'Rate limited, retry after ' . ($e->getRetryAfter() ?? 'an unknown number of') . ' seconds.' . PHP_EOL;
 } catch (BunceApiException $e) {
     echo 'API error ' . $e->getStatusCode() . ': ' . $e->getMessage() . PHP_EOL;
+} catch (BunceConfigurationException $e) {
+    echo 'Configuration error: ' . $e->getMessage() . PHP_EOL;
 } catch (BunceTransportException $e) {
     echo 'No response from the API: ' . $e->getMessage() . PHP_EOL;
 } catch (BunceException $e) {

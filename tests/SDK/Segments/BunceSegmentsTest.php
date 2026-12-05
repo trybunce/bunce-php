@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace trybunce\Bunce\Tests\SDK\Segments;
+
+use trybunce\Bunce\Tests\TestCase;
+
+final class BunceSegmentsTest extends TestCase
+{
+    public function testCreateSendsSegmentAndReturnsData(): void
+    {
+        $segment = ['name' => 'Loyal', 'description' => 'Members', 'add_all_customers' => true];
+        $data = ['id' => 'seg-1', 'name' => 'Loyal'];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data])]);
+        self::assertSame($data, $bunce->V1->Segments->create($segment));
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/segments', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"name":"Loyal","description":"Members","add_all_customers":true}', (string) $this->lastRequest()->getBody());
+    }
+}

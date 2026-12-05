@@ -26,4 +26,13 @@ final class CustomersLiveTest extends LiveTestCase
 
         self::assertArrayHasKey('customer_id', $customer);
     }
+
+    public function testGetDevicesReturnsAListForTheFirstListedCustomer(): void
+    {
+        $id = $this->firstId($this->bunce->V1->Customers->list(), 'customer_id');
+
+        $devices = $this->bunce->V1->Customers->getDevices($id);
+
+        self::assertGreaterThanOrEqual(0, count($devices));
+    }
 }

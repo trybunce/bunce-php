@@ -46,4 +46,19 @@ class BuncePaginatedResult
         return $this->meta['has_prev_page'];
     }
 
+    public function nextCursor(): ?string
+    {
+        return $this->meta['next_page_cursor'];
+    }
+
+    public function prevCursor(): ?string
+    {
+        return $this->meta['prev_page_cursor'];
+    }
+
+    public function perPage(): ?int
+    {
+        return $this->meta['per_page'];
+    }
+
 }

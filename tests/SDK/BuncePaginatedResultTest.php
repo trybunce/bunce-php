@@ -73,4 +73,16 @@ final class BuncePaginatedResultTest extends TestCase
         self::assertFalse($result->hasPrevPage());
     }
 
+    public function testExposesPageCursorsAndSize(): void
+    {
+        $result = BuncePaginatedResult::fromResponse([
+            'data' => [],
+            'meta' => ['next_page_cursor' => 'next', 'prev_page_cursor' => 'prev', 'per_page' => 25],
+        ]);
+
+        self::assertSame('next', $result->nextCursor());
+        self::assertSame('prev', $result->prevCursor());
+        self::assertSame(25, $result->perPage());
+    }
+
 }

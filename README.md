@@ -432,6 +432,25 @@ $sent = $bunce->V1->Broadcasts->sendSms([
 ]);
 ```
 
+#### sendPushNotification()
+
+Sends a push notification broadcast. Customers in `recipients` need `devices`, each with a `device_type` and a `device_token`. Returns `true` when the API reports success.
+
+```php
+$sent = $bunce->V1->Broadcasts->sendPushNotification([
+    'subject' => 'New feature',
+    'message' => 'Open the app to try it',
+    'schedule_type' => 'send-now',
+    'recipients' => [
+        'type' => 'customer',
+        'customers' => [[
+            'customer_id' => 'CUS-1',
+            'devices' => [['device_type' => 'ios', 'device_token' => '111118766834283']],
+        ]],
+    ],
+]);
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

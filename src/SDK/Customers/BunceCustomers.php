@@ -122,6 +122,10 @@ class BunceCustomers
             $query['customer_ids'] = implode(',', $query['customer_ids']);
         }
 
+        if (isset($query['emails']) && is_array($query['emails'])) {
+            $query['emails'] = implode(',', $query['emails']);
+        }
+
         return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
     }
 

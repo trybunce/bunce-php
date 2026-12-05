@@ -222,4 +222,11 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('customer_ids=0000%2C1111', $this->lastRequest()->getUri()->getQuery());
     }
 
+    public function testListJoinsEmails(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['data' => []]])]);
+        $bunce->V1->Customers->list(['emails' => ['a@example.com', 'b@example.com']]);
+        self::assertSame('emails=a%40example.com%2Cb%40example.com', $this->lastRequest()->getUri()->getQuery());
+    }
+
 }

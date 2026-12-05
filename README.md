@@ -141,6 +141,19 @@ Create and trigger events.
 
 <!-- module:events -->
 
+
+#### `create()`
+
+```php
+$event = $bunce->V1->Events->create([
+    'name' => 'Purchase',
+    'description' => 'A completed purchase',
+    'parameters' => [['name' => 'amount', 'type' => 'numeric', 'required' => true]],
+]);
+
+print_r($event);
+```
+
 ### Messaging
 
 Send transactional messages and manage templates.

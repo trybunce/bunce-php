@@ -32,4 +32,10 @@ class BunceBroadcasts
         $response = $this->client->post('/broadcast/send/push-notification', $broadcast);
         return ($response['success'] ?? false) === true;
     }
+    /** @param array<string, mixed> $broadcast */
+    public function sendWhatsapp(array $broadcast): bool
+    {
+        $response = $this->client->post('/broadcast/send/whatsapp', $broadcast);
+        return ($response['success'] ?? false) === true;
+    }
 }

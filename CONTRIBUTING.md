@@ -67,16 +67,22 @@ Only maintainers release. A release is a manual run of the **Release** workflow,
 3. In `CHANGELOG.md`, replace `Unreleased` in the heading of the new version with the release date, and move any new entries under it. Merge that change too.
 4. Open **Actions**, choose **Release**, select **Run workflow**, and enter the version without a `v` prefix (`0.1.0`, not `v0.1.0`).
 
-The workflow stops at the first failing step. In order, it:
+The workflow stops at the first failing step. It has two jobs.
+
+The `verify` job has a read-only token, and the checkout does not keep it. In order, it:
 
 1. Checks that the input looks like `1.2.3`.
-2. Checks out `main` with its full history.
+2. Checks out `main` and records the commit it tests.
 3. Installs the dependencies, then fails when `Bunce::VERSION` differs from the input.
-4. Runs `composer test`.
-5. Generates the release notes from the commit subjects since the previous `v*` tag, grouped by type (`feat`, `fix`, `docs`, `chore`, `ci`, `test`, and other). A `(#123)` in a subject becomes a link to the pull request. Run `node .github/scripts/generate-release-notes.js 1.2.3` to preview the notes locally, and `node .github/scripts/generate-release-notes.js --self-check` to run the script's own checks.
-6. Creates and pushes the annotated tag `v<version>`. It fails when the tag already exists.
-7. Creates the GitHub release with those notes.
-8. Tells Packagist to update the package.
+4. Runs `composer test`, `composer analyse` and `composer lint`.
+
+The `release` job starts only when `verify` passes. It has the write token and never runs Composer. In order, it:
+
+1. Checks out the commit that `verify` tested, with its full history, and fails when that commit is no longer on `main`.
+2. Generates the release notes from the commit subjects since the previous `v*` tag, grouped by type (`feat`, `fix`, `docs`, `chore`, `ci`, `test`, and other). A `(#123)` in a subject becomes a link to the pull request. Run `node .github/scripts/generate-release-notes.js 1.2.3` to preview the notes locally, and `node .github/scripts/generate-release-notes.js --self-check` to run the script's own checks.
+3. Creates and pushes the annotated tag `v<version>` on that commit. It fails when the tag already exists.
+4. Creates the GitHub release with those notes.
+5. Tells Packagist to update the package.
 
 Versions follow [Semantic Versioning](https://semver.org/). The first release is `0.1.0`.
 

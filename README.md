@@ -205,6 +205,8 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+Messaging constants: `BunceTemplateChannels`, `BunceMessageChannels`, and `BuncePushProviders` in the `trybunce\Bunce\SDK\Messaging` namespace.
+
 #### get()
 
 ```php

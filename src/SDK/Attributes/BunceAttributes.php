@@ -26,7 +26,7 @@ class BunceAttributes
     }
 
     /**
-     * Each page item contains the attribute's id, name, and data_type.
+     * Each page item has shape array{id?: string, name?: string, data_type?: string, ...}.
      *
      * @param array{per_page?: int, cursor?: string} $query
      */

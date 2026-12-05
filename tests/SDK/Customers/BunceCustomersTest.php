@@ -103,4 +103,10 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('{"customers":[{"customer_id":"0000","first_name":"Ada"}]}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testBulkUpdateReturnsTheApiResult(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
+        self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]));
+    }
+
 }

@@ -12,6 +12,7 @@ use trybunce\Bunce\SDK\BuncePaginatedResult;
  *
  * @phpstan-type BroadcastSummary array{id: string, channel: string, subject: string, title: string, message: string, message_type: string, created_at: string, total_sent: int, total_delivered: int, total_failed: int, total_complained: int|null, total_bounced: int, ...}
  * @phpstan-type BroadcastDetail array{id: string, channel: string, subject: string, title: string, message: string, message_type: string, created_at: string, total_sent: int, total_delivered: int, total_failed: int, total_complained: int|null, total_bounced: int, links: list<array{url: string, clicks: int, ...}>, meta: array{track_links?: bool, include_unsubscribe_link?: bool, ...}, ...}
+ * @phpstan-type BroadcastLog array{id: string, status: string, action_at: string, response: string|null, broadcast: array{id: string, channel: string, subject: string|null, message_type: string, created_at: string, ...}|null, customer: array{customer_id: string, email: string|null, phone_no: string|null, first_name: string|null, last_name: string|null, ...}|null, ...}
  */
 class BunceBroadcasts
 {
@@ -59,7 +60,12 @@ class BunceBroadcasts
         $data = $this->client->get('/broadcast/' . $id)['data'];
         return $data;
     }
-    /** @param array{statuses?: list<string>, channel?: string, broadcast_id?: string, customer_ids?: list<string>, from?: string, to?: string, per_page?: int, cursor?: string} $query */
+    /**
+     * Fetches one page of delivery and engagement logs, newest first. Each item in the result's data is a BroadcastLog.
+     * The broadcast and customer keys are null when the record can no longer be resolved.
+     *
+     * @param array{statuses?: list<string>, channel?: string, broadcast_id?: string, customer_ids?: list<string>, from?: string, to?: string, per_page?: int, cursor?: string} $query
+     */
     public function listLogs(array $query = []): BuncePaginatedResult
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/broadcast/logs', $query));

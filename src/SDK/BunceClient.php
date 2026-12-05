@@ -29,7 +29,10 @@ class BunceClient
 
     private const DEFAULT_CONNECT_TIMEOUT = 10;
 
-    private readonly string $secretKey;
+    /**
+     * Wrapped so object dumps (`var_export()`, `(array)` casts, Symfony VarDumper) never show the key.
+     */
+    private readonly \SensitiveParameterValue $secretKey;
 
     private readonly string $baseUrl;
 
@@ -48,7 +51,7 @@ class BunceClient
      */
     public function __construct(#[\SensitiveParameter] array $options)
     {
-        $this->secretKey = self::readSecretKey($options);
+        $this->secretKey = new \SensitiveParameterValue(self::readSecretKey($options));
 
         $clientOptions = self::readClientOptions($options);
 
@@ -140,7 +143,7 @@ class BunceClient
     private function send(string $method, string $endpoint, #[\SensitiveParameter] array $options = []): array
     {
         $options['headers'] = [
-            'X-Authorization' => $this->secretKey,
+            'X-Authorization' => $this->secretKey->getValue(),
             'Accept' => 'application/json',
             'Content-Type' => 'application/json',
             'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,

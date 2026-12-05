@@ -524,6 +524,34 @@ final class BunceClientTest extends TestCase
         self::assertSame(['baseUrl' => 'https://api.bunce.so/v1', 'secretKey' => '[redacted]'], $client->__debugInfo());
     }
 
+    public function testKeepsTheSecretOutOfArrayCastsAndVarExport(): void
+    {
+        $client = $this->clientWith([]);
+
+        self::assertStringNotContainsString(self::SECRET_KEY, print_r((array) $client, true));
+        self::assertStringNotContainsString(self::SECRET_KEY, var_export($client, true));
+    }
+
+    public function testKeepsTheSecretOutOfSerializedOutput(): void
+    {
+        $client = $this->clientWith([]);
+
+        try {
+            self::assertStringNotContainsString(self::SECRET_KEY, serialize($client));
+        } catch (\Exception $exception) {
+            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
+        }
+    }
+
+    public function testStillSendsTheSecretKeyAfterRedaction(): void
+    {
+        $client = $this->clientWith([new Response(200, [], '{}')]);
+
+        $client->get('/customers');
+
+        self::assertSame(self::SECRET_KEY, $this->lastRequest()->getHeaderLine('X-Authorization'));
+    }
+
     public function testEncodesPathSegments(): void
     {
         self::assertSame('a%20b%40c', BunceClient::pathSegment('a b@c', 'customer ID'));

@@ -306,6 +306,15 @@ $segment = $bunce->V1->Segments->get('segment-id');
 print_r($segment);
 ```
 
+
+#### `update()`
+
+```php
+$segment = $bunce->V1->Segments->update('segment-id', ['name' => 'Loyal members']);
+
+print_r($segment);
+```
+
 ### Attributes
 
 Manage customer attributes.

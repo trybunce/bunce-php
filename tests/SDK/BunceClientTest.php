@@ -233,6 +233,20 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/segments', (string) $this->lastRequest()->getUri());
     }
 
+    public function testSendsListQueryParametersAsArrays(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->get('/broadcasts/logs', ['statuses' => ['sent', 'opened']]);
+
+        self::assertSame(
+            'statuses%5B0%5D=sent&statuses%5B1%5D=opened',
+            $this->lastRequest()->getUri()->getQuery()
+        );
+        self::assertSame(
+            'https://api.bunce.so/v1/broadcasts/logs?statuses%5B0%5D=sent&statuses%5B1%5D=opened',
+            (string) $this->lastRequest()->getUri()
+        );
+    }
+
     public function testEncodesQueryParameterValues(): void
     {
         $this->clientWith([new Response(200, [], '{}')])->get('/customers', ['search' => 'a b&c=d']);

@@ -67,6 +67,14 @@ Create a customer. The API requires a first name, last name, and phone number, p
 $result = $bunce->V1->Customers->create(['customer_id' => '0000', 'first_name' => 'Ada', 'last_name' => 'Doe', 'phone_no' => '+2348100000000']);
 ```
 
+#### bulkCreate()
+
+Create multiple customers.
+
+```php
+$result = $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'first_name' => 'Ada', 'last_name' => 'Doe', 'phone_no' => '+2348100000000']]);
+```
+
 ### Events
 
 Create and trigger events.

@@ -222,6 +222,17 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
     }
 
+    public function testSendsNoQueryStringForAnEmptyQuery(): void
+    {
+        $client = $this->clientWith([new Response(200, [], '{}'), new Response(200, [], '{}')]);
+
+        $client->get('/customers');
+        self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
+
+        $client->get('/segments', []);
+        self::assertSame('https://api.bunce.so/v1/segments', (string) $this->lastRequest()->getUri());
+    }
+
     public function testEncodesQueryParameterValues(): void
     {
         $this->clientWith([new Response(200, [], '{}')])->get('/customers', ['search' => 'a b&c=d']);

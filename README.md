@@ -29,3 +29,11 @@
 ```bash
 composer require trybunce/bunce-php
 ```
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. This project follows its [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, see [SECURITY.md](SECURITY.md).
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).

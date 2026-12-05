@@ -113,4 +113,12 @@ class BunceCustomers
         return $data;
     }
 
+    /**
+     * @param  array{per_page?: int, cursor?: string, customer_ids?: string|list<string>, emails?: string|list<string>}  $query
+     */
+    public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    {
+        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
+    }
+
 }

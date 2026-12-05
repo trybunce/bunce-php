@@ -193,4 +193,18 @@ final class BunceCustomersTest extends TestCase
         }
     }
 
+    public function testListSendsFiltersAndReadsNestedResults(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [
+            'data' => [['customer_id' => '0000']],
+            'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next'],
+        ]])]);
+        $result = $bunce->V1->Customers->list(['per_page' => 2, 'cursor' => 'next']);
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers?per_page=2&cursor=next', (string) $this->lastRequest()->getUri());
+        self::assertSame([['customer_id' => '0000']], $result->data);
+        self::assertTrue($result->hasNextPage());
+        self::assertSame('next', $result->nextCursor());
+    }
+
 }

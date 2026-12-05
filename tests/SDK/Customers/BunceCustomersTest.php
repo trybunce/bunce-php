@@ -38,4 +38,13 @@ final class BunceCustomersTest extends TestCase
         self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']]));
     }
 
+    public function testGetSendsTheExpectedRequest(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
+        $bunce->V1->Customers->get('a b@c');
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c', (string) $this->lastRequest()->getUri());
+        self::assertSame('', (string) $this->lastRequest()->getBody());
+    }
+
 }

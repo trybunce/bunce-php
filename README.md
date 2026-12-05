@@ -1,0 +1,42 @@
+# Bunce PHP SDK
+
+[Bunce](https://bunce.so) is a customer engagement platform: segment your customers and message them across channels, based on payment events and customer behavior.
+
+`trybunce/bunce-php` is the PHP SDK for the [Bunce API](https://developers.bunce.so). It wraps the v1 REST API in a small, typed client.
+
+> [!NOTE]
+> This SDK is under development and is not yet published on Packagist. The features below describe the planned scope, and `composer require` will work once the first release is published.
+
+## Features
+
+- **Six resources**: Customers, Events, Messaging, Segments, Attributes and Broadcasts from the Bunce v1 API, reached through `$bunce->V1`.
+- **Node SDK method names**: the methods follow `@bunce/node`, so code and docs carry over between the two SDKs.
+- **Plain return values**: arrays, booleans, and two small result objects for cursor-paginated lists and partial-success bulk calls.
+- **Typed exceptions**: API and transport failures raise typed `Bunce*Exception` classes that keep the response details.
+- **Safe path IDs**: IDs that go into a URL path are validated and encoded before a request is sent.
+- **Webhook event names**: constants for the outgoing webhook events.
+- **Strictly typed**: `declare(strict_types=1)`, typed signatures, and PHPStan array shapes in docblocks.
+- **Guzzle transport**: requests go through Guzzle, and you can pass your own handler.
+
+## Requirements
+
+- PHP 8.2 or 8.3
+- `ext-json`
+- Composer
+- A Bunce secret key (`sk_live_...`)
+
+## Getting started
+
+### Installation
+
+```bash
+composer require trybunce/bunce-php
+```
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. This project follows its [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, see [SECURITY.md](SECURITY.md).
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).

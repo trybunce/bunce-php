@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Segments;
 
+use trybunce\Bunce\Bunce;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -103,5 +105,24 @@ final class BunceSegmentsTest extends TestCase
         self::assertFalse($bunce->V1->Segments->addCustomers('seg-1', [['customer_id' => 'c-1']]));
         self::assertFalse($bunce->V1->Segments->addAllCustomers('seg-1'));
         self::assertFalse($bunce->V1->Segments->removeCustomers('seg-1', ['c-1']));
+    }
+
+    public function testArrayMethodsRejectAResponseWithoutData(): void
+    {
+        $calls = [
+            'create' => static fn (Bunce $bunce): array => $bunce->V1->Segments->create(['name' => 'VIP']),
+            'list' => static fn (Bunce $bunce): array => $bunce->V1->Segments->list(),
+            'get' => static fn (Bunce $bunce): array => $bunce->V1->Segments->get('segment-1'),
+            'update' => static fn (Bunce $bunce): array => $bunce->V1->Segments->update('segment-1', ['name' => 'VIP']),
+        ];
+
+        foreach ($calls as $method => $call) {
+            try {
+                $call($this->bunce([$this->jsonResponse(['success' => true])]));
+                self::fail(sprintf('Expected %s() to throw a BunceException.', $method));
+            } catch (BunceException $exception) {
+                self::assertSame('The Bunce API response has no data.', $exception->getMessage(), $method);
+            }
+        }
     }
 }

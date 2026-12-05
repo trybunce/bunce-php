@@ -23,7 +23,7 @@ class BunceSegments
     public function create(array $segment): array
     {
         /** @var SegmentData $data */
-        $data = $this->client->post('/segments', $segment)['data'];
+        $data = BunceClient::data($this->client->post('/segments', $segment));
         return $data;
     }
     /**
@@ -33,7 +33,7 @@ class BunceSegments
     public function list(array $query = []): array
     {
         /** @var list<SegmentData> $data */
-        $data = $this->client->get('/segments', $query)['data'];
+        $data = BunceClient::data($this->client->get('/segments', $query));
         return $data;
     }
     /** @return SegmentData */
@@ -41,7 +41,7 @@ class BunceSegments
     {
         $id = BunceClient::pathSegment($segmentId, 'segment ID');
         /** @var SegmentData $data */
-        $data = $this->client->get('/segments/' . $id)['data'];
+        $data = BunceClient::data($this->client->get('/segments/' . $id));
         return $data;
     }
     /**
@@ -52,7 +52,7 @@ class BunceSegments
     {
         $id = BunceClient::pathSegment($segmentId, 'segment ID');
         /** @var SegmentData $data */
-        $data = $this->client->patch('/segments/' . $id, $segment)['data'];
+        $data = BunceClient::data($this->client->patch('/segments/' . $id, $segment));
         return $data;
     }
     /** @param list<array{customer_id?: string, email?: string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>}> $customers */

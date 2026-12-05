@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Segments;
 
+use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceSegmentsTest extends TestCase
@@ -66,5 +67,41 @@ final class BunceSegmentsTest extends TestCase
         self::assertSame('DELETE', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c/customers', (string) $this->lastRequest()->getUri());
         self::assertSame('{"customers":["c-1","a@example.com"]}', (string) $this->lastRequest()->getBody());
+    }
+    public function testIdMethodsRejectUnsafeIdsWithoutSendingRequests(): void
+    {
+        foreach (['', ' ', '.', '..', 'a/b'] as $id) {
+            foreach (['get', 'update', 'addCustomers', 'addAllCustomers', 'removeCustomers'] as $method) {
+                $bunce = $this->bunce([]);
+                try {
+                    match ($method) {
+                        'get' => $bunce->V1->Segments->get($id),
+                        'update' => $bunce->V1->Segments->update($id, ['name' => 'New']),
+                        'addCustomers' => $bunce->V1->Segments->addCustomers($id, [['customer_id' => 'c-1']]),
+                        'addAllCustomers' => $bunce->V1->Segments->addAllCustomers($id),
+                        'removeCustomers' => $bunce->V1->Segments->removeCustomers($id, ['c-1']),
+                    };
+                    self::fail('Expected an invalid segment ID to be rejected.');
+                } catch (BunceInvalidArgumentException) {
+                    self::assertSame([], $this->requests());
+                }
+            }
+        }
+    }
+
+    public function testListOmitsQueryByDefault(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
+        $bunce->V1->Segments->list();
+        self::assertSame('https://api.bunce.so/v1/segments', (string) $this->lastRequest()->getUri());
+    }
+
+    public function testMembershipMutationsReturnFalseWithoutSuccess(): void
+    {
+        $response = ['message' => 'not successful'];
+        $bunce = $this->bunce([$this->jsonResponse($response), $this->jsonResponse($response), $this->jsonResponse($response)]);
+        self::assertFalse($bunce->V1->Segments->addCustomers('seg-1', [['customer_id' => 'c-1']]));
+        self::assertFalse($bunce->V1->Segments->addAllCustomers('seg-1'));
+        self::assertFalse($bunce->V1->Segments->removeCustomers('seg-1', ['c-1']));
     }
 }

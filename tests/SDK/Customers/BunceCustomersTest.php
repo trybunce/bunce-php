@@ -243,4 +243,11 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('{"customer_id":"0000","first_name":"A","last_name":"B","phone_no":"+2348100000000","devices":[{"device_type":"ios","device_token":"token"}]}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testBulkUpdateAcceptsAnEmailWithoutCustomerId(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
+        $bunce->V1->Customers->bulkUpdate([['email' => 'ada@example.com', 'first_name' => 'Ada']]);
+        self::assertSame('{"customers":[{"email":"ada@example.com","first_name":"Ada"}]}', (string) $this->lastRequest()->getBody());
+    }
+
 }

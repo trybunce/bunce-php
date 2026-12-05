@@ -76,7 +76,7 @@ class BunceCustomers
     /**
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  list<array{customer_id: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
+     * @param  list<array{customer_id?: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
      * @return list<CustomerResponse>
      */
     public function bulkUpdate(array $customers): array

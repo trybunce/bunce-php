@@ -412,6 +412,18 @@ final class BunceClientTest extends TestCase
         }
     }
 
+    public function testRejectsBaseUrlsWithUserInfoQueryOrFragment(): void
+    {
+        foreach (['https://user:pass@example.test', 'https://example.test?key=value', 'https://example.test#fragment'] as $baseUrl) {
+            try {
+                self::client(['baseUrl' => $baseUrl]);
+                self::fail('Expected a BunceConfigurationException.');
+            } catch (BunceConfigurationException $exception) {
+                self::assertStringNotContainsString('user:pass', $exception->getMessage());
+            }
+        }
+    }
+
     public function testEncodesPathSegments(): void
     {
         self::assertSame('a%20b%40c', BunceClient::pathSegment('a b@c', 'customer ID'));

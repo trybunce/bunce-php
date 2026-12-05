@@ -246,6 +246,10 @@ class BunceClient
             throw new BunceConfigurationException('The Bunce base URL is not a valid URL.');
         }
 
+        if (isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])) {
+            throw new BunceConfigurationException('The Bunce base URL must not contain user info, a query, or a fragment.');
+        }
+
         $scheme = strtolower($parts['scheme']);
         $isLoopback = in_array(strtolower($parts['host']), ['localhost', '127.0.0.1', '[::1]'], true);
 

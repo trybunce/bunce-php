@@ -180,4 +180,17 @@ final class BunceCustomersTest extends TestCase
         self::assertSame(['customer_id' => '0000'], $bunce->V1->Customers->updateDevice('a b@c', ['current_device_token' => 'old', 'device_token' => 'new']));
     }
 
+    public function testUpdateDeviceRejectsUnsafeCustomerIds(): void
+    {
+        foreach (['', 'a/b'] as $customerId) {
+            $bunce = $this->bunce([]);
+            try {
+                $bunce->V1->Customers->updateDevice($customerId, ['current_device_token' => 'old', 'device_token' => 'new']);
+                self::fail('Expected an invalid customer ID exception.');
+            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+                self::assertSame([], $this->requests());
+            }
+        }
+    }
+
 }

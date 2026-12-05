@@ -354,6 +354,13 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
+#### list()
+
+```php
+$result = $bunce->V1->Attributes->list(['per_page' => 20]);
+```
+
+
 #### create()
 
 ```php

@@ -24,11 +24,18 @@ class BunceWebhooks
     public static function parse(string $payload): array
     {
         try {
-            /** @var array<string, mixed> */
-            return json_decode($payload, true, 512, JSON_THROW_ON_ERROR);
+            $event = json_decode($payload, true, 512, JSON_THROW_ON_ERROR);
         } catch (JsonException $exception) {
             // The message must not include the payload: it can hold customer data.
             throw new BunceInvalidArgumentException('The webhook payload is not valid JSON.', 0, $exception);
         }
+
+        // An empty JSON object and an empty JSON list both decode to [].
+        if (! is_array($event) || ($event !== [] && array_is_list($event))) {
+            throw new BunceInvalidArgumentException('The webhook payload is not a JSON object.');
+        }
+
+        /** @var array<string, mixed> $event */
+        return $event;
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\Tests\SDK\Webhooks;
 
 use JsonException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
@@ -61,5 +62,28 @@ final class BunceWebhooksTest extends TestCase
         $this->expectException(BunceInvalidArgumentException::class);
 
         BunceWebhooks::parse('');
+    }
+
+    #[DataProvider('payloadsThatAreNotJsonObjects')]
+    public function testRejectsAPayloadThatIsNotAJsonObject(string $payload): void
+    {
+        $this->expectException(BunceInvalidArgumentException::class);
+
+        BunceWebhooks::parse($payload);
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function payloadsThatAreNotJsonObjects(): array
+    {
+        return [
+            'null' => ['null'],
+            'true' => ['true'],
+            'number' => ['42'],
+            'string' => ['"broadcast.sent"'],
+            'list of events' => ['[{"event": "broadcast.sent", "event_id": "evt_1"}]'],
+            'list of strings' => ['["broadcast.sent"]'],
+        ];
     }
 }

@@ -686,6 +686,8 @@ All classes live in `trybunce\Bunce\Exceptions`.
 
 See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for API conventions.
 
+- **One unique customer identifier per company.** Bunce keeps one unique identifier for customers: either the email or the `customer_id`. You set which one on the Settings page of the dashboard. In a customer object, `customer_id` is required when `email` is absent, and `email` is required when `customer_id` is absent.
+
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. This project follows its [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, see [SECURITY.md](SECURITY.md).

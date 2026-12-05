@@ -14,6 +14,7 @@ use trybunce\Bunce\Exceptions\BunceAuthenticationException;
 use trybunce\Bunce\Exceptions\BunceBadRequestException;
 use trybunce\Bunce\Exceptions\BunceNotFoundException;
 use trybunce\Bunce\Exceptions\BunceRateLimitException;
+use trybunce\Bunce\Exceptions\BunceServerException;
 use trybunce\Bunce\Exceptions\BunceValidationException;
 use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\Tests\TestCase;
@@ -58,6 +59,10 @@ final class BunceClientErrorsTest extends TestCase
             '429 rate limit' => [
                 new Response(429, $json + ['Retry-After' => '30'], '{"success":false,"message":"Too many requests"}'),
                 BunceRateLimitException::class,
+            ],
+            '500 server' => [
+                new Response(500, $json, '{"success":false,"message":"Server error"}'),
+                BunceServerException::class,
             ],
         ];
     }

@@ -122,4 +122,11 @@ final class BunceMessagingTest extends TestCase
         }
     }
 
+    public function testListTemplatesHasNoDefaultQuery(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
+        $bunce->V1->Messaging->listTemplates();
+        self::assertSame('https://api.bunce.so/v1/messaging/transactional/templates', (string) $this->lastRequest()->getUri());
+    }
+
 }

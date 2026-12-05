@@ -18,7 +18,7 @@ class BunceMessaging
     {
     }
     /**
-     * @param array{subject: string, message: string, channel: string} $template
+     * @param array{subject: string, message: string, channel: string, ...} $template
      * @return TemplateData
      */
     public function createTemplate(array $template): array

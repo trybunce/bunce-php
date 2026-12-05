@@ -8,6 +8,9 @@ use trybunce\Bunce\SDK\BunceClient;
 
 /**
  * Access the Bunce customers API.
+ *
+ * @phpstan-type CustomerResponse array{customer_id?: ?string, first_name?: ?string, last_name?: ?string, email?: ?string, phone_no?: ?string, customer_created_at?: ?string, updated_at?: ?string, providers?: ?string, last_interaction?: ?string, devices?: list<DeviceResponse>|null, ...}
+ * @phpstan-type DeviceResponse array{device_id?: ?string, device_type?: ?string, token?: ?string, created_at?: ?string, ...}
  */
 class BunceCustomers
 {
@@ -19,12 +22,12 @@ class BunceCustomers
      * The returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
      * @param  array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
-     * @return array<string, mixed>
+     * @return CustomerResponse
      */
     public function create(array $customer): array
     {
         $response = $this->client->post('/customers', $customer);
-        /** @var array<string, mixed> $data */
+        /** @var CustomerResponse $data */
         $data = $response['data'];
 
         return $data;
@@ -35,12 +38,12 @@ class BunceCustomers
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
      * @param  list<array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
-     * @return list<array<string, mixed>>
+     * @return list<CustomerResponse>
      */
     public function bulkCreate(array $customers): array
     {
         $response = $this->client->post('/customers/bulk', ['customers' => $customers]);
-        /** @var list<array<string, mixed>> $data */
+        /** @var list<CustomerResponse> $data */
         $data = $response['data'];
 
         return $data;
@@ -49,12 +52,12 @@ class BunceCustomers
     /**
      * Returns customer fields such as customer_id, first_name, last_name, email and phone_no.
      *
-     * @return array<string, mixed>
+     * @return CustomerResponse
      */
     public function get(string $customerId): array
     {
         $response = $this->client->get('/customers/' . BunceClient::pathSegment($customerId, 'customer ID'));
-        /** @var array<string, mixed> $data */
+        /** @var CustomerResponse $data */
         $data = $response['data'];
 
         return $data;
@@ -74,12 +77,12 @@ class BunceCustomers
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
      * @param  list<array{customer_id: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
-     * @return list<array<string, mixed>>
+     * @return list<CustomerResponse>
      */
     public function bulkUpdate(array $customers): array
     {
         $response = $this->client->put('/customers/bulk-update', ['customers' => $customers]);
-        /** @var list<array<string, mixed>> $data */
+        /** @var list<CustomerResponse> $data */
         $data = $response['data'];
 
         return $data;
@@ -89,12 +92,12 @@ class BunceCustomers
      * Each returned device includes device_id, device_type, token and created_at.
      *
      * @param  list<array{device_type: string, device_token: string}>  $devices
-     * @return list<array<string, mixed>>
+     * @return list<DeviceResponse>
      */
     public function createDevices(string $customerId, array $devices): array
     {
         $response = $this->client->post('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', ['devices' => $devices]);
-        /** @var list<array<string, mixed>> $data */
+        /** @var list<DeviceResponse> $data */
         $data = $response['data'];
 
         return $data;
@@ -103,12 +106,12 @@ class BunceCustomers
     /**
      * Each returned device includes device_id, device_type, token and created_at.
      *
-     * @return list<array<string, mixed>>
+     * @return list<DeviceResponse>
      */
     public function getDevices(string $customerId): array
     {
         $response = $this->client->get('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices');
-        /** @var list<array<string, mixed>> $data */
+        /** @var list<DeviceResponse> $data */
         $data = $response['data'];
 
         return $data;
@@ -118,19 +121,19 @@ class BunceCustomers
      * Returns a device with device_id, device_type, token and created_at.
      *
      * @param  array{current_device_token: string, device_type?: ?string, device_token?: ?string}  $device
-     * @return array<string, mixed>
+     * @return DeviceResponse
      */
     public function updateDevice(string $customerId, array $device): array
     {
         $response = $this->client->patch('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', $device);
-        /** @var array<string, mixed> $data */
+        /** @var DeviceResponse $data */
         $data = $response['data'];
 
         return $data;
     }
 
     /**
-     * Each page item is a customer with fields such as customer_id, first_name, last_name, email and phone_no.
+     * Each page item has the CustomerResponse shape.
      *
      * @param  array{per_page?: int, cursor?: string, customer_ids?: string|list<string>, emails?: string|list<string>}  $query
      */

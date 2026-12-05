@@ -25,8 +25,14 @@ class BuncePaginatedResult
 
         /** @var list<array<string, mixed>> $data */
         $data = $envelope['data'];
-        /** @var array{has_next_page: bool, has_prev_page: bool, next_page_cursor: ?string, prev_page_cursor: ?string, per_page: ?int} $meta */
-        $meta = $envelope['meta'];
+        $rawMeta = is_array($envelope['meta'] ?? null) ? $envelope['meta'] : [];
+        $meta = [
+            'has_next_page' => is_bool($rawMeta['has_next_page'] ?? null) ? $rawMeta['has_next_page'] : false,
+            'has_prev_page' => is_bool($rawMeta['has_prev_page'] ?? null) ? $rawMeta['has_prev_page'] : false,
+            'next_page_cursor' => is_string($rawMeta['next_page_cursor'] ?? null) ? $rawMeta['next_page_cursor'] : null,
+            'prev_page_cursor' => is_string($rawMeta['prev_page_cursor'] ?? null) ? $rawMeta['prev_page_cursor'] : null,
+            'per_page' => is_int($rawMeta['per_page'] ?? null) ? $rawMeta['per_page'] : null,
+        ];
 
         return new self($data, $meta);
     }

@@ -42,4 +42,17 @@ final class BuncePaginatedResultTest extends TestCase
         self::assertSame($meta, $result->meta);
     }
 
+    public function testDefaultsMissingPageMetadata(): void
+    {
+        $result = BuncePaginatedResult::fromResponse(['data' => []]);
+
+        self::assertSame([
+            'has_next_page' => false,
+            'has_prev_page' => false,
+            'next_page_cursor' => null,
+            'prev_page_cursor' => null,
+            'per_page' => null,
+        ], $result->meta);
+    }
+
 }

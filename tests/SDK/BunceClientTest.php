@@ -394,6 +394,19 @@ final class BunceClientTest extends TestCase
         }
     }
 
+    public function testRejectsJsonResponsesThatAreNotObjects(): void
+    {
+        foreach (['true', '"ok"', '[]', 'null'] as $body) {
+            $client = $this->clientWith([new Response(200, [], $body)]);
+            try {
+                $client->get('/customers');
+                self::fail('Expected a BunceException.');
+            } catch (BunceException $exception) {
+                self::assertSame('The Bunce API returned a response that is not a JSON object.', $exception->getMessage());
+            }
+        }
+    }
+
     /**
      * @return array<string, array{array<string, mixed>, string}>
      */

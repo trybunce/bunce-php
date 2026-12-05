@@ -128,10 +128,16 @@ class BunceClient
         }
 
         try {
-            return json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+            $decoded = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
         } catch (JsonException $exception) {
             throw new BunceException('The Bunce API returned a response that is not valid JSON.', 0, $exception);
         }
+
+        if ($body[0] !== '{' || ! is_array($decoded)) {
+            throw new BunceException('The Bunce API returned a response that is not a JSON object.');
+        }
+
+        return $decoded;
     }
 
     /**

@@ -64,6 +64,14 @@ class BunceClient
         return rawurlencode($value);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return ['baseUrl' => $this->baseUrl, 'secretKey' => '[redacted]'];
+    }
+
     public function getBaseUrl(): string
     {
         return $this->baseUrl;

@@ -76,4 +76,17 @@ final class BunceAttributesTest extends TestCase
         }
     }
 
+    public function testDeleteRejectsUnsafeIds(): void
+    {
+        foreach (['', 'a/b'] as $id) {
+            $bunce = $this->bunce([]);
+            try {
+                $bunce->V1->Attributes->delete($id);
+                self::fail('Unsafe attribute ID must be rejected.');
+            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+                self::assertSame([], $this->requests());
+            }
+        }
+    }
+
 }

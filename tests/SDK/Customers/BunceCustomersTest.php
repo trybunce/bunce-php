@@ -239,8 +239,8 @@ final class BunceCustomersTest extends TestCase
     public function testCreateSendsDevices(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
-        $bunce->V1->Customers->create(['customer_id' => '0000', 'devices' => [['device_type' => 'ios', 'device_token' => 'token']]]);
-        self::assertSame('{"customer_id":"0000","devices":[{"device_type":"ios","device_token":"token"}]}', (string) $this->lastRequest()->getBody());
+        $bunce->V1->Customers->create(['customer_id' => '0000', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000', 'devices' => [['device_type' => 'ios', 'device_token' => 'token']]]);
+        self::assertSame('{"customer_id":"0000","first_name":"A","last_name":"B","phone_no":"+2348100000000","devices":[{"device_type":"ios","device_token":"token"}]}', (string) $this->lastRequest()->getBody());
     }
 
 }

@@ -18,7 +18,7 @@ class BunceCustomers
      * Requires first_name, last_name, phone_no, and at least one of customer_id or email.
      * The returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  array{customer_id?: ?string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
+     * @param  array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
      * @return array<string, mixed>
      */
     public function create(array $customer): array
@@ -34,7 +34,7 @@ class BunceCustomers
      * Each customer requires first_name, last_name, phone_no, and a customer_id or email.
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  list<array{customer_id?: ?string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
+     * @param  list<array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
      * @return list<array<string, mixed>>
      */
     public function bulkCreate(array $customers): array

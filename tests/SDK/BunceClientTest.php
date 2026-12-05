@@ -436,6 +436,7 @@ final class BunceClientTest extends TestCase
             $client->get('/customers');
             self::fail('Expected a BunceException.');
         } catch (BunceException $exception) {
+            self::assertSame('The Bunce API returned an unexpected redirect (HTTP 302).', $exception->getMessage());
             self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
             self::assertCount(1, $this->requests());
             self::assertSame('api.bunce.so', $this->lastRequest()->getUri()->getHost());

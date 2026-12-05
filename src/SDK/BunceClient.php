@@ -178,8 +178,10 @@ class BunceClient
             throw self::transportFailure($exception::class, $exception->getMessage(), (int) $exception->getCode());
         }
 
-        if ($response->getStatusCode() >= 300 && $response->getStatusCode() < 400) {
-            throw new BunceException('The Bunce API returned an unexpected redirect.');
+        $status = $response->getStatusCode();
+
+        if ($status >= 300 && $status < 400) {
+            throw new BunceException(sprintf('The Bunce API returned an unexpected redirect (HTTP %d).', $status));
         }
 
         $this->throwIfFailed($response);

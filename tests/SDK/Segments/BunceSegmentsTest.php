@@ -59,4 +59,12 @@ final class BunceSegmentsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c/all-customers', (string) $this->lastRequest()->getUri());
         self::assertSame('{}', (string) $this->lastRequest()->getBody());
     }
+    public function testRemoveCustomersSendsIdsAndReturnsSuccess(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => null])]);
+        self::assertTrue($bunce->V1->Segments->removeCustomers('a b@c', ['c-1', 'a@example.com']));
+        self::assertSame('DELETE', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c/customers', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"customers":["c-1","a@example.com"]}', (string) $this->lastRequest()->getBody());
+    }
 }

@@ -66,4 +66,11 @@ class BunceSegments
         $response = $this->client->post('/segments/' . $id . '/all-customers');
         return ($response['success'] ?? false) === true;
     }
+    /** @param list<string> $customers */
+    public function removeCustomers(string $segmentId, array $customers): bool
+    {
+        $id = BunceClient::pathSegment($segmentId, 'segment ID');
+        $response = $this->client->delete('/segments/' . $id . '/customers', ['customers' => $customers]);
+        return ($response['success'] ?? false) === true;
+    }
 }

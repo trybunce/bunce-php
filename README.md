@@ -354,6 +354,13 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
+#### setCustomerValues()
+
+```php
+$result = $bunce->V1->Attributes->setCustomerValues([['id' => 'attribute-id', 'customer_id' => 'customer-id', 'value' => '1990-01-01T00:00:00Z']]);
+```
+
+
 #### delete()
 
 ```php

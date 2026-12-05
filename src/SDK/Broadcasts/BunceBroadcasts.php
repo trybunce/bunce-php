@@ -52,4 +52,9 @@ class BunceBroadcasts
         $data = $this->client->get('/broadcast/' . $id)['data'];
         return $data;
     }
+    /** @param array{statuses?: list<string>, channel?: string, broadcast_id?: string, customer_ids?: list<string>, from?: string, to?: string, per_page?: int, cursor?: string} $query */
+    public function listLogs(array $query = []): BuncePaginatedResult
+    {
+        return BuncePaginatedResult::fromResponse($this->client->get('/broadcast/logs', $query));
+    }
 }

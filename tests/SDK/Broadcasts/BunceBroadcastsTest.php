@@ -62,4 +62,19 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/broadcast/a%20b%40c', (string) $this->lastRequest()->getUri());
     }
+    public function testListLogsSendsFiltersAndReturnsPage(): void
+    {
+        $data = [['id' => 'log-1', 'status' => 'sent']];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data, 'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next']])]);
+        $result = $bunce->V1->Broadcasts->listLogs(['statuses' => ['sent', 'opened'], 'customer_ids' => ['c-1', 'c-2'], 'from' => '2026-11-01', 'to' => '2026-11-30']);
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('/v1/broadcast/logs', $this->lastRequest()->getUri()->getPath());
+        parse_str($this->lastRequest()->getUri()->getQuery(), $query);
+        self::assertSame(['sent', 'opened'], $query['statuses']);
+        self::assertSame(['c-1', 'c-2'], $query['customer_ids']);
+        self::assertSame('2026-11-01', $query['from']);
+        self::assertSame('2026-11-30', $query['to']);
+        self::assertSame($data, $result->data);
+        self::assertSame('next', $result->nextCursor());
+    }
 }

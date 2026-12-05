@@ -12,6 +12,10 @@ class BunceClient
 {
     public const DEFAULT_BASE_URL = 'https://api.bunce.so/v1';
 
+    private const DEFAULT_TIMEOUT = 30;
+
+    private const DEFAULT_CONNECT_TIMEOUT = 10;
+
     private readonly string $secretKey;
 
     private readonly string $baseUrl;
@@ -75,7 +79,10 @@ class BunceClient
      */
     private static function guzzleConfig(array $clientOptions): array
     {
-        $config = [];
+        $config = [
+            'timeout' => self::DEFAULT_TIMEOUT,
+            'connect_timeout' => self::DEFAULT_CONNECT_TIMEOUT,
+        ];
 
         if (isset($clientOptions['handler'])) {
             $config['handler'] = $clientOptions['handler'];

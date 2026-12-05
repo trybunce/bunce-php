@@ -180,6 +180,29 @@ final class BunceClientTest extends TestCase
         self::assertSame(['bunce-php/0.1.0 php/' . PHP_VERSION], $this->lastRequest()->getHeader('User-Agent'));
     }
 
+    public function testSetsDefaultTimeouts(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->get('/customers');
+
+        self::assertSame(30, $this->lastOptions()['timeout']);
+        self::assertSame(10, $this->lastOptions()['connect_timeout']);
+    }
+
+    /**
+     * The Guzzle options of the last request the client sent.
+     *
+     * @return array<array-key, mixed>
+     */
+    private function lastOptions(): array
+    {
+        $entries = $this->history->getArrayCopy();
+        $key = array_key_last($entries);
+
+        self::assertNotNull($key, 'The client has not sent a request.');
+
+        return $entries[$key]['options'];
+    }
+
     /**
      * @param ClientOptions $clientOptions
      */

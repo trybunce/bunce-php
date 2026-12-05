@@ -56,4 +56,14 @@ final class BunceMessagingTest extends TestCase
         self::assertSame(['id' => 'item-1'], $result);
     }
 
+    public function testSendEmail(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true]), $this->jsonResponse(['success' => false])]);
+        self::assertTrue($bunce->V1->Messaging->sendEmail(['email' => 'user@example.com', 'subject' => 'Code', 'text' => '1234']));
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/messaging/transactional/send/email', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"email":"user@example.com","subject":"Code","text":"1234"}', (string) $this->lastRequest()->getBody());
+        self::assertFalse($bunce->V1->Messaging->sendEmail(['email' => 'user@example.com', 'subject' => 'Code', 'text' => '1234']));
+    }
+
 }

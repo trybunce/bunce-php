@@ -63,7 +63,7 @@ class BunceClient
      */
     public function post(string $endpoint, array $payload = []): array
     {
-        return $this->send('POST', $endpoint, ['json' => $payload]);
+        return $this->send('POST', $endpoint, ['json' => self::jsonBody($payload)]);
     }
 
     /**
@@ -82,6 +82,17 @@ class BunceClient
         $this->http->request($method, $this->baseUrl . $endpoint, $options);
 
         return [];
+    }
+
+    /**
+     * An empty payload must reach the API as `{}`, not as the empty list `[]`.
+     *
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>|\stdClass
+     */
+    private static function jsonBody(array $payload): array|\stdClass
+    {
+        return $payload === [] ? new \stdClass() : $payload;
     }
 
     /**

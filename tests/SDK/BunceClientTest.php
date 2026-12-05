@@ -270,6 +270,14 @@ final class BunceClientTest extends TestCase
         self::assertSame(['application/json'], $this->lastRequest()->getHeader('Content-Type'));
     }
 
+    public function testSendsAnEmptyJsonObjectForAnEmptyPayload(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->post('/customers/segments');
+
+        self::assertSame('{}', (string) $this->lastRequest()->getBody());
+        self::assertSame(['application/json'], $this->lastRequest()->getHeader('Content-Type'));
+    }
+
     /**
      * @return array<string, array{array<string, mixed>, string}>
      */

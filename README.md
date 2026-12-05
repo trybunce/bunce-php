@@ -51,6 +51,50 @@ $bunce = new Bunce([
 | `clientOptions.connectTimeout` | Connection timeout in seconds | `10` |
 | `clientOptions.handler` | Custom Guzzle handler | Guzzle default |
 
+## Modules
+
+### Customers
+
+Manage customers and devices.
+
+<!-- module:customers -->
+
+### Events
+
+Create and trigger events.
+
+<!-- module:events -->
+
+### Messaging
+
+Send transactional messages and manage templates.
+
+<!-- module:messaging -->
+
+### Segments
+
+Manage customer segments.
+
+<!-- module:segments -->
+
+### Attributes
+
+Manage customer attributes.
+
+<!-- module:attributes -->
+
+### Broadcasts
+
+Send and inspect broadcasts.
+
+<!-- module:broadcasts -->
+
+### Webhooks
+
+Handle outgoing Bunce webhook events.
+
+<!-- module:webhooks -->
+
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. This project follows its [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, see [SECURITY.md](SECURITY.md).

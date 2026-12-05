@@ -395,6 +395,23 @@ final class BunceClientTest extends TestCase
         }
     }
 
+    public function testDoesNotFollowRedirectsWithTheSecretKey(): void
+    {
+        $client = $this->clientWith([
+            new Response(302, ['Location' => 'https://other.example/collect'], '{}'),
+            new Response(200, [], '{}'),
+        ]);
+
+        try {
+            $client->get('/customers');
+            self::fail('Expected a BunceException.');
+        } catch (BunceException $exception) {
+            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
+            self::assertCount(1, $this->requests());
+            self::assertSame('api.bunce.so', $this->lastRequest()->getUri()->getHost());
+        }
+    }
+
     public function testEncodesPathSegments(): void
     {
         self::assertSame('a%20b%40c', BunceClient::pathSegment('a b@c', 'customer ID'));

@@ -131,6 +131,10 @@ class BunceClient
 
         $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
 
+        if ($response->getStatusCode() >= 300 && $response->getStatusCode() < 400) {
+            throw new BunceException('The Bunce API returned an unexpected redirect.');
+        }
+
         return self::decode($response);
     }
 
@@ -176,6 +180,7 @@ class BunceClient
     private static function guzzleConfig(array $clientOptions): array
     {
         $config = [
+            'allow_redirects' => false,
             'timeout' => self::DEFAULT_TIMEOUT,
             'connect_timeout' => self::DEFAULT_CONNECT_TIMEOUT,
         ];

@@ -21,3 +21,11 @@
 - `ext-json`
 - Composer
 - A Bunce secret key (`sk_live_...`)
+
+## Getting started
+
+### Installation
+
+```bash
+composer require trybunce/bunce-php
+```

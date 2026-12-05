@@ -25,4 +25,21 @@ final class BuncePaginatedResultTest extends TestCase
         self::assertSame($data, $result->data);
         self::assertSame($meta, $result->meta);
     }
+    public function testReadsNestedCustomerPage(): void
+    {
+        $data = [['id' => 'customer']];
+        $meta = [
+            'has_next_page' => false,
+            'has_prev_page' => true,
+            'next_page_cursor' => null,
+            'prev_page_cursor' => 'previous',
+            'per_page' => 10,
+        ];
+
+        $result = BuncePaginatedResult::fromResponse(['data' => ['data' => $data, 'meta' => $meta]]);
+
+        self::assertSame($data, $result->data);
+        self::assertSame($meta, $result->meta);
+    }
+
 }

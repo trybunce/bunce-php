@@ -19,6 +19,10 @@ class BuncePaginatedResult
      */
     public static function fromResponse(array $envelope): self
     {
+        if (is_array($envelope['data']) && array_key_exists('data', $envelope['data'])) {
+            $envelope = $envelope['data'];
+        }
+
         /** @var list<array<string, mixed>> $data */
         $data = $envelope['data'];
         /** @var array{has_next_page: bool, has_prev_page: bool, next_page_cursor: ?string, prev_page_cursor: ?string, per_page: ?int} $meta */

@@ -10,6 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Bunce;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\Exceptions\BunceException;
+use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 
 class BunceClient
 {
@@ -48,6 +49,10 @@ class BunceClient
 
     public static function pathSegment(string $value, string $label): string
     {
+        if (trim($value) === '') {
+            throw new BunceInvalidArgumentException(sprintf('The %s must not be empty.', $label));
+        }
+
         return rawurlencode($value);
     }
 

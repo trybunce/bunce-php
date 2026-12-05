@@ -11,6 +11,7 @@ use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\Exceptions\BunceException;
+use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -397,6 +398,18 @@ final class BunceClientTest extends TestCase
     public function testEncodesPathSegments(): void
     {
         self::assertSame('a%20b%40c', BunceClient::pathSegment('a b@c', 'customer ID'));
+    }
+
+    public function testRejectsEmptyPathSegments(): void
+    {
+        foreach (['', '  '] as $value) {
+            try {
+                BunceClient::pathSegment($value, 'customer ID');
+                self::fail('Expected a BunceInvalidArgumentException.');
+            } catch (BunceInvalidArgumentException $exception) {
+                self::assertSame('The customer ID must not be empty.', $exception->getMessage());
+            }
+        }
     }
 
     public function testRejectsJsonResponsesThatAreNotObjects(): void

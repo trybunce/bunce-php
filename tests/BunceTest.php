@@ -26,6 +26,16 @@ final class BunceTest extends TestCase
         self::assertNull($bunce->V1->__get('Nope'));
     }
 
+    public function testRedactsTheSecretFromDebugOutput(): void
+    {
+        $bunce = $this->bunce([]);
+        self::assertNotNull($bunce->V1->__get('Customers'));
+        self::assertStringNotContainsString(self::SECRET_KEY, print_r($bunce, true));
+        ob_start();
+        var_dump($bunce);
+        self::assertStringNotContainsString(self::SECRET_KEY, (string) ob_get_clean());
+    }
+
     public function testExposesTheSdkVersion(): void
     {
         self::assertSame('0.1.0', Bunce::VERSION);

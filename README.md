@@ -75,6 +75,14 @@ Create multiple customers.
 $result = $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'first_name' => 'Ada', 'last_name' => 'Doe', 'phone_no' => '+2348100000000']]);
 ```
 
+#### list()
+
+List customers and page through results. Customer IDs and emails may be strings or lists.
+
+```php
+$result = $bunce->V1->Customers->list(['per_page' => 20, 'customer_ids' => ['0000', '1111']]);
+```
+
 ### Events
 
 Create and trigger events.

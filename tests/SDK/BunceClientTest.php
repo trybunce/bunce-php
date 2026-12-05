@@ -165,6 +165,14 @@ final class BunceClientTest extends TestCase
         self::assertFalse($this->lastRequest()->hasHeader('Authorization'));
     }
 
+    public function testSendsJsonAcceptAndContentTypeHeaders(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->get('/customers');
+
+        self::assertSame(['application/json'], $this->lastRequest()->getHeader('Accept'));
+        self::assertSame(['application/json'], $this->lastRequest()->getHeader('Content-Type'));
+    }
+
     /**
      * @param ClientOptions $clientOptions
      */

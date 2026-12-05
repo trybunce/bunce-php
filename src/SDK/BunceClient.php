@@ -57,7 +57,11 @@ class BunceClient
     private function send(string $method, string $endpoint): array
     {
         $this->http->request($method, $this->baseUrl . $endpoint, [
-            'headers' => ['X-Authorization' => $this->secretKey],
+            'headers' => [
+                'X-Authorization' => $this->secretKey,
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/json',
+            ],
         ]);
 
         return [];

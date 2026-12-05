@@ -22,7 +22,7 @@ class BunceEvents
     public function create(array $event): array
     {
         /** @var array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>, company_id?: string, created_at?: ?string, updated_at?: ?string} $data */
-        $data = $this->client->post('/events', $event)['data'];
+        $data = BunceClient::data($this->client->post('/events', $event));
 
         return $data;
     }
@@ -40,7 +40,7 @@ class BunceEvents
     {
         $id = BunceClient::pathSegment($eventId, 'event ID');
         /** @var array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>, company_id?: string, created_at?: ?string, updated_at?: ?string} $data */
-        $data = $this->client->get('/events/' . $id)['data'];
+        $data = BunceClient::data($this->client->get('/events/' . $id));
 
         return $data;
     }

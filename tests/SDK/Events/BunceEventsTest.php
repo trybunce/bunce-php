@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Events;
 
+use trybunce\Bunce\Bunce;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -91,5 +93,22 @@ final class BunceEventsTest extends TestCase
         $bunce = $this->bunce([$this->jsonResponse(['success' => false]), $this->jsonResponse(['message' => 'ok'])]);
         self::assertFalse($bunce->V1->Events->trigger('event-1', ['email' => 'a@example.com']));
         self::assertFalse($bunce->V1->Events->delete('event-1'));
+    }
+
+    public function testArrayMethodsRejectAResponseWithoutData(): void
+    {
+        $calls = [
+            'create' => static fn (Bunce $bunce): array => $bunce->V1->Events->create(['name' => 'signup', 'description' => 'Signed up', 'parameters' => []]),
+            'get' => static fn (Bunce $bunce): array => $bunce->V1->Events->get('event-1'),
+        ];
+
+        foreach ($calls as $method => $call) {
+            try {
+                $call($this->bunce([$this->jsonResponse(['success' => true])]));
+                self::fail(sprintf('Expected %s() to throw a BunceException.', $method));
+            } catch (BunceException $exception) {
+                self::assertSame('The Bunce API response has no data.', $exception->getMessage(), $method);
+            }
+        }
     }
 }

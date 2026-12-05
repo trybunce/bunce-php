@@ -38,4 +38,14 @@ final class BunceAttributesTest extends TestCase
         self::assertSame(['id' => 'a1', 'name' => 'New name', 'data_type' => 'text'], $result);
     }
 
+    public function testDelete(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => true]), $this->jsonResponse(['success' => false])]);
+        self::assertTrue($bunce->V1->Attributes->delete('a @1'));
+        self::assertSame('DELETE', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/attributes/a%20%401', (string) $this->lastRequest()->getUri());
+        self::assertSame('', (string) $this->lastRequest()->getBody());
+        self::assertFalse($bunce->V1->Attributes->delete('a1'));
+    }
+
 }

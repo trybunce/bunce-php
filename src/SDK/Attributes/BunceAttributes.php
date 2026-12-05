@@ -46,4 +46,9 @@ class BunceAttributes
         return $data;
     }
 
+    public function delete(string $attributeId): bool
+    {
+        return ($this->client->delete('/attributes/' . BunceClient::pathSegment($attributeId, 'attribute ID'))['success'] ?? false) === true;
+    }
+
 }

@@ -251,54 +251,11 @@ Send transactional messages and manage templates.
 
 Messaging constants: `BunceTemplateChannels`, `BunceMessageChannels`, and `BuncePushProviders` in the `trybunce\Bunce\SDK\Messaging` namespace.
 
-#### get()
+#### createTemplate()
 
 ```php
-$result = $bunce->V1->Messaging->get('message-id');
+$result = $bunce->V1->Messaging->createTemplate(['subject' => 'Verification', 'message' => 'Code: {{code}}', 'channel' => 'sms']);
 ```
-
-
-#### list()
-
-```php
-$result = $bunce->V1->Messaging->list(['per_page' => 20]);
-```
-
-
-#### sendWhatsapp()
-
-```php
-$result = $bunce->V1->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 'template-id']);
-```
-
-
-#### sendPushNotification()
-
-```php
-$result = $bunce->V1->Messaging->sendPushNotification(['customer_id' => 'customer-id', 'title' => 'Hello', 'message' => 'Welcome', 'provider' => 'firebase']);
-```
-
-
-#### sendSms()
-
-```php
-$result = $bunce->V1->Messaging->sendSms(['sender_id' => 'Bunce', 'customer_id' => 'customer-id', 'phone_no' => '+2348100000000', 'subject' => 'Welcome', 'message' => 'Hello']);
-```
-
-
-#### sendEmail()
-
-```php
-$result = $bunce->V1->Messaging->sendEmail(['sender_email' => 'sender@example.com', 'sender_name' => 'Sender', 'email' => 'user@example.com', 'message_type' => 'notification', 'subject' => 'Welcome', 'text' => 'Hello']);
-```
-
-
-#### getTemplate()
-
-```php
-$result = $bunce->V1->Messaging->getTemplate('template-id');
-```
-
 
 #### listTemplates()
 
@@ -306,13 +263,47 @@ $result = $bunce->V1->Messaging->getTemplate('template-id');
 $result = $bunce->V1->Messaging->listTemplates(['per_page' => 20]);
 ```
 
-
-#### createTemplate()
+#### getTemplate()
 
 ```php
-$result = $bunce->V1->Messaging->createTemplate(['subject' => 'Verification', 'message' => 'Code: {{code}}', 'channel' => 'sms']);
+$result = $bunce->V1->Messaging->getTemplate('template-id');
 ```
 
+#### sendEmail()
+
+```php
+$result = $bunce->V1->Messaging->sendEmail(['sender_email' => 'sender@example.com', 'sender_name' => 'Sender', 'email' => 'user@example.com', 'message_type' => 'notification', 'subject' => 'Welcome', 'text' => 'Hello']);
+```
+
+#### sendSms()
+
+```php
+$result = $bunce->V1->Messaging->sendSms(['sender_id' => 'Bunce', 'customer_id' => 'customer-id', 'phone_no' => '+2348100000000', 'subject' => 'Welcome', 'message' => 'Hello']);
+```
+
+#### sendPushNotification()
+
+```php
+$result = $bunce->V1->Messaging->sendPushNotification(['customer_id' => 'customer-id', 'title' => 'Hello', 'message' => 'Welcome', 'provider' => 'firebase']);
+```
+
+#### sendWhatsapp()
+
+```php
+$result = $bunce->V1->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 'template-id']);
+```
+
+#### list()
+
+```php
+$result = $bunce->V1->Messaging->list(['per_page' => 20]);
+```
+
+#### get()
+
+```php
+$result = $bunce->V1->Messaging->get('message-id');
+```
 
 ### Segments
 

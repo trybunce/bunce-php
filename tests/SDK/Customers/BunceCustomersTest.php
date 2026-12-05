@@ -66,4 +66,13 @@ final class BunceCustomersTest extends TestCase
         }
     }
 
+    public function testUpdateSendsTheExpectedRequest(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        $bunce->V1->Customers->update('a b@c', ['first_name' => 'Ada']);
+        self::assertSame('PUT', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"first_name":"Ada"}', (string) $this->lastRequest()->getBody());
+    }
+
 }

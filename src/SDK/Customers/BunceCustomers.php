@@ -52,4 +52,14 @@ class BunceCustomers
         return $data;
     }
 
+    /**
+     * @param  array<string, mixed>  $customer
+     */
+    public function update(string $customerId, array $customer): bool
+    {
+        $response = $this->client->put('/customers/' . BunceClient::pathSegment($customerId, 'customer ID'), $customer);
+
+        return ($response['success'] ?? false) === true;
+    }
+
 }

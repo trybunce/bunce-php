@@ -326,6 +326,15 @@ $added = $bunce->V1->Segments->addCustomers('segment-id', [
 var_dump($added);
 ```
 
+
+#### `addAllCustomers()`
+
+```php
+$added = $bunce->V1->Segments->addAllCustomers('segment-id');
+
+var_dump($added);
+```
+
 ### Attributes
 
 Manage customer attributes.

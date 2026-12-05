@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK;
 
-use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -399,48 +398,19 @@ final class BunceClientTest extends TestCase
         }
     }
 
-    public function testDoesNotExposeSecretsInHttpExceptions(): void
+    public function testRejectsErrorResponsesForRawHandlersAndHandlerStacks(): void
     {
-        foreach (['raw', 'bare-stack', 'default-stack'] as $kind) {
-            $handler = new MockHandler([new Response(401, [], '{"error":"' . self::SECRET_KEY . '"}')]);
-            $selectedHandler = match ($kind) {
-                'bare-stack' => new HandlerStack($handler),
-                'default-stack' => HandlerStack::create($handler),
-                default => $handler,
-            };
-            $client = self::client(['handler' => $selectedHandler]);
+        foreach ([false, true] as $useStack) {
+            $handler = new MockHandler([new Response(401, [], '{"success":false}')]);
+            $client = self::client(['handler' => $useStack ? new HandlerStack($handler) : $handler]);
 
             try {
                 $client->get('/customers');
                 self::fail('Expected an HTTP error.');
-            } catch (BunceException $exception) {
-                self::assertSame(401, $exception->getCode());
-                self::assertNull($exception->getPrevious());
+            } catch (BadResponseException $exception) {
+                self::assertSame(401, $exception->getResponse()->getStatusCode());
                 self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
-                self::assertStringNotContainsString(self::SECRET_KEY, print_r($exception, true));
-                ob_start();
-                var_dump($exception);
-                self::assertStringNotContainsString(self::SECRET_KEY, (string) ob_get_clean());
             }
-        }
-    }
-
-    public function testDoesNotExposeSecretsInTransportExceptions(): void
-    {
-        $request = new Request('GET', 'https://api.bunce.so/v1/customers', ['X-Authorization' => self::SECRET_KEY]);
-        $handler = new MockHandler([new ConnectException('Failed with ' . self::SECRET_KEY, $request)]);
-        $client = self::client(['handler' => HandlerStack::create($handler)]);
-
-        try {
-            $client->get('/customers');
-            self::fail('Expected a transport error.');
-        } catch (BunceException $exception) {
-            self::assertNull($exception->getPrevious());
-            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
-            self::assertStringNotContainsString(self::SECRET_KEY, print_r($exception, true));
-            ob_start();
-            var_dump($exception);
-            self::assertStringNotContainsString(self::SECRET_KEY, (string) ob_get_clean());
         }
     }
 

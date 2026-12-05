@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
-use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Exception\ClientException;
+use GuzzleHttp\Exception\ServerException;
+use GuzzleHttp\Psr7\Request;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Bunce;
@@ -129,7 +131,7 @@ class BunceClient
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */
-    private function send(string $method, string $endpoint, #[\SensitiveParameter] array $options = []): array
+    private function send(string $method, string $endpoint, array $options = []): array
     {
         $options['headers'] = [
             'X-Authorization' => $this->secretKey,
@@ -138,17 +140,19 @@ class BunceClient
             'User-Agent' => 'bunce-php/' . Bunce::VERSION . ' php/' . PHP_VERSION,
         ];
 
-        $options['http_errors'] = false;
-
-        try {
-            $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
-        } catch (GuzzleException $exception) {
-            throw new BunceException('The Bunce API request failed.');
-        }
+        $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
 
         $status = $response->getStatusCode();
+        if ($status >= 400 && $status < 600) {
+            $request = new Request($method, $this->baseUrl . $endpoint);
+            $message = sprintf('The Bunce API returned HTTP %d.', $status);
+            throw $status < 500
+                ? new ClientException($message, $request, $response)
+                : new ServerException($message, $request, $response);
+        }
+
         if ($status < 200 || $status >= 300) {
-            throw new BunceException(sprintf('The Bunce API returned HTTP %d.', $status), $status);
+            throw new BunceException('The Bunce API returned an unexpected HTTP status.');
         }
 
         return self::decode($response);

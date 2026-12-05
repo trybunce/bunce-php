@@ -109,4 +109,17 @@ final class BunceMessagingTest extends TestCase
         }
     }
 
+    public function testGetRejectsUnsafeIds(): void
+    {
+        foreach (['', 'a/b'] as $id) {
+            $bunce = $this->bunce([]);
+            try {
+                $bunce->V1->Messaging->get($id);
+                self::fail('Unsafe message ID must be rejected.');
+            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+                self::assertSame([], $this->requests());
+            }
+        }
+    }
+
 }

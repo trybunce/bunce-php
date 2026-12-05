@@ -63,4 +63,17 @@ final class BunceAttributesTest extends TestCase
         self::assertTrue($result->hasErrors());
     }
 
+    public function testUpdateRejectsUnsafeIds(): void
+    {
+        foreach (['', 'a/b'] as $id) {
+            $bunce = $this->bunce([]);
+            try {
+                $bunce->V1->Attributes->update($id, ['name' => 'x']);
+                self::fail('Unsafe attribute ID must be rejected.');
+            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+                self::assertSame([], $this->requests());
+            }
+        }
+    }
+
 }

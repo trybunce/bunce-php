@@ -53,7 +53,7 @@ class BunceCustomers
     }
 
     /**
-     * @param  array<string, mixed>  $customer
+     * @param  array{email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
      */
     public function update(string $customerId, array $customer): bool
     {

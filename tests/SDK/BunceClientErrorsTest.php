@@ -12,6 +12,7 @@ use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Exceptions\BunceApiException;
 use trybunce\Bunce\Exceptions\BunceAuthenticationException;
 use trybunce\Bunce\Exceptions\BunceBadRequestException;
+use trybunce\Bunce\Exceptions\BunceNotFoundException;
 use trybunce\Bunce\Exceptions\BunceRateLimitException;
 use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\Tests\TestCase;
@@ -36,6 +37,10 @@ final class BunceClientErrorsTest extends TestCase
             '401 authentication' => [
                 new Response(401, $json, '{"success":false,"message":"X-Authorization is required in headers"}'),
                 BunceAuthenticationException::class,
+            ],
+            '404 not found' => [
+                new Response(404, $json, '{"success":false,"message":"The requested URL is invalid"}'),
+                BunceNotFoundException::class,
             ],
         ];
     }

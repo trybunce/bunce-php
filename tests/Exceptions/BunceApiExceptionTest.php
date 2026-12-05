@@ -162,4 +162,16 @@ final class BunceApiExceptionTest extends TestCase
         self::assertSame('The Bunce API request failed with status 500.', $exception->getMessage());
         self::assertSame(json_decode($body, true), $exception->getResponseBody());
     }
+
+    public function testReadsTheMessageFromABodyWithoutASuccessKey(): void
+    {
+        $exception = BunceApiException::fromResponse(
+            $this->jsonResponse(['message' => 'Method Not Allowed'], 405)
+        );
+
+        self::assertSame(405, $exception->getStatusCode());
+        self::assertSame('Method Not Allowed', $exception->getMessage());
+        self::assertSame([], $exception->getErrors());
+        self::assertSame(['message' => 'Method Not Allowed'], $exception->getResponseBody());
+    }
 }

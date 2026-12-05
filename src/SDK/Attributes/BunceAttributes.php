@@ -51,4 +51,14 @@ class BunceAttributes
         return ($this->client->delete('/attributes/' . BunceClient::pathSegment($attributeId, 'attribute ID'))['success'] ?? false) === true;
     }
 
+    /**
+     * Each row identifies the customer by customer_id, customer_email, or customer.
+     *
+     * @param list<array{id: string, value: string, customer_id?: string, customer_email?: string, customer?: array<string, mixed>, ...}> $values
+     */
+    public function setCustomerValues(array $values): \trybunce\Bunce\SDK\BunceBulkResult
+    {
+        return \trybunce\Bunce\SDK\BunceBulkResult::fromResponse($this->client->post('/attributes/customers', ['attributes' => $values]));
+    }
+
 }

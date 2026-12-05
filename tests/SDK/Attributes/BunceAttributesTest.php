@@ -48,4 +48,19 @@ final class BunceAttributesTest extends TestCase
         self::assertFalse($bunce->V1->Attributes->delete('a1'));
     }
 
+    public function testSetCustomerValues(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['saved' => [['id' => 'a1']], 'errors' => ['1' => 'Invalid value']]])]);
+        $result = $bunce->V1->Attributes->setCustomerValues([
+            ['id' => 'a1', 'customer_email' => 'user@example.com', 'value' => 'Developer'],
+            ['id' => 'a2', 'customer_id' => 'c1', 'value' => 'bad'],
+        ]);
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/attributes/customers', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"attributes":[{"id":"a1","customer_email":"user@example.com","value":"Developer"},{"id":"a2","customer_id":"c1","value":"bad"}]}', (string) $this->lastRequest()->getBody());
+        self::assertSame([['id' => 'a1']], $result->saved);
+        self::assertSame([1 => 'Invalid value'], $result->errors);
+        self::assertTrue($result->hasErrors());
+    }
+
 }

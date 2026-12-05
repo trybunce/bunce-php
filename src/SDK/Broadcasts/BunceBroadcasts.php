@@ -14,4 +14,10 @@ class BunceBroadcasts
     public function __construct(protected readonly BunceClient $client)
     {
     }
+    /** @param array<string, mixed> $broadcast */
+    public function sendEmail(array $broadcast): bool
+    {
+        $response = $this->client->post('/broadcast/send/email', $broadcast);
+        return ($response['success'] ?? false) === true;
+    }
 }

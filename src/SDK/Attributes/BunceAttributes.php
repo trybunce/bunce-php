@@ -35,4 +35,15 @@ class BunceAttributes
         return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/attributes', $query));
     }
 
+    /**
+     * @param array{name?: string|null, data_type?: string|null, ...} $attribute
+     * @return array{id?: string, name?: string, data_type?: string, ...}
+     */
+    public function update(string $attributeId, array $attribute): array
+    {
+        /** @var array{id?: string, name?: string, data_type?: string, ...} $data */
+        $data = $this->client->patch('/attributes/' . BunceClient::pathSegment($attributeId, 'attribute ID'), $attribute)['data'];
+        return $data;
+    }
+
 }

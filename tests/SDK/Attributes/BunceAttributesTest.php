@@ -28,4 +28,14 @@ final class BunceAttributesTest extends TestCase
         self::assertSame('next', $result->nextCursor());
     }
 
+    public function testUpdate(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['id' => 'a1', 'name' => 'New name', 'data_type' => 'text']])]);
+        $result = $bunce->V1->Attributes->update('a @1', ['name' => 'New name']);
+        self::assertSame('PATCH', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/attributes/a%20%401', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"name":"New name"}', (string) $this->lastRequest()->getBody());
+        self::assertSame(['id' => 'a1', 'name' => 'New name', 'data_type' => 'text'], $result);
+    }
+
 }

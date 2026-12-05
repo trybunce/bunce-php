@@ -400,26 +400,11 @@ Manage customer attributes.
 
 `BunceAttributeDataTypes` provides `TEXT`, `TIMESTAMP`, and `NUMERIC` constants in the `trybunce\Bunce\SDK\Attributes` namespace. For timestamp values, use the documented UTC form `YYYY-MM-DDTHH:MM:SSZ`; Bunce skips invalid values. Check `BunceBulkResult::errors` for rejected rows.
 
-#### setCustomerValues()
+#### create()
 
 ```php
-$result = $bunce->V1->Attributes->setCustomerValues([['id' => 'attribute-id', 'customer_id' => 'customer-id', 'value' => '1990-01-01T00:00:00Z']]);
+$result = $bunce->V1->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']);
 ```
-
-
-#### delete()
-
-```php
-$result = $bunce->V1->Attributes->delete('attribute-id');
-```
-
-
-#### update()
-
-```php
-$result = $bunce->V1->Attributes->update('attribute-id', ['name' => 'Birth date']);
-```
-
 
 #### list()
 
@@ -427,13 +412,23 @@ $result = $bunce->V1->Attributes->update('attribute-id', ['name' => 'Birth date'
 $result = $bunce->V1->Attributes->list(['per_page' => 20]);
 ```
 
-
-#### create()
+#### update()
 
 ```php
-$result = $bunce->V1->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']);
+$result = $bunce->V1->Attributes->update('attribute-id', ['name' => 'Birth date']);
 ```
 
+#### delete()
+
+```php
+$result = $bunce->V1->Attributes->delete('attribute-id');
+```
+
+#### setCustomerValues()
+
+```php
+$result = $bunce->V1->Attributes->setCustomerValues([['id' => 'attribute-id', 'customer_id' => 'customer-id', 'value' => '1990-01-01T00:00:00Z']]);
+```
 
 ### Broadcasts
 

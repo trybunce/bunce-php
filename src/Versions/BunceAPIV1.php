@@ -5,12 +5,20 @@ declare(strict_types=1);
 namespace trybunce\Bunce\Versions;
 
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\Customers\BunceCustomers;
 
 /**
  * The v1 API: one shared client and the resources that use it.
+ *
+ * @property-read BunceCustomers $Customers
  */
 class BunceAPIV1
 {
+    private readonly BunceClient $client;
+
+    /** @var array<string, object> */
+    private array $resources = [];
+
     /**
      * @param array{
      *     authentication: array{secretKey: string},
@@ -24,11 +32,15 @@ class BunceAPIV1
      */
     public function __construct(array $options)
     {
-        $client = new BunceClient($options);
+        $this->client = new BunceClient($options);
     }
 
     public function __get(string $name): ?object
     {
+        if ($name === 'Customers') {
+            return $this->resources[$name] ??= new BunceCustomers($this->client);
+        }
+
         return null;
     }
 }

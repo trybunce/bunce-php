@@ -17,9 +17,9 @@ class BunceBulkResult
     /** @param array<string, mixed> $envelope */
     public static function fromResponse(array $envelope): self
     {
-        /** @var array{saved: list<array<string, mixed>>, errors: array<int|string, string>} $data */
-        $data = $envelope['data'];
+        /** @var array{saved?: list<array<string, mixed>>, errors?: array<int|string, string>} $data */
+        $data = $envelope['data'] ?? [];
 
-        return new self($data['saved'], $data['errors']);
+        return new self($data['saved'] ?? [], $data['errors'] ?? []);
     }
 }

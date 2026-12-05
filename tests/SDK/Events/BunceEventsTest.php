@@ -50,4 +50,10 @@ final class BunceEventsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/events/trigger', (string) $this->lastRequest()->getUri());
         self::assertSame('{"event_id":"event-1","payload":{"customer":{"customer_id":"customer-1","email":"a@example.com"},"purchased_at":"2012-09-03T14:30:00Z"}}', (string) $this->lastRequest()->getBody());
     }
+    public function testTriggerSendsAnEmptyPayloadAsAnObject(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        self::assertTrue($bunce->V1->Events->trigger('event-1', []));
+        self::assertSame('{"event_id":"event-1","payload":{}}', (string) $this->lastRequest()->getBody());
+    }
 }

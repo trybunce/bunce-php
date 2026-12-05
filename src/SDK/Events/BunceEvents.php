@@ -45,7 +45,7 @@ class BunceEvents
     /** @param array<string, mixed> $payload */
     public function trigger(string $eventId, array $payload): bool
     {
-        $response = $this->client->post('/events/trigger', ['event_id' => $eventId, 'payload' => $payload]);
+        $response = $this->client->post('/events/trigger', ['event_id' => $eventId, 'payload' => $payload === [] ? new \stdClass() : $payload]);
 
         return ($response['success'] ?? false) === true;
     }

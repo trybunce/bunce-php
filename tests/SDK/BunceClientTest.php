@@ -10,6 +10,14 @@ use ReflectionClass;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\SDK\BunceClient;
 
+/**
+ * @phpstan-type ClientOptions array{
+ *     baseUrl?: string,
+ *     timeout?: int|float,
+ *     connectTimeout?: int|float,
+ *     handler?: callable
+ * }
+ */
 final class BunceClientTest extends TestCase
 {
     /**
@@ -39,6 +47,23 @@ final class BunceClientTest extends TestCase
         $this->expectExceptionMessage('The Bunce client was created without a secret key.');
 
         self::clientFromInvalidOptions($options);
+    }
+
+    public function testUsesTheV1ApiByDefault(): void
+    {
+        self::assertSame('https://api.bunce.so/v1', self::client()->getBaseUrl());
+        self::assertSame('https://api.bunce.so/v1', BunceClient::DEFAULT_BASE_URL);
+    }
+
+    /**
+     * @param ClientOptions $clientOptions
+     */
+    private static function client(array $clientOptions = []): BunceClient
+    {
+        return new BunceClient([
+            'authentication' => ['secretKey' => 'sk_test_secret'],
+            'clientOptions' => $clientOptions,
+        ]);
     }
 
     /**

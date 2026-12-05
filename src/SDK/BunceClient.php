@@ -8,6 +8,10 @@ use trybunce\Bunce\Exceptions\BunceConfigurationException;
 
 class BunceClient
 {
+    public const DEFAULT_BASE_URL = 'https://api.bunce.so/v1';
+
+    private readonly string $baseUrl;
+
     /**
      * @param array{
      *     authentication: array{secretKey: string},
@@ -22,6 +26,13 @@ class BunceClient
     public function __construct(array $options)
     {
         self::readSecretKey($options);
+
+        $this->baseUrl = self::DEFAULT_BASE_URL;
+    }
+
+    public function getBaseUrl(): string
+    {
+        return $this->baseUrl;
     }
 
     /**

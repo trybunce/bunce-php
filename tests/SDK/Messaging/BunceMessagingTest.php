@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Messaging;
 
+use trybunce\Bunce\Bunce;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Tests\TestCase;
 
 final class BunceMessagingTest extends TestCase
@@ -188,4 +190,21 @@ final class BunceMessagingTest extends TestCase
         self::assertSame('{"whatsapp_template_id":"t1","variables":{"code":"1234"}}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testArrayMethodsRejectAResponseWithoutData(): void
+    {
+        $calls = [
+            'createTemplate' => static fn (Bunce $bunce): array => $bunce->V1->Messaging->createTemplate(['subject' => 'Hi', 'message' => 'Hello', 'channel' => 'email']),
+            'getTemplate' => static fn (Bunce $bunce): array => $bunce->V1->Messaging->getTemplate('template-1'),
+            'get' => static fn (Bunce $bunce): array => $bunce->V1->Messaging->get('message-1'),
+        ];
+
+        foreach ($calls as $method => $call) {
+            try {
+                $call($this->bunce([$this->jsonResponse(['success' => true])]));
+                self::fail(sprintf('Expected %s() to throw a BunceException.', $method));
+            } catch (BunceException $exception) {
+                self::assertSame('The Bunce API response has no data.', $exception->getMessage(), $method);
+            }
+        }
+    }
 }

@@ -24,7 +24,7 @@ class BunceMessaging
     public function createTemplate(array $template): array
     {
         /** @var TemplateData $data */
-        $data = $this->client->post('/messaging/transactional/templates', $template)['data'];
+        $data = BunceClient::data($this->client->post('/messaging/transactional/templates', $template));
         return $data;
     }
 
@@ -52,7 +52,7 @@ class BunceMessaging
     public function getTemplate(string $templateId): array
     {
         /** @var TemplateData $data */
-        $data = $this->client->get('/messaging/transactional/templates/' . BunceClient::pathSegment($templateId, 'template ID'))['data'];
+        $data = BunceClient::data($this->client->get('/messaging/transactional/templates/' . BunceClient::pathSegment($templateId, 'template ID')));
         return $data;
     }
 
@@ -60,7 +60,7 @@ class BunceMessaging
     public function get(string $messageId): array
     {
         /** @var MessageData $data */
-        $data = $this->client->get('/messaging/transactional/' . BunceClient::pathSegment($messageId, 'message ID'))['data'];
+        $data = BunceClient::data($this->client->get('/messaging/transactional/' . BunceClient::pathSegment($messageId, 'message ID')));
         return $data;
     }
 

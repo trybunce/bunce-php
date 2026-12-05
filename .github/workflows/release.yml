@@ -16,12 +16,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
+  # Runs Composer and the dev dependencies with a read-only token that is not kept in the checkout.
+  verify:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     env:
       VERSION: ${{ github.event.inputs.version }}
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - name: Validate version format
         run: |
@@ -33,7 +36,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Record the verified commit
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -56,6 +63,35 @@ jobs:
       - name: Run tests
         run: composer test
 
+      - name: Run static analysis
+        run: composer analyse
+
+      - name: Check code style
+        run: composer lint
+
+  # Holds the write token. It never runs Composer or any dev dependency.
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ github.event.inputs.version }}
+      VERIFIED_SHA: ${{ needs.verify.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          fetch-depth: 0
+
+      - name: Check the commit is still on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$VERIFIED_SHA" origin/main; then
+            echo "::error::The verified commit $VERIFIED_SHA is no longer on main."
+            exit 1
+          fi
+
       - name: Generate release notes
         run: |
           node .github/scripts/generate-release-notes.js --self-check
@@ -69,7 +105,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "v${VERSION}" -m "Release v${VERSION}"
+          git tag -a "v${VERSION}" -m "Release v${VERSION}" "$VERIFIED_SHA"
           git push origin "refs/tags/v${VERSION}"
 
       - name: Create GitHub release

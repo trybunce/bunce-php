@@ -31,6 +31,7 @@
   - [BunceBulkResult](#buncebulkresult)
   - [Exception classes](#exception-classes)
 - [Things to Know](#things-to-know)
+- [Coming from @bunce/node](#coming-from-buncenode)
 - [Contributing](#contributing)
 - [License](#license)
 <!--te-->
@@ -693,6 +694,52 @@ See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for AP
 - **Sends use your plan quota or wallet balance.** Transactional sends, and event triggers that start automations, use your plan quota or wallet balance. When it is too low, the call fails with an API error. Top up the wallet or upgrade the plan in the dashboard.
 - **Some failures are partial.** `Customers->bulkCreate()` answers a rejected batch with a 422, which throws a `BunceValidationException`; read the failed rows from `getErrors()`. `Attributes->setCustomerValues()` answers HTTP 200 even when some rows fail, so it returns a `BunceBulkResult`: check `hasErrors()` and read `errors`.
 - **Empty arrays encode as `[]`.** PHP encodes an empty array as a JSON list, not an object. Where Bunce needs an empty object, pass `new \stdClass()`. The SDK already does this for the calls that need it: `Events->trigger()` with an empty payload sends `{}`, and `Segments->addAllCustomers()` sends `{}`.
+
+## Coming from @bunce/node
+
+The method names follow the [`@bunce/node`](https://github.com/trybunce/bunce-node) SDK, so a call carries over with two changes. The resource moves from `bunce.customers` to `$bunce->V1->Customers`, and the payload is a PHP array. `@bunce/node` resolves to the raw axios response, so you read `response.data.data`. A PHP method returns that `data` for you, or a `bool` or a result object.
+
+| `@bunce/node` | PHP | PHP returns |
+| --- | --- | --- |
+| `new Bunce(apiKey, { baseURL, timeout })` | `new Bunce(['authentication' => ['secretKey' => $key], 'clientOptions' => ['baseUrl' => $url, 'timeout' => 30]])` | `Bunce` (the `timeout` is in seconds) |
+| `bunce.customers.create(customer)` | `$bunce->V1->Customers->create($customer)` | `array` |
+| `bunce.customers.bulkCreate({ customers })` | `$bunce->V1->Customers->bulkCreate($customers)` | `array` (a `list` of customers) |
+| `bunce.customers.list(query)` | `$bunce->V1->Customers->list($query)` | `BuncePaginatedResult` |
+| `bunce.customers.get(id)` | `$bunce->V1->Customers->get($id)` | `array` |
+| `bunce.customers.update(id, customer)` | `$bunce->V1->Customers->update($id, $customer)` | `bool` |
+| `bunce.customers.bulkUpdate({ customers })` | `$bunce->V1->Customers->bulkUpdate($customers)` | `array` |
+| `bunce.customers.createDevices(id, { devices })` | `$bunce->V1->Customers->createDevices($id, $devices)` | `array` |
+| `bunce.customers.getDevices(id)` | `$bunce->V1->Customers->getDevices($id)` | `array` |
+| `bunce.customers.updateDevice(id, device)` | `$bunce->V1->Customers->updateDevice($id, $device)` | `array` |
+| `bunce.events.create(event)` | `$bunce->V1->Events->create($event)` | `array` |
+| `bunce.events.get(id)` | `$bunce->V1->Events->get($id)` | `array` |
+| `bunce.events.list(query)` | `$bunce->V1->Events->list($query)` | `BuncePaginatedResult` |
+| `bunce.events.trigger({ event_id, payload })` | `$bunce->V1->Events->trigger($eventId, $payload)` | `bool` |
+| `bunce.events.delete(id)` | `$bunce->V1->Events->delete($id)` | `bool` |
+| `bunce.messaging.createTemplate(template)` | `$bunce->V1->Messaging->createTemplate($template)` | `array` |
+| `bunce.messaging.listTemplates(query)` | `$bunce->V1->Messaging->listTemplates($query)` | `BuncePaginatedResult` |
+| `bunce.messaging.getTemplate(id)` | `$bunce->V1->Messaging->getTemplate($id)` | `array` |
+| `bunce.messaging.sendEmail(email)` | `$bunce->V1->Messaging->sendEmail($email)` | `bool` |
+| `bunce.messaging.sendSms(sms)` | `$bunce->V1->Messaging->sendSms($sms)` | `bool` |
+| `bunce.messaging.sendPushNotification(notification)` | `$bunce->V1->Messaging->sendPushNotification($notification)` | `bool` |
+| `bunce.messaging.sendWhatsapp(message)` | `$bunce->V1->Messaging->sendWhatsapp($message)` | `bool` |
+| `bunce.messaging.list(query)` | `$bunce->V1->Messaging->list($query)` | `BuncePaginatedResult` |
+| `bunce.messaging.get(id)` | `$bunce->V1->Messaging->get($id)` | `array` |
+| `bunce.segments.create(segment)` | `$bunce->V1->Segments->create($segment)` | `array` |
+| `bunce.segments.list(query)` | `$bunce->V1->Segments->list($query)` | `array` (page-based, no cursor) |
+| `bunce.segments.get(id)` | `$bunce->V1->Segments->get($id)` | `array` |
+| `bunce.segments.update(id, segment)` | `$bunce->V1->Segments->update($id, $segment)` | `array` |
+| `bunce.segments.addCustomers(id, { customers })` | `$bunce->V1->Segments->addCustomers($id, $customers)` | `bool` |
+| `bunce.segments.addAllCustomers(id)` | `$bunce->V1->Segments->addAllCustomers($id)` | `bool` |
+| `bunce.segments.removeCustomers(id, { customers })` | `$bunce->V1->Segments->removeCustomers($id, $customers)` | `bool` |
+
+Differences to know about:
+
+- **Template paths.** The `@bunce/node` `listTemplates()` and `getTemplate()` call `/transactions/templates`, which does not exist: the API answers 404. The PHP SDK uses `/messaging/transactional/templates` for `createTemplate()`, `listTemplates()` and `getTemplate()`.
+- **Return values.** The PHP methods return the `data` of the response (an `array`), a `bool`, or a result object (`BuncePaginatedResult`, `BunceBulkResult`). They never return the raw HTTP response.
+- **Wrapper keys.** Where `@bunce/node` takes `{ customers }`, `{ devices }` or `{ event_id, payload }`, the PHP method takes the list itself, or the ID and the payload as separate arguments, and builds the wrapper for you.
+- **Errors.** An error status throws a typed `Bunce*Exception`, where axios throws its own error. See [Error handling](#error-handling).
+- **PHP only.** `@bunce/node` has no Attributes, Broadcasts or Webhooks. The PHP SDK adds the `Attributes` and `Broadcasts` resources and the `BunceWebhooks` helper.
 
 ## Contributing
 

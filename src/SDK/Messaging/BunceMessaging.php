@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK\Messaging;
 
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce messaging API.
@@ -34,9 +35,9 @@ class BunceMessaging
      *
      * @param array{per_page?: int, cursor?: string} $query
      */
-    public function listTemplates(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    public function listTemplates(array $query = []): BuncePaginatedResult
     {
-        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional/templates', $query));
+        return BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional/templates', $query));
     }
 
     /**
@@ -44,9 +45,9 @@ class BunceMessaging
      *
      * @param array{per_page?: int, cursor?: string} $query
      */
-    public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    public function list(array $query = []): BuncePaginatedResult
     {
-        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional', $query));
+        return BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional', $query));
     }
 
     /** @return TemplateData */

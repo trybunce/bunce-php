@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK\Customers;
 
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce customers API.
@@ -138,7 +139,7 @@ class BunceCustomers
      *
      * @param  array{per_page?: int, cursor?: string, customer_ids?: string|list<string>, emails?: string|list<string>}  $query
      */
-    public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    public function list(array $query = []): BuncePaginatedResult
     {
         if (isset($query['customer_ids']) && is_array($query['customer_ids'])) {
             $query['customer_ids'] = implode(',', $query['customer_ids']);
@@ -148,6 +149,6 @@ class BunceCustomers
             $query['emails'] = implode(',', $query['emails']);
         }
 
-        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
+        return BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
     }
 }

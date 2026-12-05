@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\SDK\Attributes;
 
+use trybunce\Bunce\SDK\BunceBulkResult;
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce attributes API.
@@ -31,9 +33,9 @@ class BunceAttributes
      *
      * @param array{per_page?: int, cursor?: string} $query
      */
-    public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    public function list(array $query = []): BuncePaginatedResult
     {
-        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/attributes', $query));
+        return BuncePaginatedResult::fromResponse($this->client->get('/attributes', $query));
     }
 
     /**
@@ -57,8 +59,8 @@ class BunceAttributes
      *
      * @param list<array{id: string, value: string, customer_id?: string, customer_email?: string, customer?: array<string, mixed>, ...}> $values
      */
-    public function setCustomerValues(array $values): \trybunce\Bunce\SDK\BunceBulkResult
+    public function setCustomerValues(array $values): BunceBulkResult
     {
-        return \trybunce\Bunce\SDK\BunceBulkResult::fromResponse($this->client->post('/attributes/customers', ['attributes' => $values]));
+        return BunceBulkResult::fromResponse($this->client->post('/attributes/customers', ['attributes' => $values]));
     }
 }

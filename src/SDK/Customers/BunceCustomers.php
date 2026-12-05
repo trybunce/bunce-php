@@ -75,4 +75,17 @@ class BunceCustomers
         return $data;
     }
 
+    /**
+     * @param  list<array<string, mixed>>  $devices
+     * @return list<array<string, mixed>>
+     */
+    public function createDevices(string $customerId, array $devices): array
+    {
+        $response = $this->client->post('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices', ['devices' => $devices]);
+        /** @var list<array<string, mixed>> $data */
+        $data = $response['data'];
+
+        return $data;
+    }
+
 }

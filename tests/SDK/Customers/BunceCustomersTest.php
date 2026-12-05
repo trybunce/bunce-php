@@ -109,4 +109,13 @@ final class BunceCustomersTest extends TestCase
         self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]));
     }
 
+    public function testCreateDevicesSendsTheExpectedRequest(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
+        $bunce->V1->Customers->createDevices('a b@c', [['device_type' => 'ios', 'device_token' => 'token']]);
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c/devices', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"devices":[{"device_type":"ios","device_token":"token"}]}', (string) $this->lastRequest()->getBody());
+    }
+
 }

@@ -131,6 +131,10 @@ Update a device by its current token.
 $result = $bunce->V1->Customers->updateDevice('0000', ['current_device_token' => 'old-token', 'device_token' => 'new-token']);
 ```
 
+#### Constants
+
+`BunceDeviceTypes::IOS`, `BunceDeviceTypes::ANDROID`, and `BunceDeviceTypes::WINDOWS` provide device type values.
+
 ### Events
 
 Create and trigger events.

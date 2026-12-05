@@ -115,6 +115,14 @@ Add devices to a customer.
 $result = $bunce->V1->Customers->createDevices('0000', [['device_type' => 'ios', 'device_token' => 'device-token']]);
 ```
 
+#### getDevices()
+
+Fetch customer devices.
+
+```php
+$result = $bunce->V1->Customers->getDevices('0000');
+```
+
 ### Events
 
 Create and trigger events.

@@ -18,4 +18,14 @@ final class BunceMessagingTest extends TestCase
         self::assertSame(['id' => 'template-1'], $result);
     }
 
+    public function testListTemplates(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['id' => 'item-1']], 'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next']])]);
+        $result = $bunce->V1->Messaging->listTemplates(['per_page' => 5, 'cursor' => 'first']);
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/messaging/transactional/templates?per_page=5&cursor=first', (string) $this->lastRequest()->getUri());
+        self::assertSame([['id' => 'item-1']], $result->data);
+        self::assertSame('next', $result->nextCursor());
+    }
+
 }

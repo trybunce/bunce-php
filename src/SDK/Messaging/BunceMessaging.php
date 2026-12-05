@@ -25,4 +25,12 @@ class BunceMessaging
         return $data;
     }
 
+    /**
+     * @param array{per_page?: int, cursor?: string} $query
+     */
+    public function listTemplates(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
+    {
+        return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional/templates', $query));
+    }
+
 }

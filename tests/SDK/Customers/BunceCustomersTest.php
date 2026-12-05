@@ -174,4 +174,10 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('{"current_device_token":"old","device_token":"new"}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testUpdateDeviceReturnsTheApiResult(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
+        self::assertSame(['customer_id' => '0000'], $bunce->V1->Customers->updateDevice('a b@c', ['current_device_token' => 'old', 'device_token' => 'new']));
+    }
+
 }

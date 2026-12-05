@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\SDK;
 
-/** @implements \IteratorAggregate<int, array<string, mixed>> */
+/**
+ * @implements \IteratorAggregate<int, array<string, mixed>>
+ *
+ * @phpstan-type CursorMeta array{has_next_page: bool, has_prev_page: bool, next_page_cursor: ?string, prev_page_cursor: ?string, per_page: ?int}
+ */
 class BuncePaginatedResult implements \Countable, \IteratorAggregate
 {
     /**
      * @param  list<array<string, mixed>>  $data
-     * @param  array{has_next_page: bool, has_prev_page: bool, next_page_cursor: ?string, prev_page_cursor: ?string, per_page: ?int}  $meta
+     * @param  CursorMeta  $meta
      */
     public function __construct(public readonly array $data, public readonly array $meta)
     {

@@ -21,7 +21,7 @@ class BunceCustomers
      * Requires first_name, last_name, phone_no, and at least one of customer_id or email.
      * The returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
+     * @param  array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}  $customer
      * @return CustomerResponse
      */
     public function create(array $customer): array
@@ -37,7 +37,7 @@ class BunceCustomers
      * Each customer requires first_name, last_name, phone_no, and a customer_id or email.
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  list<array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
+     * @param  list<array{customer_id?: ?string, email?: ?string, first_name: string, last_name: string, phone_no: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}>  $customers
      * @return list<CustomerResponse>
      */
     public function bulkCreate(array $customers): array
@@ -64,7 +64,7 @@ class BunceCustomers
     }
 
     /**
-     * @param  array{email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
+     * @param  array{email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}  $customer
      */
     public function update(string $customerId, array $customer): bool
     {
@@ -76,7 +76,7 @@ class BunceCustomers
     /**
      * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
      *
-     * @param  list<array{customer_id?: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
+     * @param  list<array{customer_id?: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string, ...}>|null, ...}>  $customers
      * @return list<CustomerResponse>
      */
     public function bulkUpdate(array $customers): array
@@ -91,7 +91,7 @@ class BunceCustomers
     /**
      * Each returned device includes device_id, device_type, token and created_at.
      *
-     * @param  list<array{device_type: string, device_token: string}>  $devices
+     * @param  list<array{device_type: string, device_token: string, ...}>  $devices
      * @return list<DeviceResponse>
      */
     public function createDevices(string $customerId, array $devices): array
@@ -120,7 +120,7 @@ class BunceCustomers
     /**
      * Returns a device with device_id, device_type, token and created_at.
      *
-     * @param  array{current_device_token: string, device_type?: ?string, device_token?: ?string}  $device
+     * @param  array{current_device_token: string, device_type?: ?string, device_token?: ?string, ...}  $device
      * @return DeviceResponse
      */
     public function updateDevice(string $customerId, array $device): array

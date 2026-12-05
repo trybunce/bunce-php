@@ -17,4 +17,13 @@ final class BroadcastsLiveTest extends LiveTestCase
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
     }
+
+    public function testGetReturnsTheFirstListedBroadcast(): void
+    {
+        $id = $this->firstId($this->bunce->V1->Broadcasts->list(), 'id');
+
+        $broadcast = $this->bunce->V1->Broadcasts->get($id);
+
+        self::assertArrayHasKey('id', $broadcast);
+    }
 }

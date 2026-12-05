@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace trybunce\Bunce\Tests\SDK\Customers;
+
+use trybunce\Bunce\Tests\TestCase;
+
+final class BunceCustomersTest extends TestCase
+{
+    public function testCreateSendsTheExpectedRequest(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
+        $bunce->V1->Customers->create(['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']);
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"customer_id":"0000","email":"a@example.com","first_name":"A","last_name":"B","phone_no":"+2348100000000"}', (string) $this->lastRequest()->getBody());
+    }
+
+}

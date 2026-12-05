@@ -14,4 +14,17 @@ class BunceCustomers
     public function __construct(protected readonly BunceClient $client)
     {
     }
+    /**
+     * @param  array<string, mixed>  $customer
+     * @return array<string, mixed>
+     */
+    public function create(array $customer): array
+    {
+        $response = $this->client->post('/customers', $customer);
+        /** @var array<string, mixed> $data */
+        $data = $response['data'];
+
+        return $data;
+    }
+
 }

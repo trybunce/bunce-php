@@ -21,6 +21,8 @@ final class BunceClientTest extends TestCase
             'no authentication' => [[]],
             'no secret key' => [['authentication' => []]],
             'empty string' => [['authentication' => ['secretKey' => '']]],
+            'spaces only' => [['authentication' => ['secretKey' => '   ']]],
+            'whitespace characters only' => [['authentication' => ['secretKey' => " \t\r\n"]]],
             'null' => [['authentication' => ['secretKey' => null]]],
             'integer' => [['authentication' => ['secretKey' => 123]]],
             'array' => [['authentication' => ['secretKey' => ['sk_test_secret']]]],

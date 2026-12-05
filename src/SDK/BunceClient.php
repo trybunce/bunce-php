@@ -32,7 +32,7 @@ class BunceClient
         $authentication = $options['authentication'] ?? null;
         $secretKey = is_array($authentication) ? ($authentication['secretKey'] ?? null) : null;
 
-        if (! is_string($secretKey) || $secretKey === '') {
+        if (! is_string($secretKey) || trim($secretKey) === '') {
             throw new BunceConfigurationException('The Bunce client was created without a secret key.');
         }
 

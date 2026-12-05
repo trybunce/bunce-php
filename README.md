@@ -205,6 +205,13 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+#### sendEmail()
+
+```php
+$result = $bunce->V1->Messaging->sendEmail(['email' => 'user@example.com', 'subject' => 'Welcome', 'text' => 'Hello']);
+```
+
+
 #### getTemplate()
 
 ```php

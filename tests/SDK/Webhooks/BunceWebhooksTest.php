@@ -86,4 +86,28 @@ final class BunceWebhooksTest extends TestCase
             'list of strings' => ['["broadcast.sent"]'],
         ];
     }
+
+    #[DataProvider('payloadsWithoutAnEventName')]
+    public function testRejectsAPayloadWithoutAnEventName(string $payload): void
+    {
+        $this->expectException(BunceInvalidArgumentException::class);
+        $this->expectExceptionMessage('event name');
+
+        BunceWebhooks::parse($payload);
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function payloadsWithoutAnEventName(): array
+    {
+        return [
+            'empty object' => ['{}'],
+            'missing' => ['{"event_id": "evt_1"}'],
+            'null' => ['{"event": null, "event_id": "evt_1"}'],
+            'empty' => ['{"event": "", "event_id": "evt_1"}'],
+            'not a string' => ['{"event": 7, "event_id": "evt_1"}'],
+            'list' => ['{"event": ["broadcast.sent"], "event_id": "evt_1"}'],
+        ];
+    }
 }

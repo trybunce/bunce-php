@@ -35,6 +35,10 @@ class BunceWebhooks
             throw new BunceInvalidArgumentException('The webhook payload is not a JSON object.');
         }
 
+        if (! isset($event['event']) || ! is_string($event['event']) || $event['event'] === '') {
+            throw new BunceInvalidArgumentException('The webhook payload has no event name.');
+        }
+
         /** @var array<string, mixed> $event */
         return $event;
     }

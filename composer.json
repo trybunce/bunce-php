@@ -41,6 +41,7 @@
     "prefer-stable": true,
     "scripts": {
         "test": "phpunit",
+        "test:live": "phpunit --group live",
         "analyse": "phpstan analyse --no-progress",
         "lint": "pint --test",
         "lint:fix": "pint"

@@ -6,6 +6,7 @@ namespace trybunce\Bunce\Tests\SDK\Webhooks;
 
 use PHPUnit\Framework\TestCase;
 use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
+use trybunce\Bunce\SDK\Webhooks\BunceWebhooks;
 
 final class BunceWebhooksTest extends TestCase
 {
@@ -19,5 +20,23 @@ final class BunceWebhooksTest extends TestCase
         self::assertSame('broadcast.not_contacted', BunceWebhookEvents::BROADCAST_NOT_CONTACTED);
         self::assertSame('broadcast.complained', BunceWebhookEvents::BROADCAST_COMPLAINED);
         self::assertSame('broadcast.unsubscribed', BunceWebhookEvents::BROADCAST_UNSUBSCRIBED);
+    }
+
+    public function testParsesAWebhookPayloadIntoAnArray(): void
+    {
+        $payload = json_encode([
+            'event' => 'broadcast.clicked',
+            'event_id' => '01j8z6f3q2m9r7t1v4x5y6z7d1',
+            'broadcast_id' => '01j8y9k2m3n4p5q6r7s8t9u0v1',
+            'recipient' => ['id' => '01j8x1y2z3a4b5c6d7e8f9g0h1', 'email' => null],
+            'url' => 'https://acme.test/offer',
+        ], JSON_THROW_ON_ERROR);
+
+        $event = BunceWebhooks::parse($payload);
+
+        self::assertSame(BunceWebhookEvents::BROADCAST_CLICKED, $event['event']);
+        self::assertSame('01j8z6f3q2m9r7t1v4x5y6z7d1', $event['event_id']);
+        self::assertSame(['id' => '01j8x1y2z3a4b5c6d7e8f9g0h1', 'email' => null], $event['recipient']);
+        self::assertSame('https://acme.test/offer', $event['url']);
     }
 }

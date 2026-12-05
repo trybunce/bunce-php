@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
+use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use trybunce\Bunce\Bunce;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
+use trybunce\Bunce\Exceptions\BunceException;
 
 class BunceClient
 {
@@ -125,7 +127,11 @@ class BunceClient
             return [];
         }
 
-        return json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+        try {
+            return json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException $exception) {
+            throw new BunceException('The Bunce API returned a response that is not valid JSON.', 0, $exception);
+        }
     }
 
     /**

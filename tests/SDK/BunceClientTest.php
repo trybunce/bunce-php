@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace trybunce\Bunce\Tests\SDK;
 
 use GuzzleHttp\Psr7\Response;
+use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -362,6 +364,34 @@ final class BunceClientTest extends TestCase
         self::assertSame([], $client->get('/customers/0000'));
         self::assertSame([], $client->delete('/customers/0000'));
         self::assertSame([], $client->get('/segments'));
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function invalidJsonProvider(): array
+    {
+        return [
+            'html page' => ['<html><body>Bad Gateway</body></html>'],
+            'truncated object' => ['{"success": true, "data":'],
+            'plain text' => ['not json'],
+            'single quotes' => ["{'success': true}"],
+        ];
+    }
+
+    #[DataProvider('invalidJsonProvider')]
+    public function testRejectsASuccessResponseThatIsNotValidJson(string $body): void
+    {
+        $client = $this->clientWith([new Response(200, [], $body)]);
+
+        try {
+            $client->get('/customers/0000');
+            self::fail('Expected a BunceException.');
+        } catch (BunceException $exception) {
+            self::assertSame(BunceException::class, $exception::class);
+            self::assertSame('The Bunce API returned a response that is not valid JSON.', $exception->getMessage());
+            self::assertInstanceOf(JsonException::class, $exception->getPrevious());
+        }
     }
 
     /**

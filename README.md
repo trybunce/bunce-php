@@ -238,14 +238,14 @@ $result = $bunce->V1->Messaging->sendPushNotification(['customer_id' => 'custome
 #### sendSms()
 
 ```php
-$result = $bunce->V1->Messaging->sendSms(['phone_no' => '+2348100000000', 'message' => 'Hello']);
+$result = $bunce->V1->Messaging->sendSms(['sender_id' => 'Bunce', 'customer_id' => 'customer-id', 'phone_no' => '+2348100000000', 'subject' => 'Welcome', 'message' => 'Hello']);
 ```
 
 
 #### sendEmail()
 
 ```php
-$result = $bunce->V1->Messaging->sendEmail(['email' => 'user@example.com', 'subject' => 'Welcome', 'text' => 'Hello']);
+$result = $bunce->V1->Messaging->sendEmail(['sender_email' => 'sender@example.com', 'sender_name' => 'Sender', 'email' => 'user@example.com', 'message_type' => 'notification', 'subject' => 'Welcome', 'text' => 'Hello']);
 ```
 
 

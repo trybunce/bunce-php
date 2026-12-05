@@ -354,6 +354,13 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
+#### delete()
+
+```php
+$result = $bunce->V1->Attributes->delete('attribute-id');
+```
+
+
 #### update()
 
 ```php

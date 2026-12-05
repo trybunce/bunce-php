@@ -85,11 +85,14 @@ class BunceClient
     }
 
     /**
+     * The body is only sent when the payload is not empty.
+     *
+     * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
-    public function delete(string $endpoint): array
+    public function delete(string $endpoint, array $payload = []): array
     {
-        return $this->send('DELETE', $endpoint);
+        return $this->send('DELETE', $endpoint, $payload === [] ? [] : ['json' => $payload]);
     }
 
     /**

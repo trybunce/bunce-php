@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK;
 
+use GuzzleHttp\Exception\BadResponseException;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -392,6 +395,22 @@ final class BunceClientTest extends TestCase
             self::assertSame(BunceException::class, $exception::class);
             self::assertSame('The Bunce API returned a response that is not valid JSON.', $exception->getMessage());
             self::assertInstanceOf(JsonException::class, $exception->getPrevious());
+        }
+    }
+
+    public function testRejectsErrorResponsesForRawHandlersAndHandlerStacks(): void
+    {
+        foreach ([false, true] as $useStack) {
+            $handler = new MockHandler([new Response(401, [], '{"success":false}')]);
+            $client = self::client(['handler' => $useStack ? new HandlerStack($handler) : $handler]);
+
+            try {
+                $client->get('/customers');
+                self::fail('Expected an HTTP error.');
+            } catch (BadResponseException $exception) {
+                self::assertSame(401, $exception->getResponse()->getStatusCode());
+                self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
+            }
         }
     }
 

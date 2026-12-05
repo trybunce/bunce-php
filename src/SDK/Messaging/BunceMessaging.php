@@ -75,7 +75,11 @@ class BunceMessaging
         return ($this->client->post('/messaging/transactional/send/push-notification', $notification)['success'] ?? false) === true;
     }
 
-    /** @param  array{phone_no: string, whatsapp_template_id: string, customer_id?: string, message?: string, message_type?: string, variables?: array<string, mixed>, customer?: array<string, mixed>, ...}  $message */
+    /**
+     * A phone number is required when the customer has no saved phone number.
+     *
+     * @param array{phone_no?: string, whatsapp_template_id: string, customer_id?: string, message?: string, message_type?: string, variables?: array<string, mixed>, customer?: array<string, mixed>, ...} $message
+     */
     public function sendWhatsapp(array $message): bool
     {
         return ($this->client->post('/messaging/transactional/send/whatsapp', $message)['success'] ?? false) === true;

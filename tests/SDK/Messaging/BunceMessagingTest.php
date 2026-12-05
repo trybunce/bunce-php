@@ -154,4 +154,13 @@ final class BunceMessagingTest extends TestCase
         self::assertSame('{"message":"Hello","customer":{"customer_id":"c1","phone_no":"+2348100000000"}}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testSendWhatsappWithoutPhoneForExistingCustomer(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+        self::assertTrue($bunce->V1->Messaging->sendWhatsapp([
+            'customer_id' => 'c1', 'whatsapp_template_id' => 't1',
+        ]));
+        self::assertSame('{"customer_id":"c1","whatsapp_template_id":"t1"}', (string) $this->lastRequest()->getBody());
+    }
+
 }

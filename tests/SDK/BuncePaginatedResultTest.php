@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 final class BuncePaginatedResultTest extends TestCase
@@ -111,4 +113,37 @@ final class BuncePaginatedResultTest extends TestCase
         self::assertSame('next', $result->nextCursor());
     }
 
+    /**
+     * @return array<string, array{array<string, mixed>}>
+     */
+    public static function dataThatIsNotAListProvider(): array
+    {
+        return [
+            'object' => [['data' => ['id' => 'a']]],
+            'string' => [['data' => 'oops']],
+            'integer' => [['data' => 1]],
+            'true' => [['data' => true]],
+            'nested object' => [['data' => ['data' => ['id' => 'a'], 'meta' => []]]],
+            'nested string' => [['data' => ['data' => 'oops']]],
+            'list with gaps' => [['data' => [1 => ['id' => 'a']]]],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $envelope
+     */
+    #[DataProvider('dataThatIsNotAListProvider')]
+    public function testRejectsDataThatIsNotAList(array $envelope): void
+    {
+        $this->expectException(BunceException::class);
+        $this->expectExceptionMessage('The Bunce API returned page data that is not a list.');
+
+        BuncePaginatedResult::fromResponse($envelope);
+    }
+
+    public function testDefaultsNullDataToAnEmptyPage(): void
+    {
+        self::assertSame([], BuncePaginatedResult::fromResponse(['success' => true, 'data' => null])->data);
+        self::assertSame([], BuncePaginatedResult::fromResponse(['data' => ['data' => null, 'meta' => []]])->data);
+    }
 }

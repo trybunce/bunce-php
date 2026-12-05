@@ -11,6 +11,7 @@ use trybunce\Bunce\SDK\BuncePaginatedResult;
  * Access the Bunce broadcasts API.
  *
  * @phpstan-type BroadcastSummary array{id: string, channel: string, subject: string, title: string, message: string, message_type: string, created_at: string, total_sent: int, total_delivered: int, total_failed: int, total_complained: int|null, total_bounced: int, ...}
+ * @phpstan-type BroadcastDetail array{id: string, channel: string, subject: string, title: string, message: string, message_type: string, created_at: string, total_sent: int, total_delivered: int, total_failed: int, total_complained: int|null, total_bounced: int, links: list<array{url: string, clicks: int, ...}>, meta: array{track_links?: bool, include_unsubscribe_link?: bool, ...}, ...}
  */
 class BunceBroadcasts
 {
@@ -50,11 +51,11 @@ class BunceBroadcasts
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/broadcast', $query));
     }
-    /** @return array<string, mixed> */
+    /** @return BroadcastDetail */
     public function get(string $broadcastId): array
     {
         $id = BunceClient::pathSegment($broadcastId, 'broadcast ID');
-        /** @var array<string, mixed> $data */
+        /** @var BroadcastDetail $data */
         $data = $this->client->get('/broadcast/' . $id)['data'];
         return $data;
     }

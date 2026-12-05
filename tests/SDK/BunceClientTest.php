@@ -308,6 +308,15 @@ final class BunceClientTest extends TestCase
         self::assertSame('{}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testSendsDeleteRequestsWithoutABody(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')])->delete('/customers/0000');
+
+        self::assertSame('DELETE', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers/0000', (string) $this->lastRequest()->getUri());
+        self::assertSame('', (string) $this->lastRequest()->getBody());
+    }
+
     /**
      * @return array<string, array{array<string, mixed>, string}>
      */

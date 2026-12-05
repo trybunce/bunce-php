@@ -85,6 +85,14 @@ class BunceClient
     }
 
     /**
+     * @return array<string, mixed>
+     */
+    public function delete(string $endpoint): array
+    {
+        return $this->send('DELETE', $endpoint);
+    }
+
+    /**
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */

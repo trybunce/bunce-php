@@ -14,6 +14,7 @@ use trybunce\Bunce\Exceptions\BunceAuthenticationException;
 use trybunce\Bunce\Exceptions\BunceBadRequestException;
 use trybunce\Bunce\Exceptions\BunceNotFoundException;
 use trybunce\Bunce\Exceptions\BunceRateLimitException;
+use trybunce\Bunce\Exceptions\BunceValidationException;
 use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -49,6 +50,10 @@ final class BunceClientErrorsTest extends TestCase
             '409 conflict has no dedicated class' => [
                 new Response(409, $json, '{"success":false,"message":"Conflict"}'),
                 BunceApiException::class,
+            ],
+            '422 validation' => [
+                new Response(422, $json, '{"success":false,"message":"Validation failed","errors":{"email":["required"]}}'),
+                BunceValidationException::class,
             ],
         ];
     }

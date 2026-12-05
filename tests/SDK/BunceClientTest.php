@@ -188,6 +188,22 @@ final class BunceClientTest extends TestCase
         self::assertSame(10, $this->lastOptions()['connect_timeout']);
     }
 
+    public function testAcceptsCustomTimeouts(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')], ['timeout' => 5, 'connectTimeout' => 2.5])->get('/customers');
+
+        self::assertSame(5, $this->lastOptions()['timeout']);
+        self::assertSame(2.5, $this->lastOptions()['connect_timeout']);
+    }
+
+    public function testKeepsTheDefaultForATimeoutThatIsNotSet(): void
+    {
+        $this->clientWith([new Response(200, [], '{}')], ['timeout' => 5.5])->get('/customers');
+
+        self::assertSame(5.5, $this->lastOptions()['timeout']);
+        self::assertSame(10, $this->lastOptions()['connect_timeout']);
+    }
+
     /**
      * The Guzzle options of the last request the client sent.
      *

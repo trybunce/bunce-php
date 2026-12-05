@@ -84,6 +84,14 @@ class BunceClient
             'connect_timeout' => self::DEFAULT_CONNECT_TIMEOUT,
         ];
 
+        if (isset($clientOptions['timeout'])) {
+            $config['timeout'] = $clientOptions['timeout'];
+        }
+
+        if (isset($clientOptions['connectTimeout'])) {
+            $config['connect_timeout'] = $clientOptions['connectTimeout'];
+        }
+
         if (isset($clientOptions['handler'])) {
             $config['handler'] = $clientOptions['handler'];
         }

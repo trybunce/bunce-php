@@ -57,7 +57,7 @@ class BunceMessaging
         return $data;
     }
 
-    /** @param array<string, mixed> $email */
+    /** @param  array{sender_email?: string, sender_name?: string, email?: string, message_type?: string, subject?: string, text?: string, html?: string, customer_id?: string, template_id?: string, email_template_id?: string, variables?: array<string, mixed>, customer?: array<string, mixed>, ...}  $email */
     public function sendEmail(array $email): bool
     {
         return ($this->client->post('/messaging/transactional/send/email', $email)['success'] ?? false) === true;

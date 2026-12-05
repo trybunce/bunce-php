@@ -412,6 +412,18 @@ final class BunceClientTest extends TestCase
         }
     }
 
+    public function testRejectsDotPathSegments(): void
+    {
+        foreach (['.', '..'] as $value) {
+            try {
+                BunceClient::pathSegment($value, 'customer ID');
+                self::fail('Expected a BunceInvalidArgumentException.');
+            } catch (BunceInvalidArgumentException $exception) {
+                self::assertStringContainsString('customer ID', $exception->getMessage());
+            }
+        }
+    }
+
     public function testRejectsJsonResponsesThatAreNotObjects(): void
     {
         foreach (['true', '"ok"', '[]', 'null'] as $body) {

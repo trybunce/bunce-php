@@ -53,6 +53,10 @@ class BunceClient
             throw new BunceInvalidArgumentException(sprintf('The %s must not be empty.', $label));
         }
 
+        if ($value === '.' || $value === '..') {
+            throw new BunceInvalidArgumentException(sprintf('The %s must not be a dot segment.', $label));
+        }
+
         return rawurlencode($value);
     }
 

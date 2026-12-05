@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\SDK;
 
-class BuncePaginatedResult implements \Countable
+/** @implements \IteratorAggregate<int, array<string, mixed>> */
+class BuncePaginatedResult implements \Countable, \IteratorAggregate
 {
     /**
      * @param  list<array<string, mixed>>  $data
@@ -64,6 +65,12 @@ class BuncePaginatedResult implements \Countable
     public function count(): int
     {
         return count($this->data);
+    }
+
+    /** @return \ArrayIterator<int, array<string, mixed>> */
+    public function getIterator(): \ArrayIterator
+    {
+        return new \ArrayIterator($this->data);
     }
 
 }

@@ -29,9 +29,9 @@ class BunceEvents
     }
 
     /**
-     * @param  array{per_page?: int, cursor?: string}  $query
-     *
      * Each page item is an event with id, name, description, and parameters.
+     *
+     * @param  array{per_page?: int, cursor?: string}  $query
      */
     public function list(array $query = []): BuncePaginatedResult
     {

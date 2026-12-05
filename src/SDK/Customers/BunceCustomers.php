@@ -88,4 +88,16 @@ class BunceCustomers
         return $data;
     }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function getDevices(string $customerId): array
+    {
+        $response = $this->client->get('/customers/' . BunceClient::pathSegment($customerId, 'customer ID') . '/devices');
+        /** @var list<array<string, mixed>> $data */
+        $data = $response['data'];
+
+        return $data;
+    }
+
 }

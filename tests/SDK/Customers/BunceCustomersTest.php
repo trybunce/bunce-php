@@ -137,4 +137,13 @@ final class BunceCustomersTest extends TestCase
         }
     }
 
+    public function testGetDevicesSendsTheExpectedRequest(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
+        $bunce->V1->Customers->getDevices('a b@c');
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c/devices', (string) $this->lastRequest()->getUri());
+        self::assertSame('', (string) $this->lastRequest()->getBody());
+    }
+
 }

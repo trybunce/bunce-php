@@ -8,6 +8,9 @@ use trybunce\Bunce\SDK\BunceClient;
 
 /**
  * Access the Bunce messaging API.
+ *
+ * @phpstan-type TemplateData array{id?: string, subject?: string, message?: string, channel?: string, created_at?: string|null, updated_at?: string|null, ...}
+ * @phpstan-type MessageData array{id?: string, channel?: string, subject?: string|null, title?: string|null, message?: string|null, message_type?: string|null, created_at?: string|null, total_sent?: int, total_delivered?: int, total_failed?: int, total_complained?: int, total_bounced?: int, ...}
  */
 class BunceMessaging
 {
@@ -16,16 +19,18 @@ class BunceMessaging
     }
     /**
      * @param array{subject: string, message: string, channel: string} $template
-     * @return array<string, mixed>
+     * @return TemplateData
      */
     public function createTemplate(array $template): array
     {
-        /** @var array<string, mixed> $data */
+        /** @var TemplateData $data */
         $data = $this->client->post('/messaging/transactional/templates', $template)['data'];
         return $data;
     }
 
     /**
+     * Each page item has the TemplateData shape described on this class.
+     *
      * @param array{per_page?: int, cursor?: string} $query
      */
     public function listTemplates(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
@@ -34,6 +39,8 @@ class BunceMessaging
     }
 
     /**
+     * Each page item has the MessageData shape described on this class.
+     *
      * @param array{per_page?: int, cursor?: string} $query
      */
     public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult
@@ -41,18 +48,18 @@ class BunceMessaging
         return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional', $query));
     }
 
-    /** @return array<string, mixed> */
+    /** @return TemplateData */
     public function getTemplate(string $templateId): array
     {
-        /** @var array<string, mixed> $data */
+        /** @var TemplateData $data */
         $data = $this->client->get('/messaging/transactional/templates/' . BunceClient::pathSegment($templateId, 'template ID'))['data'];
         return $data;
     }
 
-    /** @return array<string, mixed> */
+    /** @return MessageData */
     public function get(string $messageId): array
     {
-        /** @var array<string, mixed> $data */
+        /** @var MessageData $data */
         $data = $this->client->get('/messaging/transactional/' . BunceClient::pathSegment($messageId, 'message ID'))['data'];
         return $data;
     }

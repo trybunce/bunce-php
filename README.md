@@ -205,6 +205,13 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+#### createTemplate()
+
+```php
+$result = $bunce->V1->Messaging->createTemplate(['subject' => 'Verification', 'message' => 'Code: {{code}}', 'channel' => 'sms']);
+```
+
+
 ### Segments
 
 Manage customer segments.

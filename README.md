@@ -688,6 +688,7 @@ See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for AP
 
 - **One unique customer identifier per company.** Bunce keeps one unique identifier for customers: either the email or the `customer_id`. You set which one on the Settings page of the dashboard. In a customer object, `customer_id` is required when `email` is absent, and `email` is required when `customer_id` is absent.
 - **Customer objects upsert the customer.** A customer object in a send, in `Events->trigger()` or in `Segments->addCustomers()` creates the customer, or updates it when the email or `customer_id` already exists.
+- **Timestamps are UTC.** Timestamp values, such as event parameters and attribute values of the `timestamp` type, must use `YYYY-MM-DDTHH:MM:SSZ`, for example `2026-11-30T09:30:00Z`. Bunce skips values in any other format.
 
 ## Contributing
 

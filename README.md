@@ -354,6 +354,8 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
+`BunceAttributeDataTypes` provides `TEXT`, `TIMESTAMP`, and `NUMERIC` constants in the `trybunce\Bunce\SDK\Attributes` namespace. For timestamp values, use the documented UTC form `YYYY-MM-DDTHH:MM:SSZ`; Bunce skips invalid values. Check `BunceBulkResult::errors` for rejected rows.
+
 #### setCustomerValues()
 
 ```php

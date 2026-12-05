@@ -32,4 +32,10 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('{"customers":[{"customer_id":"0000","email":"a@example.com","first_name":"A","last_name":"B","phone_no":"+2348100000000"}]}', (string) $this->lastRequest()->getBody());
     }
 
+    public function testBulkCreateReturnsTheApiResult(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
+        self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']]));
+    }
+
 }

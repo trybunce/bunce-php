@@ -465,6 +465,22 @@ $sent = $bunce->V1->Broadcasts->sendWhatsapp([
 ]);
 ```
 
+#### list()
+
+Returns one page of broadcasts as a `BuncePaginatedResult`. The optional query takes `per_page` and `cursor`.
+
+```php
+$page = $bunce->V1->Broadcasts->list(['per_page' => 20]);
+
+foreach ($page as $broadcast) {
+    echo $broadcast['id'], ' ', $broadcast['channel'], PHP_EOL;
+}
+
+if ($page->hasNextPage()) {
+    $next = $bunce->V1->Broadcasts->list(['cursor' => $page->nextCursor()]);
+}
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

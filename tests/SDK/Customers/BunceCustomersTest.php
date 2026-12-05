@@ -47,4 +47,10 @@ final class BunceCustomersTest extends TestCase
         self::assertSame('', (string) $this->lastRequest()->getBody());
     }
 
+    public function testGetReturnsTheApiResult(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
+        self::assertSame(['customer_id' => '0000'], $bunce->V1->Customers->get('a b@c'));
+    }
+
 }

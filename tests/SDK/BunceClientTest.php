@@ -211,6 +211,17 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/customers?per_page=10&cursor=abc', (string) $this->lastRequest()->getUri());
     }
 
+    public function testDropsNullQueryParameters(): void
+    {
+        $client = $this->clientWith([new Response(200, [], '{}'), new Response(200, [], '{}')]);
+
+        $client->get('/customers', ['per_page' => 10, 'cursor' => null, 'search' => null]);
+        self::assertSame('https://api.bunce.so/v1/customers?per_page=10', (string) $this->lastRequest()->getUri());
+
+        $client->get('/customers', ['cursor' => null]);
+        self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
+    }
+
     public function testEncodesQueryParameterValues(): void
     {
         $this->clientWith([new Response(200, [], '{}')])->get('/customers', ['search' => 'a b&c=d']);

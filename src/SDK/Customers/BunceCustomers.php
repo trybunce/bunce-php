@@ -28,7 +28,7 @@ class BunceCustomers
     }
 
     /**
-     * @param  list<array<string, mixed>>  $customers
+     * @param  list<array{customer_id?: ?string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
      * @return list<array<string, mixed>>
      */
     public function bulkCreate(array $customers): array

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Webhooks;
 
+use JsonException;
 use PHPUnit\Framework\TestCase;
+use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
 use trybunce\Bunce\SDK\Webhooks\BunceWebhooks;
 
@@ -38,5 +40,26 @@ final class BunceWebhooksTest extends TestCase
         self::assertSame('01j8z6f3q2m9r7t1v4x5y6z7d1', $event['event_id']);
         self::assertSame(['id' => '01j8x1y2z3a4b5c6d7e8f9g0h1', 'email' => null], $event['recipient']);
         self::assertSame('https://acme.test/offer', $event['url']);
+    }
+
+    public function testRejectsAPayloadThatIsNotValidJson(): void
+    {
+        $payload = '{"event": "broadcast.sent", "recipient": {"email": "ada@example.test"';
+
+        try {
+            BunceWebhooks::parse($payload);
+            self::fail('Expected a BunceInvalidArgumentException.');
+        } catch (BunceInvalidArgumentException $exception) {
+            self::assertInstanceOf(JsonException::class, $exception->getPrevious());
+            self::assertStringNotContainsString('ada@example.test', $exception->getMessage());
+            self::assertStringNotContainsString('broadcast.sent', $exception->getMessage());
+        }
+    }
+
+    public function testRejectsAnEmptyPayload(): void
+    {
+        $this->expectException(BunceInvalidArgumentException::class);
+
+        BunceWebhooks::parse('');
     }
 }

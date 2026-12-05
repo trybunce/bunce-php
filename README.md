@@ -83,6 +83,14 @@ List customers and page through results. Customer IDs and emails may be strings 
 $result = $bunce->V1->Customers->list(['per_page' => 20, 'customer_ids' => ['0000', '1111']]);
 ```
 
+#### get()
+
+Fetch one customer by ID.
+
+```php
+$result = $bunce->V1->Customers->get('0000');
+```
+
 ### Events
 
 Create and trigger events.

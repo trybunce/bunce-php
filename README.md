@@ -205,6 +205,13 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+#### sendPushNotification()
+
+```php
+$result = $bunce->V1->Messaging->sendPushNotification(['customer_id' => 'customer-id', 'title' => 'Hello', 'message' => 'Welcome', 'provider' => 'firebase']);
+```
+
+
 #### sendSms()
 
 ```php

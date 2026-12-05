@@ -34,4 +34,12 @@ class BunceSegments
         $data = $this->client->get('/segments', $query)['data'];
         return $data;
     }
+    /** @return array<string, mixed> */
+    public function get(string $segmentId): array
+    {
+        $id = BunceClient::pathSegment($segmentId, 'segment ID');
+        /** @var array<string, mixed> $data */
+        $data = $this->client->get('/segments/' . $id)['data'];
+        return $data;
+    }
 }

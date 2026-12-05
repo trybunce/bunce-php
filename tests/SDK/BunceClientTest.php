@@ -394,6 +394,11 @@ final class BunceClientTest extends TestCase
         }
     }
 
+    public function testEncodesPathSegments(): void
+    {
+        self::assertSame('a%20b%40c', BunceClient::pathSegment('a b@c', 'customer ID'));
+    }
+
     public function testRejectsJsonResponsesThatAreNotObjects(): void
     {
         foreach (['true', '"ok"', '[]', 'null'] as $body) {

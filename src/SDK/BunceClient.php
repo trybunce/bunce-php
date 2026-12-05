@@ -46,6 +46,11 @@ class BunceClient
         $this->http = new GuzzleClient(self::guzzleConfig($clientOptions));
     }
 
+    public static function pathSegment(string $value, string $label): string
+    {
+        return rawurlencode($value);
+    }
+
     public function getBaseUrl(): string
     {
         return $this->baseUrl;

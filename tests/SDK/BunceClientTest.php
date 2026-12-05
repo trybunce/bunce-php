@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK;
 
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\RequestInterface;
 use ReflectionClass;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\SDK\BunceClient;
@@ -144,6 +149,28 @@ final class BunceClientTest extends TestCase
             'authentication' => ['secretKey' => 'sk_test_secret'],
             'clientOptions' => ['baseUrl' => 8080],
         ]);
+    }
+
+    public function testSendsGetRequestsThroughTheHandler(): void
+    {
+        /** @var list<RequestInterface> $requests */
+        $requests = [];
+        $stack = HandlerStack::create(new MockHandler([new Response(200, [], '{}')]));
+        $stack->push(Middleware::mapRequest(static function (RequestInterface $request) use (&$requests): RequestInterface {
+            $requests[] = $request;
+
+            return $request;
+        }));
+
+        self::client(['handler' => $stack])->get('/customers');
+
+        self::assertSame(
+            ['GET https://api.bunce.so/v1/customers'],
+            array_map(
+                static fn (RequestInterface $request): string => $request->getMethod() . ' ' . $request->getUri(),
+                $requests
+            )
+        );
     }
 
     /**

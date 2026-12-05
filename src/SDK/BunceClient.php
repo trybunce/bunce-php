@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\SDK;
 
+use GuzzleHttp\Client as GuzzleClient;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 
 class BunceClient
@@ -11,6 +12,8 @@ class BunceClient
     public const DEFAULT_BASE_URL = 'https://api.bunce.so/v1';
 
     private readonly string $baseUrl;
+
+    private readonly GuzzleClient $http;
 
     /**
      * @param array{
@@ -27,12 +30,48 @@ class BunceClient
     {
         self::readSecretKey($options);
 
-        $this->baseUrl = self::readBaseUrl(self::readClientOptions($options));
+        $clientOptions = self::readClientOptions($options);
+
+        $this->baseUrl = self::readBaseUrl($clientOptions);
+        $this->http = new GuzzleClient(self::guzzleConfig($clientOptions));
     }
 
     public function getBaseUrl(): string
     {
         return $this->baseUrl;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function get(string $endpoint): array
+    {
+        return $this->send('GET', $endpoint);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function send(string $method, string $endpoint): array
+    {
+        $this->http->request($method, $this->baseUrl . $endpoint);
+
+        return [];
+    }
+
+    /**
+     * @param array<mixed> $clientOptions
+     * @return array<string, mixed>
+     */
+    private static function guzzleConfig(array $clientOptions): array
+    {
+        $config = [];
+
+        if (isset($clientOptions['handler'])) {
+            $config['handler'] = $clientOptions['handler'];
+        }
+
+        return $config;
     }
 
     /**

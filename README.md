@@ -541,6 +541,25 @@ Handle outgoing Bunce webhook events.
 
 <!-- module:webhooks -->
 
+#### BunceWebhooks::parse()
+
+Turn the raw request body of an incoming webhook into an array. `BunceWebhooks` is a static helper, not a `V1` resource. It needs no secret key and sends no request.
+
+```php
+use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
+use trybunce\Bunce\SDK\Webhooks\BunceWebhooks;
+
+$event = BunceWebhooks::parse((string) file_get_contents('php://input'));
+
+if ($event['event'] === BunceWebhookEvents::BROADCAST_FAILED) {
+    // $event['failure_reason'] says why the delivery failed.
+}
+```
+
+`parse()` throws a `BunceInvalidArgumentException` when the body is not valid JSON, is not a JSON object, or has no `event` name or no `event_id`. The exception message never contains the payload, because it can hold customer data.
+
+`BunceWebhookEvents` holds the event names: `BROADCAST_SENT`, `BROADCAST_DELIVERED`, `BROADCAST_OPENED`, `BROADCAST_CLICKED`, `BROADCAST_FAILED`, `BROADCAST_NOT_CONTACTED`, `BROADCAST_COMPLAINED` and `BROADCAST_UNSUBSCRIBED`.
+
 ## Types Reference
 
 This section describes the types used by the SDK.

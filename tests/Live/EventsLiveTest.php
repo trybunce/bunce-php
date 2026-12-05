@@ -17,4 +17,13 @@ final class EventsLiveTest extends LiveTestCase
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
     }
+
+    public function testGetReturnsTheFirstListedEvent(): void
+    {
+        $id = $this->firstId($this->bunce->V1->Events->list(), 'id');
+
+        $event = $this->bunce->V1->Events->get($id);
+
+        self::assertArrayHasKey('id', $event);
+    }
 }

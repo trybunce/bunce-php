@@ -186,6 +186,15 @@ $triggered = $bunce->V1->Events->trigger('event-id', [
 var_dump($triggered);
 ```
 
+
+#### `delete()`
+
+```php
+$deleted = $bunce->V1->Events->delete('event-id');
+
+var_dump($deleted);
+```
+
 ### Messaging
 
 Send transactional messages and manage templates.

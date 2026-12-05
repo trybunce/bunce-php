@@ -76,7 +76,7 @@ class BunceCustomers
     }
 
     /**
-     * @param  list<array<string, mixed>>  $devices
+     * @param  list<array{device_type: string, device_token: string}>  $devices
      * @return list<array<string, mixed>>
      */
     public function createDevices(string $customerId, array $devices): array

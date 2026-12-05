@@ -27,12 +27,37 @@ class BunceClient
     {
         self::readSecretKey($options);
 
-        $this->baseUrl = self::DEFAULT_BASE_URL;
+        $this->baseUrl = self::readBaseUrl(self::readClientOptions($options));
     }
 
     public function getBaseUrl(): string
     {
         return $this->baseUrl;
+    }
+
+    /**
+     * @param array<mixed> $options
+     * @return array<mixed>
+     */
+    private static function readClientOptions(array $options): array
+    {
+        $clientOptions = $options['clientOptions'] ?? [];
+
+        return is_array($clientOptions) ? $clientOptions : [];
+    }
+
+    /**
+     * @param array<mixed> $clientOptions
+     */
+    private static function readBaseUrl(array $clientOptions): string
+    {
+        $baseUrl = $clientOptions['baseUrl'] ?? self::DEFAULT_BASE_URL;
+
+        if (! is_string($baseUrl)) {
+            throw new BunceConfigurationException('The Bunce base URL must be a string.');
+        }
+
+        return $baseUrl;
     }
 
     /**

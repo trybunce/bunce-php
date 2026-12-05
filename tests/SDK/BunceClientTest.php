@@ -55,6 +55,24 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://api.bunce.so/v1', BunceClient::DEFAULT_BASE_URL);
     }
 
+    public function testAcceptsACustomBaseUrl(): void
+    {
+        $client = self::client(['baseUrl' => 'https://sandbox.example.test/v1']);
+
+        self::assertSame('https://sandbox.example.test/v1', $client->getBaseUrl());
+    }
+
+    public function testRejectsABaseUrlThatIsNotAString(): void
+    {
+        $this->expectException(BunceConfigurationException::class);
+        $this->expectExceptionMessage('The Bunce base URL must be a string.');
+
+        self::clientFromInvalidOptions([
+            'authentication' => ['secretKey' => 'sk_test_secret'],
+            'clientOptions' => ['baseUrl' => 8080],
+        ]);
+    }
+
     /**
      * @param ClientOptions $clientOptions
      */

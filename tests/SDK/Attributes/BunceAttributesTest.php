@@ -96,4 +96,14 @@ final class BunceAttributesTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/attributes', (string) $this->lastRequest()->getUri());
     }
 
+    public function testSetCustomerValuesWithEmbeddedCustomer(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['saved' => [], 'errors' => []]])]);
+        $result = $bunce->V1->Attributes->setCustomerValues([
+            ['id' => 'a1', 'value' => 'Developer', 'customer' => ['customer_id' => 'c1', 'email' => 'user@example.com']],
+        ]);
+        self::assertSame('{"attributes":[{"id":"a1","value":"Developer","customer":{"customer_id":"c1","email":"user@example.com"}}]}', (string) $this->lastRequest()->getBody());
+        self::assertFalse($result->hasErrors());
+    }
+
 }

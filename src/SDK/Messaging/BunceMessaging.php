@@ -41,4 +41,12 @@ class BunceMessaging
         return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/messaging/transactional', $query));
     }
 
+    /** @return array<string, mixed> */
+    public function getTemplate(string $templateId): array
+    {
+        /** @var array<string, mixed> $data */
+        $data = $this->client->get('/messaging/transactional/templates/' . BunceClient::pathSegment($templateId, 'template ID'))['data'];
+        return $data;
+    }
+
 }

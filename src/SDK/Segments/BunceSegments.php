@@ -24,4 +24,14 @@ class BunceSegments
         $data = $this->client->post('/segments', $segment)['data'];
         return $data;
     }
+    /**
+     * @param array{page?: int, per_page?: int} $query
+     * @return list<array<string, mixed>>
+     */
+    public function list(array $query = []): array
+    {
+        /** @var list<array<string, mixed>> $data */
+        $data = $this->client->get('/segments', $query)['data'];
+        return $data;
+    }
 }

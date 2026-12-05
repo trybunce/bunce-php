@@ -18,4 +18,12 @@ final class BunceSegmentsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/segments', (string) $this->lastRequest()->getUri());
         self::assertSame('{"name":"Loyal","description":"Members","add_all_customers":true}', (string) $this->lastRequest()->getBody());
     }
+    public function testListSendsQueryAndReturnsData(): void
+    {
+        $data = [['id' => 'seg-1', 'name' => 'Loyal']];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data])]);
+        self::assertSame($data, $bunce->V1->Segments->list(['page' => 2, 'per_page' => 10]));
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/segments?page=2&per_page=10', (string) $this->lastRequest()->getUri());
+    }
 }

@@ -154,6 +154,17 @@ $event = $bunce->V1->Events->create([
 print_r($event);
 ```
 
+
+#### `list()`
+
+```php
+$page = $bunce->V1->Events->list(['per_page' => 20]);
+
+foreach ($page as $event) {
+    print_r($event);
+}
+```
+
 ### Messaging
 
 Send transactional messages and manage templates.

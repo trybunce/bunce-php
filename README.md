@@ -205,6 +205,13 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+#### sendSms()
+
+```php
+$result = $bunce->V1->Messaging->sendSms(['phone_no' => '+2348100000000', 'message' => 'Hello']);
+```
+
+
 #### sendEmail()
 
 ```php

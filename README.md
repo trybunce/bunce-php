@@ -417,6 +417,21 @@ $sent = $bunce->V1->Broadcasts->sendEmail([
 ]);
 ```
 
+#### sendSms()
+
+Sends an SMS broadcast. `track_links` and `include_unsubscribe_link` are required. Returns `true` when the API reports success.
+
+```php
+$sent = $bunce->V1->Broadcasts->sendSms([
+    'subject' => 'Flash sale',
+    'message' => 'Everything is 20% off today',
+    'track_links' => true,
+    'include_unsubscribe_link' => true,
+    'schedule_type' => 'send-now',
+    'all_customers' => true,
+]);
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

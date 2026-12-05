@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Broadcasts;
 
+use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
 
@@ -153,5 +154,15 @@ final class BunceBroadcastsTest extends TestCase
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'message' => 'Broadcast queued', 'data' => null]), $this->jsonResponse(['success' => false, 'message' => 'Broadcast rejected'])]);
         self::assertTrue($bunce->V1->Broadcasts->sendWhatsapp($broadcast));
         self::assertFalse($bunce->V1->Broadcasts->sendWhatsapp($broadcast));
+    }
+
+    public function testGetRejectsAResponseWithoutData(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
+
+        $this->expectException(BunceException::class);
+        $this->expectExceptionMessage('The Bunce API response has no data.');
+
+        $bunce->V1->Broadcasts->get('broadcast-1');
     }
 }

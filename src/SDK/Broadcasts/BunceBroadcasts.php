@@ -57,7 +57,7 @@ class BunceBroadcasts
     {
         $id = BunceClient::pathSegment($broadcastId, 'broadcast ID');
         /** @var BroadcastDetail $data */
-        $data = $this->client->get('/broadcast/' . $id)['data'];
+        $data = BunceClient::data($this->client->get('/broadcast/' . $id));
         return $data;
     }
     /**

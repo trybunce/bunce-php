@@ -44,4 +44,12 @@ class BunceBroadcasts
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/broadcast', $query));
     }
+    /** @return array<string, mixed> */
+    public function get(string $broadcastId): array
+    {
+        $id = BunceClient::pathSegment($broadcastId, 'broadcast ID');
+        /** @var array<string, mixed> $data */
+        $data = $this->client->get('/broadcast/' . $id)['data'];
+        return $data;
+    }
 }

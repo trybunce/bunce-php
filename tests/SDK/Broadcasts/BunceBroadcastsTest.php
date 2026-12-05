@@ -54,4 +54,12 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame($data, $result->data);
         self::assertSame('next', $result->nextCursor());
     }
+    public function testGetEncodesIdAndReturnsData(): void
+    {
+        $data = ['id' => 'a b@c', 'subject' => 'News'];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data])]);
+        self::assertSame($data, $bunce->V1->Broadcasts->get('a b@c'));
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/broadcast/a%20b%40c', (string) $this->lastRequest()->getUri());
+    }
 }

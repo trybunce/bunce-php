@@ -481,6 +481,16 @@ if ($page->hasNextPage()) {
 }
 ```
 
+#### get()
+
+Returns one broadcast as an array, with its totals and tracked `links`. The ID is checked before the request: an empty value, `.`, `..` or a value that contains `/` throws `BunceInvalidArgumentException`.
+
+```php
+$broadcast = $bunce->V1->Broadcasts->get('9e73ddb2-1a6c-4165-8609-e225413f3226');
+
+echo $broadcast['subject'], ': ', $broadcast['total_sent'], ' sent', PHP_EOL;
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

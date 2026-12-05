@@ -33,6 +33,24 @@
 composer require trybunce/bunce-php
 ```
 
+### Configuration
+
+```php
+use trybunce\Bunce\Bunce;
+
+$bunce = new Bunce([
+    'authentication' => ['secretKey' => (string) getenv('BUNCE_SECRET_KEY')],
+]);
+```
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `authentication.secretKey` | Bunce secret key | Required |
+| `clientOptions.baseUrl` | API base URL | `https://api.bunce.so/v1` |
+| `clientOptions.timeout` | Request timeout in seconds | `30` |
+| `clientOptions.connectTimeout` | Connection timeout in seconds | `10` |
+| `clientOptions.handler` | Custom Guzzle handler | Guzzle default |
+
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. This project follows its [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, see [SECURITY.md](SECURITY.md).

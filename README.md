@@ -205,6 +205,13 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+#### sendWhatsapp()
+
+```php
+$result = $bunce->V1->Messaging->sendWhatsapp(['phone_no' => '+2348100000000', 'whatsapp_template_id' => 'template-id']);
+```
+
+
 #### sendPushNotification()
 
 ```php

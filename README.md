@@ -648,6 +648,26 @@ if ($result->hasErrors()) {
 }
 ```
 
+### Exception classes
+
+All classes live in `trybunce\Bunce\Exceptions`.
+
+| Class | Status | Thrown when | Extra methods |
+| --- | --- | --- | --- |
+| `BunceException` | - | Base class of every SDK exception | - |
+| `BunceConfigurationException` | - | The client options are invalid, such as a missing secret key | - |
+| `BunceInvalidArgumentException` | - | A method argument is unsafe to send, such as an empty ID | - |
+| `BunceApiException` | any other error status | The API answers with an error status that has no class of its own, such as 405 or 409 | `getStatusCode()`, `getErrors()`, `getResponseBody()`, `getRawBody()` |
+| `BunceBadRequestException` | 400 | The request is malformed | Same as `BunceApiException` |
+| `BunceAuthenticationException` | 401 | The secret key is missing or wrong | Same as `BunceApiException` |
+| `BunceNotFoundException` | 404 | The route or the resource does not exist | Same as `BunceApiException` |
+| `BunceValidationException` | 422 | The payload failed validation | Same as `BunceApiException` |
+| `BunceRateLimitException` | 429 | Too many requests | Same as `BunceApiException`, plus `getRetryAfter()` (seconds, or `null`) |
+| `BunceServerException` | 500-599 | The server or a proxy failed | Same as `BunceApiException` |
+| `BunceTransportException` | - | No complete HTTP response arrived | - |
+
+`BunceApiException` and its subclasses extend `BunceException`, as do the three classes without a status.
+
 ## Things to Know
 
 See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for API conventions.

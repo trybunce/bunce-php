@@ -6,9 +6,12 @@ namespace trybunce\Bunce\Versions;
 
 use trybunce\Bunce\SDK\BunceClient;
 use trybunce\Bunce\SDK\Customers\BunceCustomers;
+use trybunce\Bunce\SDK\Events\BunceEvents;
 
 /**
  * The v1 API: one shared client and the resources that use it.
+ *
+ * @property-read BunceEvents $Events
  *
  * @property-read BunceCustomers $Customers
  */
@@ -39,6 +42,10 @@ class BunceAPIV1
     {
         if ($name === 'Customers') {
             return $this->resources[$name] ??= new BunceCustomers($this->client);
+        }
+
+        if ($name === 'Events') {
+            return $this->resources[$name] ??= new BunceEvents($this->client);
         }
 
         return null;

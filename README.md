@@ -564,6 +564,10 @@ if ($event['event'] === BunceWebhookEvents::BROADCAST_FAILED) {
 
 Bunce does not sign webhooks, so `parse()` cannot verify who sent a request. The `X-Sender: Bunce` header is not authentication, because anyone can set it. Keep your webhook URL secret, serve it over HTTPS, and treat the payload as untrusted input.
 
+#### Webhook retries and deduplication
+
+Bunce makes up to 4 delivery attempts, waiting 5 s, 15 s and 35 s between them. Any response that is not `2xx`, and any timeout, counts as a failure and is retried, so your endpoint can receive the same event more than once. Deduplicate on `event_id`, and reply with a `2xx` status quickly: store the event or queue it, and do the slow work afterwards.
+
 ## Types Reference
 
 This section describes the types used by the SDK.

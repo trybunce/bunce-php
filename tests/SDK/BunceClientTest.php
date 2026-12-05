@@ -4,16 +4,13 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK;
 
-use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
-use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\SDK\BunceClient;
+use trybunce\Bunce\Tests\TestCase;
 
 /**
  * @phpstan-type ClientOptions array{
@@ -115,7 +112,7 @@ final class BunceClientTest extends TestCase
             self::fail('Expected a BunceConfigurationException.');
         } catch (BunceConfigurationException $exception) {
             self::assertSame($message, $exception->getMessage());
-            self::assertStringNotContainsString('sk_test_secret', $exception->getMessage());
+            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
         }
     }
 
@@ -146,31 +143,18 @@ final class BunceClientTest extends TestCase
         $this->expectExceptionMessage('The Bunce base URL must be a string.');
 
         self::clientFromInvalidOptions([
-            'authentication' => ['secretKey' => 'sk_test_secret'],
+            'authentication' => ['secretKey' => self::SECRET_KEY],
             'clientOptions' => ['baseUrl' => 8080],
         ]);
     }
 
     public function testSendsGetRequestsThroughTheHandler(): void
     {
-        /** @var list<RequestInterface> $requests */
-        $requests = [];
-        $stack = HandlerStack::create(new MockHandler([new Response(200, [], '{}')]));
-        $stack->push(Middleware::mapRequest(static function (RequestInterface $request) use (&$requests): RequestInterface {
-            $requests[] = $request;
+        $this->clientWith([new Response(200, [], '{}')])->get('/customers');
 
-            return $request;
-        }));
-
-        self::client(['handler' => $stack])->get('/customers');
-
-        self::assertSame(
-            ['GET https://api.bunce.so/v1/customers'],
-            array_map(
-                static fn (RequestInterface $request): string => $request->getMethod() . ' ' . $request->getUri(),
-                $requests
-            )
-        );
+        self::assertCount(1, $this->requests());
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
     }
 
     /**
@@ -179,9 +163,20 @@ final class BunceClientTest extends TestCase
     private static function client(array $clientOptions = []): BunceClient
     {
         return new BunceClient([
-            'authentication' => ['secretKey' => 'sk_test_secret'],
+            'authentication' => ['secretKey' => self::SECRET_KEY],
             'clientOptions' => $clientOptions,
         ]);
+    }
+
+    /**
+     * A client that answers with the given responses and records its requests.
+     *
+     * @param list<ResponseInterface> $responses
+     * @param array{baseUrl?: string, timeout?: int|float, connectTimeout?: int|float} $clientOptions
+     */
+    private function clientWith(array $responses, array $clientOptions = []): BunceClient
+    {
+        return self::client([...$clientOptions, 'handler' => $this->handlerStack($responses)]);
     }
 
     /**

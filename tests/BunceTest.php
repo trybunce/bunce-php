@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests;
 
-use PHPUnit\Framework\TestCase;
 use trybunce\Bunce\Bunce;
 use trybunce\Bunce\Exceptions\BunceConfigurationException;
 use trybunce\Bunce\Versions\BunceAPIV1;
@@ -13,7 +12,7 @@ final class BunceTest extends TestCase
 {
     public function testExposesTheV1Api(): void
     {
-        $bunce = new Bunce(['authentication' => ['secretKey' => 'sk_test_secret']]);
+        $bunce = $this->bunce([]);
 
         self::assertInstanceOf(BunceAPIV1::class, $bunce->V1);
         self::assertSame($bunce->V1, $bunce->V1);
@@ -38,7 +37,7 @@ final class BunceTest extends TestCase
         $this->expectExceptionMessage('The Bunce base URL must use https (plain http is only allowed for localhost).');
 
         new Bunce([
-            'authentication' => ['secretKey' => 'sk_test_secret'],
+            'authentication' => ['secretKey' => self::SECRET_KEY],
             'clientOptions' => ['baseUrl' => 'http://x.test'],
         ]);
     }

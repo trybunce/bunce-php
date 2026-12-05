@@ -39,13 +39,14 @@
 ## Features
 
 - **Six resources**: Customers, Events, Messaging, Segments, Attributes and Broadcasts from the Bunce v1 API, reached through `$bunce->V1`.
-- **Node SDK method names**: the methods follow `@bunce/node`, so code and docs carry over between the two SDKs.
-- **Plain return values**: arrays, booleans, and two small result objects for cursor-paginated lists and partial-success bulk calls.
+- **Node SDK method names**: the methods follow `@bunce/node`, so code and docs carry over between the two SDKs. See [Coming from @bunce/node](#coming-from-buncenode).
+- **Plain return values**: arrays, booleans, and two small result objects, `BuncePaginatedResult` for cursor-paginated lists and `BunceBulkResult` for partial-success bulk calls.
 - **Typed exceptions**: API and transport failures raise typed `Bunce*Exception` classes that keep the response details.
 - **Safe path IDs**: IDs that go into a URL path are validated and encoded before a request is sent.
-- **Webhook event names**: constants for the outgoing webhook events.
+- **Webhook helper**: `BunceWebhooks::parse()` turns an incoming webhook body into an array, and `BunceWebhookEvents` holds the event names.
 - **Strictly typed**: `declare(strict_types=1)`, typed signatures, and PHPStan array shapes in docblocks.
 - **Guzzle transport**: requests go through Guzzle, and you can pass your own handler.
+- **Runnable examples**: one script per method in [`examples/`](examples/README.md).
 
 ## Requirements
 

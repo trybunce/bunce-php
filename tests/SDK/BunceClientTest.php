@@ -81,6 +81,60 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://x.test/api/v10', self::client(['baseUrl' => 'https://x.test/api/v10/'])->getBaseUrl());
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function invalidBaseUrlProvider(): array
+    {
+        $notHttps = 'The Bunce base URL must use https (plain http is only allowed for localhost).';
+        $notValid = 'The Bunce base URL is not a valid URL.';
+
+        return [
+            'http' => ['http://x.test/v1', $notHttps],
+            'http on a lookalike host' => ['http://localhost.example.test/v1', $notHttps],
+            'ftp' => ['ftp://x.test/v1', $notHttps],
+            'no scheme' => ['x.test/v1', $notValid],
+            'scheme-relative' => ['//x.test/v1', $notValid],
+            'empty string' => ['', $notValid],
+            'slashes only' => ['///', $notValid],
+            'no host' => ['https:///v1', $notValid],
+            'unparseable' => ['http://:80', $notValid],
+        ];
+    }
+
+    #[DataProvider('invalidBaseUrlProvider')]
+    public function testRequiresHttpsForTheBaseUrl(string $baseUrl, string $message): void
+    {
+        try {
+            self::client(['baseUrl' => $baseUrl]);
+            self::fail('Expected a BunceConfigurationException.');
+        } catch (BunceConfigurationException $exception) {
+            self::assertSame($message, $exception->getMessage());
+            self::assertStringNotContainsString('sk_test_secret', $exception->getMessage());
+        }
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function allowedBaseUrlProvider(): array
+    {
+        return [
+            'https' => ['https://x.test', 'https://x.test/v1'],
+            'uppercase https' => ['HTTPS://x.test/v1', 'HTTPS://x.test/v1'],
+            'http localhost' => ['http://localhost:8080', 'http://localhost:8080/v1'],
+            'http uppercase localhost' => ['http://LOCALHOST/v1', 'http://LOCALHOST/v1'],
+            'http 127.0.0.1' => ['http://127.0.0.1:9000/v1', 'http://127.0.0.1:9000/v1'],
+            'http ipv6 loopback' => ['http://[::1]:3000', 'http://[::1]:3000/v1'],
+        ];
+    }
+
+    #[DataProvider('allowedBaseUrlProvider')]
+    public function testAllowsHttpsAndHttpOnLoopbackHosts(string $baseUrl, string $expected): void
+    {
+        self::assertSame($expected, self::client(['baseUrl' => $baseUrl])->getBaseUrl());
+    }
+
     public function testRejectsABaseUrlThatIsNotAString(): void
     {
         $this->expectException(BunceConfigurationException::class);

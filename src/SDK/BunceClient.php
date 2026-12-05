@@ -59,7 +59,27 @@ class BunceClient
 
         $baseUrl = rtrim($baseUrl, '/');
 
+        self::assertSecureBaseUrl($baseUrl);
+
         return preg_match('#/v\d+$#', $baseUrl) === 1 ? $baseUrl : $baseUrl . '/v1';
+    }
+
+    private static function assertSecureBaseUrl(string $baseUrl): void
+    {
+        $parts = parse_url($baseUrl);
+
+        if ($parts === false || ! isset($parts['scheme'], $parts['host'])) {
+            throw new BunceConfigurationException('The Bunce base URL is not a valid URL.');
+        }
+
+        $scheme = strtolower($parts['scheme']);
+        $isLoopback = in_array(strtolower($parts['host']), ['localhost', '127.0.0.1', '[::1]'], true);
+
+        if ($scheme !== 'https' && ! ($scheme === 'http' && $isLoopback)) {
+            throw new BunceConfigurationException(
+                'The Bunce base URL must use https (plain http is only allowed for localhost).'
+            );
+        }
     }
 
     /**

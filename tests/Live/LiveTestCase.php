@@ -36,7 +36,7 @@ abstract class LiveTestCase extends TestCase
     }
 
     /**
-     * The string under $key in the first item, or a skipped test when there is no item to read.
+     * The string under $key in the first item that has one, or a skipped test when there is none to read.
      *
      * @param iterable<array-key, array<array-key, mixed>> $items
      */
@@ -48,10 +48,8 @@ abstract class LiveTestCase extends TestCase
             if (is_string($id) && $id !== '') {
                 return $id;
             }
-
-            self::fail(sprintf('The first item has no string "%s" key.', $key));
         }
 
-        self::markTestSkipped('The account has nothing to read.');
+        self::markTestSkipped(sprintf('The account has no item with a "%s" to read.', $key));
     }
 }

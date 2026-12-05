@@ -42,6 +42,10 @@ final class BunceClientErrorsTest extends TestCase
                 new Response(404, $json, '{"success":false,"message":"The requested URL is invalid"}'),
                 BunceNotFoundException::class,
             ],
+            '405 method not allowed has no dedicated class' => [
+                new Response(405, $json, '{"message":"Method Not Allowed"}'),
+                BunceApiException::class,
+            ],
         ];
     }
 

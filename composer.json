@@ -28,5 +28,10 @@
         "psr-4": {
             "trybunce\\Bunce\\Tests\\": "tests/"
         }
-    }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

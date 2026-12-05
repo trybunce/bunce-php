@@ -44,4 +44,39 @@ final class BunceApiExceptionTest extends TestCase
 
         self::assertInstanceOf($child::class, $exception);
     }
+
+    public function testReadsValidationErrorsKeyedByField(): void
+    {
+        $exception = BunceApiException::fromResponse($this->jsonResponse([
+            'success' => false,
+            'message' => 'Validation failed',
+            'errors' => ['email' => ['The email field is required.']],
+        ], 422));
+
+        self::assertSame(['email' => ['The email field is required.']], $exception->getErrors());
+    }
+
+    public function testReadsErrorsGivenAsAList(): void
+    {
+        $exception = BunceApiException::fromResponse($this->jsonResponse([
+            'success' => false,
+            'message' => 'Validation failed',
+            'errors' => ['email is required', 'name is required'],
+        ], 422));
+
+        self::assertSame(['email is required', 'name is required'], $exception->getErrors());
+    }
+
+    public function testHasNoErrorsByDefault(): void
+    {
+        self::assertSame([], (new BunceApiException('Nope', 400))->getErrors());
+        self::assertSame([], BunceApiException::fromResponse($this->jsonResponse(['message' => 'Nope'], 400))->getErrors());
+    }
+
+    public function testIgnoresErrorsThatAreNotAnArray(): void
+    {
+        $exception = BunceApiException::fromResponse($this->jsonResponse(['message' => 'Nope', 'errors' => 'bad'], 400));
+
+        self::assertSame([], $exception->getErrors());
+    }
 }

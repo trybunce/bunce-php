@@ -13,8 +13,14 @@ use Psr\Http\Message\ResponseInterface;
  */
 class BunceApiException extends BunceException
 {
-    public function __construct(string $message, private readonly int $statusCode)
-    {
+    /**
+     * @param array<int|string, mixed> $errors
+     */
+    public function __construct(
+        string $message,
+        private readonly int $statusCode,
+        private readonly array $errors = [],
+    ) {
         parent::__construct($message, $statusCode);
     }
 
@@ -23,11 +29,21 @@ class BunceApiException extends BunceException
         $body = json_decode((string) $response->getBody(), true);
         $message = is_array($body) && is_string($body['message'] ?? null) ? $body['message'] : '';
 
-        return new static($message, $response->getStatusCode());
+        $errors = is_array($body) && is_array($body['errors'] ?? null) ? $body['errors'] : [];
+
+        return new static($message, $response->getStatusCode(), $errors);
     }
 
     public function getStatusCode(): int
     {
         return $this->statusCode;
+    }
+
+    /**
+     * @return array<int|string, mixed>
+     */
+    public function getErrors(): array
+    {
+        return $this->errors;
     }
 }

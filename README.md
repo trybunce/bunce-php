@@ -508,6 +508,33 @@ foreach ($logs as $log) {
 }
 ```
 
+#### Broadcast constants
+
+Use these constants instead of string literals.
+
+| Class | Constants |
+| --- | --- |
+| `BunceScheduleTypes` | `SEND_NOW`, `SEND_LATER` |
+| `BunceRecipientTypes` | `CUSTOMER`, `SEGMENT` |
+| `BunceBroadcastChannels` | `EMAIL`, `SMS`, `WHATSAPP`, `PUSH_NOTIFICATION` |
+| `BunceBroadcastLogStatuses` | `SENT`, `DELIVERED`, `OPENED`, `CLICKED`, `BOUNCED`, `FAILED`, `COMPLAINED`, `UNSUBSCRIBED` |
+
+```php
+use trybunce\Bunce\SDK\Broadcasts\BunceBroadcastLogStatuses;
+use trybunce\Bunce\SDK\Broadcasts\BunceRecipientTypes;
+use trybunce\Bunce\SDK\Broadcasts\BunceScheduleTypes;
+
+$bunce->V1->Broadcasts->sendWhatsapp([
+    'subject' => 'Order update',
+    'message' => 'Your order has shipped',
+    'whatsapp_template_id' => '77384334',
+    'schedule_type' => BunceScheduleTypes::SEND_NOW,
+    'recipients' => ['type' => BunceRecipientTypes::SEGMENT, 'segments' => ['seg-1']],
+]);
+
+$logs = $bunce->V1->Broadcasts->listLogs(['statuses' => [BunceBroadcastLogStatuses::FAILED]]);
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

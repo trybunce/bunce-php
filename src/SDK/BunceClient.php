@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace trybunce\Bunce\SDK;
 
 use GuzzleHttp\Client as GuzzleClient;
+use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\TransferException;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
@@ -141,12 +142,10 @@ class BunceClient
 
         try {
             $response = $this->http->request($method, $this->baseUrl . $endpoint, $options);
+        } catch (BadResponseException $exception) {
+            // The 4xx and 5xx status path. Guzzle only throws it while http_errors is on.
+            throw $exception;
         } catch (TransferException $exception) {
-            // Guzzle 7 and 8 put getResponse() on different classes, so ask the object itself.
-            if (method_exists($exception, 'getResponse') && $exception->getResponse() !== null) {
-                throw $exception;
-            }
-
             throw self::transportFailure($exception::class, $exception->getMessage(), (int) $exception->getCode());
         }
 
@@ -165,7 +164,7 @@ class BunceClient
     private static function transportFailure(string $causeClass, string $causeMessage, int $causeCode): BunceTransportException
     {
         return new BunceTransportException(
-            'The Bunce API request failed before a response was received.',
+            'The Bunce API request failed before a complete response was received.',
             0,
             new \RuntimeException($causeClass . ': ' . $causeMessage, $causeCode)
         );

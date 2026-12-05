@@ -6,6 +6,7 @@ namespace trybunce\Bunce\Tests\SDK;
 
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\ResponseTimeoutException;
 use GuzzleHttp\Exception\TransferException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -428,7 +429,7 @@ final class BunceClientTest extends TestCase
             $client->get('/customers');
             self::fail('Expected a BunceTransportException.');
         } catch (BunceTransportException $exception) {
-            self::assertSame('The Bunce API request failed before a response was received.', $exception->getMessage());
+            self::assertSame('The Bunce API request failed before a complete response was received.', $exception->getMessage());
             self::assertCount(1, $this->requests());
         }
     }
@@ -466,6 +467,38 @@ final class BunceClientTest extends TestCase
         $this->expectException(BunceTransportException::class);
 
         $client->get('/customers');
+    }
+
+    public function testWrapsATransferFailureThatCarriesAResponse(): void
+    {
+        $request = new Request('GET', 'https://api.bunce.so/v1/customers', ['X-Authorization' => self::SECRET_KEY]);
+        $response = new Response(200, [], '{"success":');
+
+        if (class_exists(ResponseTimeoutException::class)) {
+            // Guzzle 8: the body read timed out after the headers arrived.
+            $cause = new ResponseTimeoutException('cURL error 28: Operation timed out', $request, $response);
+        } else {
+            // Guzzle 7: the cURL factory passes the response into its RequestException.
+            $cause = (new ReflectionClass(RequestException::class))
+                ->newInstance('cURL error 28: Operation timed out', $request, $response);
+        }
+
+        $client = self::client(['handler' => HandlerStack::create(new MockHandler([$cause]))]);
+
+        try {
+            $client->get('/customers');
+            self::fail('Expected a BunceTransportException.');
+        } catch (BunceTransportException $exception) {
+            self::assertStringNotContainsString(self::SECRET_KEY, $exception->getMessage());
+            self::assertStringNotContainsString(self::SECRET_KEY, print_r($exception, true));
+
+            $previous = $exception->getPrevious();
+
+            self::assertNotNull($previous);
+            self::assertSame(\RuntimeException::class, $previous::class);
+            self::assertSame($cause::class . ': cURL error 28: Operation timed out', $previous->getMessage());
+            self::assertNull($previous->getPrevious());
+        }
     }
 
     public function testRejectsBaseUrlsWithUserInfoQueryOrFragment(): void

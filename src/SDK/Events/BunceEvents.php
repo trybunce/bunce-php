@@ -33,4 +33,13 @@ class BunceEvents
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/events', $query));
     }
+    /** @return array<string, mixed> */
+    public function get(string $eventId): array
+    {
+        $id = BunceClient::pathSegment($eventId, 'event ID');
+        /** @var array<string, mixed> $data */
+        $data = $this->client->get('/events/' . $id)['data'];
+
+        return $data;
+    }
 }

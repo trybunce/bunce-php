@@ -31,4 +31,13 @@ final class BunceEventsTest extends TestCase
         self::assertTrue($result->hasNextPage());
         self::assertSame('next', $result->nextCursor());
     }
+    public function testGetEncodesIdAndReturnsEvent(): void
+    {
+        $event = ['id' => 'a b@c', 'name' => 'Purchase'];
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $event])]);
+
+        self::assertSame($event, $bunce->V1->Events->get('a b@c'));
+        self::assertSame('GET', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/events/a%20b%40c', (string) $this->lastRequest()->getUri());
+    }
 }

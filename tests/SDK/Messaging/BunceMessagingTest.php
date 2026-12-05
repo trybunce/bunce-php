@@ -66,4 +66,14 @@ final class BunceMessagingTest extends TestCase
         self::assertFalse($bunce->V1->Messaging->sendEmail(['email' => 'user@example.com', 'subject' => 'Code', 'text' => '1234']));
     }
 
+    public function testSendSms(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true]), $this->jsonResponse(['success' => false])]);
+        self::assertTrue($bunce->V1->Messaging->sendSms(['phone_no' => '+2348100000000', 'message' => 'Hello']));
+        self::assertSame('POST', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/messaging/transactional/send/sms', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"phone_no":"+2348100000000","message":"Hello"}', (string) $this->lastRequest()->getBody());
+        self::assertFalse($bunce->V1->Messaging->sendSms(['phone_no' => '+2348100000000', 'message' => 'Hello']));
+    }
+
 }

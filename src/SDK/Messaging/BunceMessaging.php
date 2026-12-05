@@ -63,4 +63,10 @@ class BunceMessaging
         return ($this->client->post('/messaging/transactional/send/email', $email)['success'] ?? false) === true;
     }
 
+    /** @param array<string, mixed> $sms */
+    public function sendSms(array $sms): bool
+    {
+        return ($this->client->post('/messaging/transactional/send/sms', $sms)['success'] ?? false) === true;
+    }
+
 }

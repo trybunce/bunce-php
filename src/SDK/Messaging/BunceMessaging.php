@@ -17,6 +17,7 @@ class BunceMessaging
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /**
      * @param array{subject: string, message: string, channel: string, ...} $template
      * @return TemplateData
@@ -103,5 +104,4 @@ class BunceMessaging
 
         return ($this->client->post('/messaging/transactional/send/whatsapp', $message)['success'] ?? false) === true;
     }
-
 }

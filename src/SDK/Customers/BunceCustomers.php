@@ -17,6 +17,7 @@ class BunceCustomers
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /**
      * Requires first_name, last_name, phone_no, and at least one of customer_id or email.
      * The returned customer includes customer_id, first_name, last_name, email and phone_no.
@@ -149,5 +150,4 @@ class BunceCustomers
 
         return \trybunce\Bunce\SDK\BuncePaginatedResult::fromResponse($this->client->get('/customers', $query));
     }
-
 }

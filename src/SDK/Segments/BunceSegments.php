@@ -16,6 +16,7 @@ class BunceSegments
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /**
      * @param array{name: string, description?: ?string, add_all_customers?: ?bool, ...} $segment
      * @return SegmentData
@@ -26,6 +27,7 @@ class BunceSegments
         $data = BunceClient::data($this->client->post('/segments', $segment));
         return $data;
     }
+
     /**
      * @param array{page?: int, per_page?: int} $query
      * @return list<SegmentData>
@@ -36,6 +38,7 @@ class BunceSegments
         $data = BunceClient::data($this->client->get('/segments', $query));
         return $data;
     }
+
     /** @return SegmentData */
     public function get(string $segmentId): array
     {
@@ -44,6 +47,7 @@ class BunceSegments
         $data = BunceClient::data($this->client->get('/segments/' . $id));
         return $data;
     }
+
     /**
      * @param array{name?: ?string, description?: ?string, ...} $segment
      * @return SegmentData
@@ -55,6 +59,7 @@ class BunceSegments
         $data = BunceClient::data($this->client->patch('/segments/' . $id, $segment));
         return $data;
     }
+
     /** @param list<array{customer_id?: string, email?: string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string, ...}>, ...}> $customers */
     public function addCustomers(string $segmentId, array $customers): bool
     {
@@ -62,12 +67,14 @@ class BunceSegments
         $response = $this->client->post('/segments/' . $id . '/customers', ['customers' => $customers]);
         return ($response['success'] ?? false) === true;
     }
+
     public function addAllCustomers(string $segmentId): bool
     {
         $id = BunceClient::pathSegment($segmentId, 'segment ID');
         $response = $this->client->post('/segments/' . $id . '/all-customers');
         return ($response['success'] ?? false) === true;
     }
+
     /** @param list<string> $customers */
     public function removeCustomers(string $segmentId, array $customers): bool
     {

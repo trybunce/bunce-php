@@ -52,6 +52,7 @@ class BuncePaginatedResult implements \Countable, \IteratorAggregate
         /** @var list<array<string, mixed>> $data */
         return new self($data, $meta);
     }
+
     public function hasNextPage(): bool
     {
         return $this->meta['has_next_page'];
@@ -87,5 +88,4 @@ class BuncePaginatedResult implements \Countable, \IteratorAggregate
     {
         return new \ArrayIterator($this->data);
     }
-
 }

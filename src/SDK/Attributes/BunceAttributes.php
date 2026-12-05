@@ -14,6 +14,7 @@ class BunceAttributes
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /**
      * @param array{name: string, data_type: string, ...} $attribute
      * @return array{id?: string, name?: string, data_type?: string, ...}
@@ -60,5 +61,4 @@ class BunceAttributes
     {
         return \trybunce\Bunce\SDK\BunceBulkResult::fromResponse($this->client->post('/attributes/customers', ['attributes' => $values]));
     }
-
 }

@@ -15,6 +15,7 @@ class BunceEvents
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /**
      * @param  array{name: string, description: string, parameters: list<array{name: string, type: string, required: bool, ...}>, ...}  $event
      * @return array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool, ...}>, company_id?: string, created_at?: ?string, updated_at?: ?string, ...}
@@ -26,6 +27,7 @@ class BunceEvents
 
         return $data;
     }
+
     /**
      * @param  array{per_page?: int, cursor?: string}  $query
      *
@@ -35,6 +37,7 @@ class BunceEvents
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/events', $query));
     }
+
     /** @return array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool, ...}>, company_id?: string, created_at?: ?string, updated_at?: ?string, ...} */
     public function get(string $eventId): array
     {
@@ -44,6 +47,7 @@ class BunceEvents
 
         return $data;
     }
+
     /** @param array<string, mixed> $payload */
     public function trigger(string $eventId, array $payload): bool
     {
@@ -51,6 +55,7 @@ class BunceEvents
 
         return ($response['success'] ?? false) === true;
     }
+
     public function delete(string $eventId): bool
     {
         $response = $this->client->delete('/events', ['event_id' => $eventId]);

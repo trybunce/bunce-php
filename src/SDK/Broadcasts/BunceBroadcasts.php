@@ -19,30 +19,35 @@ class BunceBroadcasts
     public function __construct(protected readonly BunceClient $client)
     {
     }
+
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, ...} $broadcast */
     public function sendEmail(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/email', $broadcast);
         return ($response['success'] ?? false) === true;
     }
+
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, track_links: bool, include_unsubscribe_link: bool, ...} $broadcast */
     public function sendSms(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/sms', $broadcast);
         return ($response['success'] ?? false) === true;
     }
+
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, ...} $broadcast */
     public function sendPushNotification(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/push-notification', $broadcast);
         return ($response['success'] ?? false) === true;
     }
+
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, whatsapp_template_id: string, ...} $broadcast */
     public function sendWhatsapp(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/whatsapp', $broadcast);
         return ($response['success'] ?? false) === true;
     }
+
     /**
      * Fetches one page of broadcasts. Each item in the result's data is a BroadcastSummary.
      *
@@ -52,6 +57,7 @@ class BunceBroadcasts
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/broadcast', $query));
     }
+
     /** @return BroadcastDetail */
     public function get(string $broadcastId): array
     {
@@ -60,6 +66,7 @@ class BunceBroadcasts
         $data = BunceClient::data($this->client->get('/broadcast/' . $id));
         return $data;
     }
+
     /**
      * Fetches one page of delivery and engagement logs, newest first. Each item in the result's data is a BroadcastLog.
      * The broadcast and customer keys are null when the record can no longer be resolved.

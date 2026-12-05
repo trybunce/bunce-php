@@ -19,6 +19,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/broadcast/send/email', (string) $this->lastRequest()->getUri());
         self::assertSame(json_encode($payload, JSON_THROW_ON_ERROR), (string) $this->lastRequest()->getBody());
     }
+
     public function testSendSmsPostsPayloadAndReturnsSuccess(): void
     {
         $payload = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'track_links' => true, 'include_unsubscribe_link' => true];
@@ -28,6 +29,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/broadcast/send/sms', (string) $this->lastRequest()->getUri());
         self::assertSame(json_encode($payload, JSON_THROW_ON_ERROR), (string) $this->lastRequest()->getBody());
     }
+
     public function testSendPushNotificationPostsPayloadAndReturnsSuccess(): void
     {
         $payload = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'all_customers' => true];
@@ -37,6 +39,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/broadcast/send/push-notification', (string) $this->lastRequest()->getUri());
         self::assertSame(json_encode($payload, JSON_THROW_ON_ERROR), (string) $this->lastRequest()->getBody());
     }
+
     public function testSendWhatsappPostsPayloadAndReturnsSuccess(): void
     {
         $payload = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'whatsapp_template_id' => 'template-1'];
@@ -46,6 +49,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('https://api.bunce.so/v1/broadcast/send/whatsapp', (string) $this->lastRequest()->getUri());
         self::assertSame(json_encode($payload, JSON_THROW_ON_ERROR), (string) $this->lastRequest()->getBody());
     }
+
     public function testListSendsQueryAndReturnsPage(): void
     {
         $data = [['id' => 'broadcast-1', 'subject' => 'News']];
@@ -56,6 +60,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame($data, $result->data);
         self::assertSame('next', $result->nextCursor());
     }
+
     public function testGetEncodesIdAndReturnsData(): void
     {
         $data = ['id' => 'a b@c', 'subject' => 'News'];
@@ -64,6 +69,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/broadcast/a%20b%40c', (string) $this->lastRequest()->getUri());
     }
+
     public function testListLogsSendsFiltersAndReturnsPage(): void
     {
         $data = [['id' => 'log-1', 'status' => 'sent']];
@@ -79,6 +85,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertSame($data, $result->data);
         self::assertSame('next', $result->nextCursor());
     }
+
     public function testSendSchedulesSegmentRecipientsForLater(): void
     {
         $broadcast = [
@@ -127,6 +134,7 @@ final class BunceBroadcastsTest extends TestCase
         $bunce = $this->bunce([$this->jsonResponse(['message' => 'not successful'])]);
         self::assertFalse($bunce->V1->Broadcasts->sendEmail(['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now']));
     }
+
     public function testSendEmailReturnsTrueOnlyWhenSuccessIsTrue(): void
     {
         $broadcast = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now'];
@@ -134,6 +142,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertTrue($bunce->V1->Broadcasts->sendEmail($broadcast));
         self::assertFalse($bunce->V1->Broadcasts->sendEmail($broadcast));
     }
+
     public function testSendSmsReturnsTrueOnlyWhenSuccessIsTrue(): void
     {
         $broadcast = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'track_links' => true, 'include_unsubscribe_link' => true];
@@ -141,6 +150,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertTrue($bunce->V1->Broadcasts->sendSms($broadcast));
         self::assertFalse($bunce->V1->Broadcasts->sendSms($broadcast));
     }
+
     public function testSendPushNotificationReturnsTrueOnlyWhenSuccessIsTrue(): void
     {
         $broadcast = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now'];
@@ -148,6 +158,7 @@ final class BunceBroadcastsTest extends TestCase
         self::assertTrue($bunce->V1->Broadcasts->sendPushNotification($broadcast));
         self::assertFalse($bunce->V1->Broadcasts->sendPushNotification($broadcast));
     }
+
     public function testSendWhatsappReturnsTrueOnlyWhenSuccessIsTrue(): void
     {
         $broadcast = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'whatsapp_template_id' => 'template-1'];

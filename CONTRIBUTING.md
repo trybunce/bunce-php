@@ -57,3 +57,29 @@ Examples: `feat(customers): add get()`, `test(customers): assert get() return va
 - Use one feature branch per pull request, branched from `main`.
 - Keep the pull request to one change and fill in the pull request template.
 - Pull requests are merged with merge commits only. Do not squash or rebase when merging.
+
+## Releasing
+
+Only maintainers release. A release is a manual run of the **Release** workflow, and it releases the tip of `main`.
+
+1. Merge everything that belongs in the release into `main`.
+2. Set `Bunce::VERSION` in `src/Bunce.php` to the new version, for example `0.1.0`, and merge that change.
+3. In `CHANGELOG.md`, replace `Unreleased` in the heading of the new version with the release date, and move any new entries under it. Merge that change too.
+4. Open **Actions**, choose **Release**, select **Run workflow**, and enter the version without a `v` prefix (`0.1.0`, not `v0.1.0`).
+
+The workflow stops at the first failing step. In order, it:
+
+1. Checks that the input looks like `1.2.3`.
+2. Checks out `main` with its full history.
+3. Installs the dependencies, then fails when `Bunce::VERSION` differs from the input.
+4. Runs `composer test`.
+5. Generates the release notes from the commit subjects since the previous `v*` tag, grouped by type (`feat`, `fix`, `docs`, `chore`, `ci`, `test`, and other). A `(#123)` in a subject becomes a link to the pull request. Run `node .github/scripts/generate-release-notes.js 1.2.3` to preview the notes locally, and `node .github/scripts/generate-release-notes.js --self-check` to run the script's own checks.
+6. Creates and pushes the annotated tag `v<version>`. It fails when the tag already exists.
+7. Creates the GitHub release with those notes.
+8. Tells Packagist to update the package.
+
+Versions follow [Semantic Versioning](https://semver.org/). The first release is `0.1.0`.
+
+The workflow needs the repository secrets `PACKAGIST_USERNAME` and `PACKAGIST_TOKEN`. The Packagist package `trybunce/bunce-php` must already be submitted, with the repository `https://github.com/trybunce/bunce-php`.
+
+If the workflow fails after the tag is pushed, do not rerun it with the same version. Fix the problem, then either finish the remaining steps by hand (the GitHub release, the Packagist update) or delete the tag and release and run the workflow again.

@@ -315,6 +315,17 @@ $segment = $bunce->V1->Segments->update('segment-id', ['name' => 'Loyal members'
 print_r($segment);
 ```
 
+
+#### `addCustomers()`
+
+```php
+$added = $bunce->V1->Segments->addCustomers('segment-id', [
+    ['customer_id' => 'customer-1', 'email' => 'customer@example.com'],
+]);
+
+var_dump($added);
+```
+
 ### Attributes
 
 Manage customer attributes.

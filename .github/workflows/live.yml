@@ -1,0 +1,28 @@
+name: Live Tests
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Run live tests
+        run: composer test:live
+        env:
+          BUNCE_SECRET_KEY: ${{ secrets.BUNCE_SECRET_KEY }}
+          BUNCE_BASE_URL: ${{ secrets.BUNCE_BASE_URL }}

@@ -21,7 +21,7 @@ class BunceAttributes
     public function create(array $attribute): array
     {
         /** @var array{id?: string, name?: string, data_type?: string, ...} $data */
-        $data = $this->client->post('/attributes', $attribute)['data'];
+        $data = BunceClient::data($this->client->post('/attributes', $attribute));
         return $data;
     }
 
@@ -42,7 +42,7 @@ class BunceAttributes
     public function update(string $attributeId, array $attribute): array
     {
         /** @var array{id?: string, name?: string, data_type?: string, ...} $data */
-        $data = $this->client->patch('/attributes/' . BunceClient::pathSegment($attributeId, 'attribute ID'), $attribute)['data'];
+        $data = BunceClient::data($this->client->patch('/attributes/' . BunceClient::pathSegment($attributeId, 'attribute ID'), $attribute));
         return $data;
     }
 

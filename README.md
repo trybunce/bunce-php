@@ -691,6 +691,7 @@ See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for AP
 - **Timestamps are UTC.** Timestamp values, such as event parameters and attribute values of the `timestamp` type, must use `YYYY-MM-DDTHH:MM:SSZ`, for example `2026-11-30T09:30:00Z`. Bunce skips values in any other format.
 - **Phone numbers use the international format.** Write phone numbers with the country code, for example `+2348100000000`.
 - **Sends use your plan quota or wallet balance.** Transactional sends, and event triggers that start automations, use your plan quota or wallet balance. When it is too low, the call fails with an API error. Top up the wallet or upgrade the plan in the dashboard.
+- **Some failures are partial.** `Customers->bulkCreate()` answers a rejected batch with a 422, which throws a `BunceValidationException`; read the failed rows from `getErrors()`. `Attributes->setCustomerValues()` answers HTTP 200 even when some rows fail, so it returns a `BunceBulkResult`: check `hasErrors()` and read `errors`.
 
 ## Contributing
 

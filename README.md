@@ -344,6 +344,10 @@ $removed = $bunce->V1->Segments->removeCustomers('segment-id', ['customer-1']);
 var_dump($removed);
 ```
 
+#### Segment types
+
+Use `BunceSegmentTypes::AUTOMATIC` or `BunceSegmentTypes::MANUAL` from the `trybunce\Bunce\SDK\Segments` namespace. Adding customer objects creates or updates the customer records.
+
 ### Attributes
 
 Manage customer attributes.

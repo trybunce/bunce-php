@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\SDK;
 
-class BuncePaginatedResult
+class BuncePaginatedResult implements \Countable
 {
     /**
      * @param  list<array<string, mixed>>  $data
@@ -59,6 +59,11 @@ class BuncePaginatedResult
     public function perPage(): ?int
     {
         return $this->meta['per_page'];
+    }
+
+    public function count(): int
+    {
+        return count($this->data);
     }
 
 }

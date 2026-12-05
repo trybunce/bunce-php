@@ -85,4 +85,11 @@ final class BuncePaginatedResultTest extends TestCase
         self::assertSame(25, $result->perPage());
     }
 
+    public function testCountsPageItems(): void
+    {
+        $result = BuncePaginatedResult::fromResponse(['data' => [['id' => 'a'], ['id' => 'b']]]);
+
+        self::assertCount(2, $result);
+    }
+
 }

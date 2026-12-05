@@ -165,6 +165,15 @@ foreach ($page as $event) {
 }
 ```
 
+
+#### `get()`
+
+```php
+$event = $bunce->V1->Events->get('event-id');
+
+print_r($event);
+```
+
 ### Messaging
 
 Send transactional messages and manage templates.

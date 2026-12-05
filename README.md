@@ -117,6 +117,20 @@ do {
 } while ($cursor !== null);
 ```
 
+### BunceBulkResult
+
+Bulk attribute updates return a `BunceBulkResult`. Its `saved` property contains saved rows; `errors` maps failed row indexes to messages. Check `hasErrors()` even when the API request succeeds.
+
+```php
+$result = $bunce->V1->Attributes->setCustomerValues($values);
+
+if ($result->hasErrors()) {
+    foreach ($result->errors as $row => $message) {
+        // Handle the failed row.
+    }
+}
+```
+
 ## Things to Know
 
 See the [Bunce API guide](https://developers.bunce.so/guide/introduction) for API conventions.

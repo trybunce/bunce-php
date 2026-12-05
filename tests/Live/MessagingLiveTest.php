@@ -12,7 +12,7 @@ final class MessagingLiveTest extends LiveTestCase
 {
     public function testListTemplatesReturnsAPage(): void
     {
-        $page = $this->bunce->V1->Messaging->listTemplates();
+        $page = $this->bunce->Messaging->listTemplates();
 
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
@@ -20,16 +20,16 @@ final class MessagingLiveTest extends LiveTestCase
 
     public function testGetTemplateReturnsTheFirstListedTemplate(): void
     {
-        $id = $this->firstId($this->bunce->V1->Messaging->listTemplates(), 'id');
+        $id = $this->firstId($this->bunce->Messaging->listTemplates(), 'id');
 
-        $template = $this->bunce->V1->Messaging->getTemplate($id);
+        $template = $this->bunce->Messaging->getTemplate($id);
 
         self::assertArrayHasKey('id', $template);
     }
 
     public function testListReturnsAPage(): void
     {
-        $page = $this->bunce->V1->Messaging->list();
+        $page = $this->bunce->Messaging->list();
 
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
@@ -37,9 +37,9 @@ final class MessagingLiveTest extends LiveTestCase
 
     public function testGetReturnsTheFirstListedMessage(): void
     {
-        $id = $this->firstId($this->bunce->V1->Messaging->list(), 'id');
+        $id = $this->firstId($this->bunce->Messaging->list(), 'id');
 
-        $message = $this->bunce->V1->Messaging->get($id);
+        $message = $this->bunce->Messaging->get($id);
 
         self::assertArrayHasKey('id', $message);
     }

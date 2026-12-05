@@ -12,7 +12,7 @@ final class BroadcastsLiveTest extends LiveTestCase
 {
     public function testListReturnsAPage(): void
     {
-        $page = $this->bunce->V1->Broadcasts->list();
+        $page = $this->bunce->Broadcasts->list();
 
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
@@ -20,16 +20,16 @@ final class BroadcastsLiveTest extends LiveTestCase
 
     public function testGetReturnsTheFirstListedBroadcast(): void
     {
-        $id = $this->firstId($this->bunce->V1->Broadcasts->list(), 'id');
+        $id = $this->firstId($this->bunce->Broadcasts->list(), 'id');
 
-        $broadcast = $this->bunce->V1->Broadcasts->get($id);
+        $broadcast = $this->bunce->Broadcasts->get($id);
 
         self::assertArrayHasKey('id', $broadcast);
     }
 
     public function testListLogsReturnsAPage(): void
     {
-        $page = $this->bunce->V1->Broadcasts->listLogs();
+        $page = $this->bunce->Broadcasts->listLogs();
 
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));

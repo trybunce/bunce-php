@@ -5,7 +5,7 @@ declare(strict_types=1);
 /** @var \Bunce\Bunce $bunce */
 $bunce = require __DIR__ . '/../bootstrap.php';
 
-$sent = $bunce->V1->Broadcasts->sendSms([
+$sent = $bunce->Broadcasts->sendSms([
     'subject' => 'Flash sale',
     'message' => 'Everything is 20% off today',
     'track_links' => true,

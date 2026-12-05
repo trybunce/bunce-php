@@ -10,7 +10,7 @@ use JsonException;
 /**
  * Parses outgoing Bunce webhook payloads.
  *
- * This class is not a V1 resource. It needs no secret key and sends no request.
+ * This class is not a resource on `Bunce`. It needs no secret key and sends no request.
  */
 class BunceWebhooks
 {

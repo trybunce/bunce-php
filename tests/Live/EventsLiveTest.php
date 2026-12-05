@@ -12,7 +12,7 @@ final class EventsLiveTest extends LiveTestCase
 {
     public function testListReturnsAPage(): void
     {
-        $page = $this->bunce->V1->Events->list();
+        $page = $this->bunce->Events->list();
 
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));
@@ -20,9 +20,9 @@ final class EventsLiveTest extends LiveTestCase
 
     public function testGetReturnsTheFirstListedEvent(): void
     {
-        $id = $this->firstId($this->bunce->V1->Events->list(), 'id');
+        $id = $this->firstId($this->bunce->Events->list(), 'id');
 
-        $event = $this->bunce->V1->Events->get($id);
+        $event = $this->bunce->Events->get($id);
 
         self::assertArrayHasKey('id', $event);
     }

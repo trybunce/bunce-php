@@ -16,7 +16,7 @@ final class BunceSegmentsTest extends TestCase
         $segment = ['name' => 'Loyal', 'description' => 'Members', 'add_all_customers' => true];
         $data = ['id' => 'seg-1', 'name' => 'Loyal'];
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data])]);
-        self::assertSame($data, $bunce->V1->Segments->create($segment));
+        self::assertSame($data, $bunce->Segments->create($segment));
         self::assertSame('POST', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments', (string) $this->lastRequest()->getUri());
         self::assertSame('{"name":"Loyal","description":"Members","add_all_customers":true}', (string) $this->lastRequest()->getBody());
@@ -26,7 +26,7 @@ final class BunceSegmentsTest extends TestCase
     {
         $data = [['id' => 'seg-1', 'name' => 'Loyal']];
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data])]);
-        self::assertSame($data, $bunce->V1->Segments->list(['page' => 2, 'per_page' => 10]));
+        self::assertSame($data, $bunce->Segments->list(['page' => 2, 'per_page' => 10]));
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments?page=2&per_page=10', (string) $this->lastRequest()->getUri());
     }
@@ -35,7 +35,7 @@ final class BunceSegmentsTest extends TestCase
     {
         $data = ['id' => 'a b@c', 'name' => 'Loyal'];
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data])]);
-        self::assertSame($data, $bunce->V1->Segments->get('a b@c'));
+        self::assertSame($data, $bunce->Segments->get('a b@c'));
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c', (string) $this->lastRequest()->getUri());
     }
@@ -44,7 +44,7 @@ final class BunceSegmentsTest extends TestCase
     {
         $data = ['id' => 'a b@c', 'name' => 'New'];
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => $data])]);
-        self::assertSame($data, $bunce->V1->Segments->update('a b@c', ['name' => 'New']));
+        self::assertSame($data, $bunce->Segments->update('a b@c', ['name' => 'New']));
         self::assertSame('PATCH', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c', (string) $this->lastRequest()->getUri());
         self::assertSame('{"name":"New"}', (string) $this->lastRequest()->getBody());
@@ -53,7 +53,7 @@ final class BunceSegmentsTest extends TestCase
     public function testAddCustomersSendsObjectsAndReturnsSuccess(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => null])]);
-        self::assertTrue($bunce->V1->Segments->addCustomers('a b@c', [['customer_id' => 'c-1', 'email' => 'a@example.com']]));
+        self::assertTrue($bunce->Segments->addCustomers('a b@c', [['customer_id' => 'c-1', 'email' => 'a@example.com']]));
         self::assertSame('POST', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c/customers', (string) $this->lastRequest()->getUri());
         self::assertSame('{"customers":[{"customer_id":"c-1","email":"a@example.com"}]}', (string) $this->lastRequest()->getBody());
@@ -62,7 +62,7 @@ final class BunceSegmentsTest extends TestCase
     public function testAddAllCustomersSendsEmptyObjectAndReturnsSuccess(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => null])]);
-        self::assertTrue($bunce->V1->Segments->addAllCustomers('a b@c'));
+        self::assertTrue($bunce->Segments->addAllCustomers('a b@c'));
         self::assertSame('POST', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c/all-customers', (string) $this->lastRequest()->getUri());
         self::assertSame('{}', (string) $this->lastRequest()->getBody());
@@ -71,7 +71,7 @@ final class BunceSegmentsTest extends TestCase
     public function testRemoveCustomersSendsIdsAndReturnsSuccess(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => null])]);
-        self::assertTrue($bunce->V1->Segments->removeCustomers('a b@c', ['c-1', 'a@example.com']));
+        self::assertTrue($bunce->Segments->removeCustomers('a b@c', ['c-1', 'a@example.com']));
         self::assertSame('DELETE', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/segments/a%20b%40c/customers', (string) $this->lastRequest()->getUri());
         self::assertSame('{"customers":["c-1","a@example.com"]}', (string) $this->lastRequest()->getBody());
@@ -84,11 +84,11 @@ final class BunceSegmentsTest extends TestCase
                 $bunce = $this->bunce([]);
                 try {
                     match ($method) {
-                        'get' => $bunce->V1->Segments->get($id),
-                        'update' => $bunce->V1->Segments->update($id, ['name' => 'New']),
-                        'addCustomers' => $bunce->V1->Segments->addCustomers($id, [['customer_id' => 'c-1']]),
-                        'addAllCustomers' => $bunce->V1->Segments->addAllCustomers($id),
-                        'removeCustomers' => $bunce->V1->Segments->removeCustomers($id, ['c-1']),
+                        'get' => $bunce->Segments->get($id),
+                        'update' => $bunce->Segments->update($id, ['name' => 'New']),
+                        'addCustomers' => $bunce->Segments->addCustomers($id, [['customer_id' => 'c-1']]),
+                        'addAllCustomers' => $bunce->Segments->addAllCustomers($id),
+                        'removeCustomers' => $bunce->Segments->removeCustomers($id, ['c-1']),
                     };
                     self::fail('Expected an invalid segment ID to be rejected.');
                 } catch (BunceInvalidArgumentException) {
@@ -101,7 +101,7 @@ final class BunceSegmentsTest extends TestCase
     public function testListOmitsQueryByDefault(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
-        $bunce->V1->Segments->list();
+        $bunce->Segments->list();
         self::assertSame('https://api.bunce.so/v1/segments', (string) $this->lastRequest()->getUri());
     }
 
@@ -109,18 +109,18 @@ final class BunceSegmentsTest extends TestCase
     {
         $response = ['message' => 'not successful'];
         $bunce = $this->bunce([$this->jsonResponse($response), $this->jsonResponse($response), $this->jsonResponse($response)]);
-        self::assertFalse($bunce->V1->Segments->addCustomers('seg-1', [['customer_id' => 'c-1']]));
-        self::assertFalse($bunce->V1->Segments->addAllCustomers('seg-1'));
-        self::assertFalse($bunce->V1->Segments->removeCustomers('seg-1', ['c-1']));
+        self::assertFalse($bunce->Segments->addCustomers('seg-1', [['customer_id' => 'c-1']]));
+        self::assertFalse($bunce->Segments->addAllCustomers('seg-1'));
+        self::assertFalse($bunce->Segments->removeCustomers('seg-1', ['c-1']));
     }
 
     public function testArrayMethodsRejectAResponseWithoutData(): void
     {
         $calls = [
-            'create' => static fn (Bunce $bunce): array => $bunce->V1->Segments->create(['name' => 'VIP']),
-            'list' => static fn (Bunce $bunce): array => $bunce->V1->Segments->list(),
-            'get' => static fn (Bunce $bunce): array => $bunce->V1->Segments->get('segment-1'),
-            'update' => static fn (Bunce $bunce): array => $bunce->V1->Segments->update('segment-1', ['name' => 'VIP']),
+            'create' => static fn (Bunce $bunce): array => $bunce->Segments->create(['name' => 'VIP']),
+            'list' => static fn (Bunce $bunce): array => $bunce->Segments->list(),
+            'get' => static fn (Bunce $bunce): array => $bunce->Segments->get('segment-1'),
+            'update' => static fn (Bunce $bunce): array => $bunce->Segments->update('segment-1', ['name' => 'VIP']),
         ];
 
         foreach ($calls as $method => $call) {

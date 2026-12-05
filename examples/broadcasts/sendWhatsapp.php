@@ -5,7 +5,7 @@ declare(strict_types=1);
 /** @var \Bunce\Bunce $bunce */
 $bunce = require __DIR__ . '/../bootstrap.php';
 
-$sent = $bunce->V1->Broadcasts->sendWhatsapp([
+$sent = $bunce->Broadcasts->sendWhatsapp([
     'subject' => 'Order update',
     'message' => 'Your order has shipped',
     'whatsapp_template_id' => '77384334',

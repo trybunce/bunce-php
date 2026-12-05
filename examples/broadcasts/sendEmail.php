@@ -5,7 +5,7 @@ declare(strict_types=1);
 /** @var \Bunce\Bunce $bunce */
 $bunce = require __DIR__ . '/../bootstrap.php';
 
-$sent = $bunce->V1->Broadcasts->sendEmail([
+$sent = $bunce->Broadcasts->sendEmail([
     'subject' => 'Our October newsletter',
     'message' => 'Hello from Bunce',
     'sender_email' => 'news@example.com',

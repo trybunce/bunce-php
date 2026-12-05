@@ -5,7 +5,7 @@ declare(strict_types=1);
 /** @var \Bunce\Bunce $bunce */
 $bunce = require __DIR__ . '/../bootstrap.php';
 
-$logs = $bunce->V1->Broadcasts->listLogs([
+$logs = $bunce->Broadcasts->listLogs([
     'statuses' => ['sent', 'opened'],
     'customer_ids' => ['CUS-1'],
     'from' => '2026-11-01',

@@ -14,7 +14,7 @@ try {
     /** @var \Bunce\Bunce $bunce */
     $bunce = require __DIR__ . '/bootstrap.php';
 
-    $customer = $bunce->V1->Customers->get('0000');
+    $customer = $bunce->Customers->get('0000');
 
     echo 'Found the customer.' . PHP_EOL;
 } catch (BunceValidationException $e) {

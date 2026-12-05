@@ -13,7 +13,7 @@ final class BunceCustomersTest extends TestCase
     public function testCreateSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
-        $bunce->V1->Customers->create(['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']);
+        $bunce->Customers->create(['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']);
         self::assertSame('POST', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
         self::assertSame('{"customer_id":"0000","email":"a@example.com","first_name":"A","last_name":"B","phone_no":"+2348100000000"}', (string) $this->lastRequest()->getBody());
@@ -22,13 +22,13 @@ final class BunceCustomersTest extends TestCase
     public function testCreateReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
-        self::assertSame(['customer_id' => '0000'], $bunce->V1->Customers->create(['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']));
+        self::assertSame(['customer_id' => '0000'], $bunce->Customers->create(['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']));
     }
 
     public function testBulkCreateSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']]);
+        $bunce->Customers->bulkCreate([['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']]);
         self::assertSame('POST', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers/bulk', (string) $this->lastRequest()->getUri());
         self::assertSame('{"customers":[{"customer_id":"0000","email":"a@example.com","first_name":"A","last_name":"B","phone_no":"+2348100000000"}]}', (string) $this->lastRequest()->getBody());
@@ -37,13 +37,13 @@ final class BunceCustomersTest extends TestCase
     public function testBulkCreateReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->bulkCreate([['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']]));
+        self::assertSame([['customer_id' => '0000']], $bunce->Customers->bulkCreate([['customer_id' => '0000', 'email' => 'a@example.com', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000']]));
     }
 
     public function testGetSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
-        $bunce->V1->Customers->get('a b@c');
+        $bunce->Customers->get('a b@c');
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c', (string) $this->lastRequest()->getUri());
         self::assertSame('', (string) $this->lastRequest()->getBody());
@@ -52,7 +52,7 @@ final class BunceCustomersTest extends TestCase
     public function testGetReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
-        self::assertSame(['customer_id' => '0000'], $bunce->V1->Customers->get('a b@c'));
+        self::assertSame(['customer_id' => '0000'], $bunce->Customers->get('a b@c'));
     }
 
     public function testGetRejectsUnsafeCustomerIds(): void
@@ -60,7 +60,7 @@ final class BunceCustomersTest extends TestCase
         foreach (['', 'a/b'] as $customerId) {
             $bunce = $this->bunce([]);
             try {
-                $bunce->V1->Customers->get($customerId);
+                $bunce->Customers->get($customerId);
                 self::fail('Expected an invalid customer ID exception.');
             } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
@@ -71,7 +71,7 @@ final class BunceCustomersTest extends TestCase
     public function testUpdateSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
-        $bunce->V1->Customers->update('a b@c', ['first_name' => 'Ada']);
+        $bunce->Customers->update('a b@c', ['first_name' => 'Ada']);
         self::assertSame('PUT', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c', (string) $this->lastRequest()->getUri());
         self::assertSame('{"first_name":"Ada"}', (string) $this->lastRequest()->getBody());
@@ -80,7 +80,7 @@ final class BunceCustomersTest extends TestCase
     public function testUpdateReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true])]);
-        self::assertSame(true, $bunce->V1->Customers->update('a b@c', ['first_name' => 'Ada']));
+        self::assertSame(true, $bunce->Customers->update('a b@c', ['first_name' => 'Ada']));
     }
 
     public function testUpdateRejectsUnsafeCustomerIds(): void
@@ -88,7 +88,7 @@ final class BunceCustomersTest extends TestCase
         foreach (['', 'a/b'] as $customerId) {
             $bunce = $this->bunce([]);
             try {
-                $bunce->V1->Customers->update($customerId, ['first_name' => 'Ada']);
+                $bunce->Customers->update($customerId, ['first_name' => 'Ada']);
                 self::fail('Expected an invalid customer ID exception.');
             } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
@@ -99,7 +99,7 @@ final class BunceCustomersTest extends TestCase
     public function testBulkUpdateSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]);
+        $bunce->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]);
         self::assertSame('PUT', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers/bulk-update', (string) $this->lastRequest()->getUri());
         self::assertSame('{"customers":[{"customer_id":"0000","first_name":"Ada"}]}', (string) $this->lastRequest()->getBody());
@@ -108,13 +108,13 @@ final class BunceCustomersTest extends TestCase
     public function testBulkUpdateReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]));
+        self::assertSame([['customer_id' => '0000']], $bunce->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]));
     }
 
     public function testCreateDevicesSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        $bunce->V1->Customers->createDevices('a b@c', [['device_type' => 'ios', 'device_token' => 'token']]);
+        $bunce->Customers->createDevices('a b@c', [['device_type' => 'ios', 'device_token' => 'token']]);
         self::assertSame('POST', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c/devices', (string) $this->lastRequest()->getUri());
         self::assertSame('{"devices":[{"device_type":"ios","device_token":"token"}]}', (string) $this->lastRequest()->getBody());
@@ -123,7 +123,7 @@ final class BunceCustomersTest extends TestCase
     public function testCreateDevicesReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->createDevices('a b@c', [['device_type' => 'ios', 'device_token' => 'token']]));
+        self::assertSame([['customer_id' => '0000']], $bunce->Customers->createDevices('a b@c', [['device_type' => 'ios', 'device_token' => 'token']]));
     }
 
     public function testCreateDevicesRejectsUnsafeCustomerIds(): void
@@ -131,7 +131,7 @@ final class BunceCustomersTest extends TestCase
         foreach (['', 'a/b'] as $customerId) {
             $bunce = $this->bunce([]);
             try {
-                $bunce->V1->Customers->createDevices($customerId, [['device_type' => 'ios', 'device_token' => 'token']]);
+                $bunce->Customers->createDevices($customerId, [['device_type' => 'ios', 'device_token' => 'token']]);
                 self::fail('Expected an invalid customer ID exception.');
             } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
@@ -142,7 +142,7 @@ final class BunceCustomersTest extends TestCase
     public function testGetDevicesSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        $bunce->V1->Customers->getDevices('a b@c');
+        $bunce->Customers->getDevices('a b@c');
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c/devices', (string) $this->lastRequest()->getUri());
         self::assertSame('', (string) $this->lastRequest()->getBody());
@@ -151,7 +151,7 @@ final class BunceCustomersTest extends TestCase
     public function testGetDevicesReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
-        self::assertSame([['customer_id' => '0000']], $bunce->V1->Customers->getDevices('a b@c'));
+        self::assertSame([['customer_id' => '0000']], $bunce->Customers->getDevices('a b@c'));
     }
 
     public function testGetDevicesRejectsUnsafeCustomerIds(): void
@@ -159,7 +159,7 @@ final class BunceCustomersTest extends TestCase
         foreach (['', 'a/b'] as $customerId) {
             $bunce = $this->bunce([]);
             try {
-                $bunce->V1->Customers->getDevices($customerId);
+                $bunce->Customers->getDevices($customerId);
                 self::fail('Expected an invalid customer ID exception.');
             } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
@@ -170,7 +170,7 @@ final class BunceCustomersTest extends TestCase
     public function testUpdateDeviceSendsTheExpectedRequest(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
-        $bunce->V1->Customers->updateDevice('a b@c', ['current_device_token' => 'old', 'device_token' => 'new']);
+        $bunce->Customers->updateDevice('a b@c', ['current_device_token' => 'old', 'device_token' => 'new']);
         self::assertSame('PATCH', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers/a%20b%40c/devices', (string) $this->lastRequest()->getUri());
         self::assertSame('{"current_device_token":"old","device_token":"new"}', (string) $this->lastRequest()->getBody());
@@ -179,7 +179,7 @@ final class BunceCustomersTest extends TestCase
     public function testUpdateDeviceReturnsTheApiResult(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['customer_id' => '0000']])]);
-        self::assertSame(['customer_id' => '0000'], $bunce->V1->Customers->updateDevice('a b@c', ['current_device_token' => 'old', 'device_token' => 'new']));
+        self::assertSame(['customer_id' => '0000'], $bunce->Customers->updateDevice('a b@c', ['current_device_token' => 'old', 'device_token' => 'new']));
     }
 
     public function testUpdateDeviceRejectsUnsafeCustomerIds(): void
@@ -187,7 +187,7 @@ final class BunceCustomersTest extends TestCase
         foreach (['', 'a/b'] as $customerId) {
             $bunce = $this->bunce([]);
             try {
-                $bunce->V1->Customers->updateDevice($customerId, ['current_device_token' => 'old', 'device_token' => 'new']);
+                $bunce->Customers->updateDevice($customerId, ['current_device_token' => 'old', 'device_token' => 'new']);
                 self::fail('Expected an invalid customer ID exception.');
             } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
@@ -201,7 +201,7 @@ final class BunceCustomersTest extends TestCase
             'data' => [['customer_id' => '0000']],
             'meta' => ['has_next_page' => true, 'next_page_cursor' => 'next'],
         ]])]);
-        $result = $bunce->V1->Customers->list(['per_page' => 2, 'cursor' => 'next']);
+        $result = $bunce->Customers->list(['per_page' => 2, 'cursor' => 'next']);
         self::assertSame('GET', $this->lastRequest()->getMethod());
         self::assertSame('https://api.bunce.so/v1/customers?per_page=2&cursor=next', (string) $this->lastRequest()->getUri());
         self::assertSame([['customer_id' => '0000']], $result->data);
@@ -212,7 +212,7 @@ final class BunceCustomersTest extends TestCase
     public function testListDoesNotSendAnEmptyQuery(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['data' => []]])]);
-        $result = $bunce->V1->Customers->list();
+        $result = $bunce->Customers->list();
         self::assertSame('https://api.bunce.so/v1/customers', (string) $this->lastRequest()->getUri());
         self::assertFalse($result->hasNextPage());
     }
@@ -220,35 +220,35 @@ final class BunceCustomersTest extends TestCase
     public function testListJoinsCustomerIds(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['data' => []]])]);
-        $bunce->V1->Customers->list(['customer_ids' => ['0000', '1111']]);
+        $bunce->Customers->list(['customer_ids' => ['0000', '1111']]);
         self::assertSame('customer_ids=0000%2C1111', $this->lastRequest()->getUri()->getQuery());
     }
 
     public function testListJoinsEmails(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['data' => []]])]);
-        $bunce->V1->Customers->list(['emails' => ['a@example.com', 'b@example.com']]);
+        $bunce->Customers->list(['emails' => ['a@example.com', 'b@example.com']]);
         self::assertSame('emails=a%40example.com%2Cb%40example.com', $this->lastRequest()->getUri()->getQuery());
     }
 
     public function testListPassesCustomerIdsStringThrough(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => ['data' => []]])]);
-        $bunce->V1->Customers->list(['customer_ids' => '0000,1111']);
+        $bunce->Customers->list(['customer_ids' => '0000,1111']);
         self::assertSame('customer_ids=0000%2C1111', $this->lastRequest()->getUri()->getQuery());
     }
 
     public function testCreateSendsDevices(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
-        $bunce->V1->Customers->create(['customer_id' => '0000', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000', 'devices' => [['device_type' => 'ios', 'device_token' => 'token']]]);
+        $bunce->Customers->create(['customer_id' => '0000', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000', 'devices' => [['device_type' => 'ios', 'device_token' => 'token']]]);
         self::assertSame('{"customer_id":"0000","first_name":"A","last_name":"B","phone_no":"+2348100000000","devices":[{"device_type":"ios","device_token":"token"}]}', (string) $this->lastRequest()->getBody());
     }
 
     public function testBulkUpdateAcceptsAnEmailWithoutCustomerId(): void
     {
         $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => []])]);
-        $bunce->V1->Customers->bulkUpdate([['email' => 'ada@example.com', 'first_name' => 'Ada']]);
+        $bunce->Customers->bulkUpdate([['email' => 'ada@example.com', 'first_name' => 'Ada']]);
         self::assertSame('{"customers":[{"email":"ada@example.com","first_name":"Ada"}]}', (string) $this->lastRequest()->getBody());
     }
 
@@ -257,13 +257,13 @@ final class BunceCustomersTest extends TestCase
         $customer = ['customer_id' => '0000', 'first_name' => 'A', 'last_name' => 'B', 'phone_no' => '+2348100000000'];
         $device = ['device_type' => 'ios', 'device_token' => 'token'];
         $calls = [
-            'create' => static fn (Bunce $bunce): array => $bunce->V1->Customers->create($customer),
-            'bulkCreate' => static fn (Bunce $bunce): array => $bunce->V1->Customers->bulkCreate([$customer]),
-            'get' => static fn (Bunce $bunce): array => $bunce->V1->Customers->get('0000'),
-            'bulkUpdate' => static fn (Bunce $bunce): array => $bunce->V1->Customers->bulkUpdate([$customer]),
-            'createDevices' => static fn (Bunce $bunce): array => $bunce->V1->Customers->createDevices('0000', [$device]),
-            'getDevices' => static fn (Bunce $bunce): array => $bunce->V1->Customers->getDevices('0000'),
-            'updateDevice' => static fn (Bunce $bunce): array => $bunce->V1->Customers->updateDevice('0000', ['current_device_token' => 'token']),
+            'create' => static fn (Bunce $bunce): array => $bunce->Customers->create($customer),
+            'bulkCreate' => static fn (Bunce $bunce): array => $bunce->Customers->bulkCreate([$customer]),
+            'get' => static fn (Bunce $bunce): array => $bunce->Customers->get('0000'),
+            'bulkUpdate' => static fn (Bunce $bunce): array => $bunce->Customers->bulkUpdate([$customer]),
+            'createDevices' => static fn (Bunce $bunce): array => $bunce->Customers->createDevices('0000', [$device]),
+            'getDevices' => static fn (Bunce $bunce): array => $bunce->Customers->getDevices('0000'),
+            'updateDevice' => static fn (Bunce $bunce): array => $bunce->Customers->updateDevice('0000', ['current_device_token' => 'token']),
         ];
 
         foreach ($calls as $method => $call) {

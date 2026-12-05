@@ -12,7 +12,7 @@ final class AttributesLiveTest extends LiveTestCase
 {
     public function testListReturnsAPage(): void
     {
-        $page = $this->bunce->V1->Attributes->list();
+        $page = $this->bunce->Attributes->list();
 
         self::assertInstanceOf(BuncePaginatedResult::class, $page);
         self::assertSame($page->count(), count($page->data));

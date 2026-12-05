@@ -7,6 +7,32 @@
 > [!NOTE]
 > This SDK is under development and is not yet published on Packagist. The features below describe the planned scope, and `composer require` will work once the first release is published.
 
+## Table of contents
+
+<!--ts-->
+- [Features](#features)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+  - [Installation](#installation)
+  - [Configuration](#configuration)
+- [Error handling](#error-handling)
+- [Modules](#modules)
+  - [Customers](#customers)
+  - [Events](#events)
+  - [Messaging](#messaging)
+  - [Segments](#segments)
+  - [Attributes](#attributes)
+  - [Broadcasts](#broadcasts)
+  - [Webhooks](#webhooks)
+- [Types Reference](#types-reference)
+  - [BuncePaginatedResult](#buncepaginatedresult)
+  - [BunceBulkResult](#buncebulkresult)
+  - [Exception classes](#exception-classes)
+- [Things to Know](#things-to-know)
+- [Contributing](#contributing)
+- [License](#license)
+<!--te-->
+
 ## Features
 
 - **Six resources**: Customers, Events, Messaging, Segments, Attributes and Broadcasts from the Bunce v1 API, reached through `$bunce->V1`.

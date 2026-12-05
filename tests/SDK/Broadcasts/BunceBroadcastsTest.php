@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace trybunce\Bunce\Tests\SDK\Broadcasts;
 
+use trybunce\Bunce\Bunce;
 use trybunce\Bunce\Exceptions\BunceException;
 use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 use trybunce\Bunce\Tests\TestCase;
@@ -175,5 +176,21 @@ final class BunceBroadcastsTest extends TestCase
         $this->expectExceptionMessage('The Bunce API response has no data.');
 
         $bunce->V1->Broadcasts->get('broadcast-1');
+    }
+
+    public function testSendMethodsSendEmptyVariablesAsAJsonObject(): void
+    {
+        $payload = ['subject' => 'News', 'message' => 'Hello', 'schedule_type' => 'send-now', 'variables' => []];
+        $calls = [
+            'sendEmail' => static fn (Bunce $bunce): bool => $bunce->V1->Broadcasts->sendEmail($payload),
+            'sendSms' => static fn (Bunce $bunce): bool => $bunce->V1->Broadcasts->sendSms([...$payload, 'track_links' => true, 'include_unsubscribe_link' => true]),
+            'sendPushNotification' => static fn (Bunce $bunce): bool => $bunce->V1->Broadcasts->sendPushNotification($payload),
+            'sendWhatsapp' => static fn (Bunce $bunce): bool => $bunce->V1->Broadcasts->sendWhatsapp([...$payload, 'whatsapp_template_id' => 'wa-1']),
+        ];
+
+        foreach ($calls as $method => $call) {
+            self::assertTrue($call($this->bunce([$this->jsonResponse(['success' => true, 'data' => null])])), $method);
+            self::assertStringContainsString('"variables":{}', (string) $this->lastRequest()->getBody(), $method);
+        }
     }
 }

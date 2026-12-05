@@ -23,28 +23,28 @@ class BunceBroadcasts
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, ...} $broadcast */
     public function sendEmail(array $broadcast): bool
     {
-        $response = $this->client->post('/broadcast/send/email', $broadcast);
+        $response = $this->client->post('/broadcast/send/email', self::withObjectVariables($broadcast));
         return ($response['success'] ?? false) === true;
     }
 
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, track_links: bool, include_unsubscribe_link: bool, ...} $broadcast */
     public function sendSms(array $broadcast): bool
     {
-        $response = $this->client->post('/broadcast/send/sms', $broadcast);
+        $response = $this->client->post('/broadcast/send/sms', self::withObjectVariables($broadcast));
         return ($response['success'] ?? false) === true;
     }
 
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, ...} $broadcast */
     public function sendPushNotification(array $broadcast): bool
     {
-        $response = $this->client->post('/broadcast/send/push-notification', $broadcast);
+        $response = $this->client->post('/broadcast/send/push-notification', self::withObjectVariables($broadcast));
         return ($response['success'] ?? false) === true;
     }
 
     /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, whatsapp_template_id: string, ...} $broadcast */
     public function sendWhatsapp(array $broadcast): bool
     {
-        $response = $this->client->post('/broadcast/send/whatsapp', $broadcast);
+        $response = $this->client->post('/broadcast/send/whatsapp', self::withObjectVariables($broadcast));
         return ($response['success'] ?? false) === true;
     }
 
@@ -76,5 +76,20 @@ class BunceBroadcasts
     public function listLogs(array $query = []): BuncePaginatedResult
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/broadcast/logs', $query));
+    }
+
+    /**
+     * Empty `variables` must reach the API as `{}`, not as the empty list `[]`.
+     *
+     * @param array<string, mixed> $broadcast
+     * @return array<string, mixed>
+     */
+    private static function withObjectVariables(array $broadcast): array
+    {
+        if (($broadcast['variables'] ?? null) === []) {
+            $broadcast['variables'] = new \stdClass();
+        }
+
+        return $broadcast;
     }
 }

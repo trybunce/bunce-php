@@ -574,6 +574,48 @@ final class BunceClientTest extends TestCase
         self::assertSame(self::SECRET_KEY, $this->lastRequest()->getHeaderLine('X-Authorization'));
     }
 
+    public function testDataReturnsTheDataOfTheEnvelope(): void
+    {
+        self::assertSame(['id' => '1'], BunceClient::data(['success' => true, 'data' => ['id' => '1']]));
+        self::assertSame([['id' => '1']], BunceClient::data(['success' => true, 'data' => [['id' => '1']]]));
+        self::assertSame([], BunceClient::data(['success' => true, 'data' => []]));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>, string}>
+     */
+    public static function envelopeWithoutDataProvider(): array
+    {
+        $noData = 'The Bunce API response has no data.';
+
+        return [
+            'missing data' => [['success' => true], $noData],
+            'null data' => [['success' => true, 'data' => null], $noData],
+            'true data' => [['success' => true, 'data' => true], $noData],
+            'string data' => [['success' => true, 'data' => 'ok'], $noData],
+            'integer data' => [['success' => true, 'data' => 1], $noData],
+            'empty envelope' => [[], $noData],
+            'empty message' => [['success' => true, 'message' => ''], $noData],
+            'message that is not a string' => [['success' => true, 'message' => ['x']], $noData],
+            'message' => [['success' => true, 'message' => 'Customer not found'], 'Customer not found'],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $envelope
+     */
+    #[DataProvider('envelopeWithoutDataProvider')]
+    public function testDataRejectsAnEnvelopeWithoutArrayData(array $envelope, string $message): void
+    {
+        try {
+            BunceClient::data($envelope);
+            self::fail('Expected a BunceException.');
+        } catch (BunceException $exception) {
+            self::assertSame(BunceException::class, $exception::class);
+            self::assertSame($message, $exception->getMessage());
+        }
+    }
+
     public function testEncodesPathSegments(): void
     {
         self::assertSame('a%20b%40c', BunceClient::pathSegment('a b@c', 'customer ID'));

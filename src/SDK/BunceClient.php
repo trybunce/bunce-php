@@ -77,6 +77,29 @@ class BunceClient
     }
 
     /**
+     * Reads the `data` of a success envelope for the methods that return an array.
+     *
+     * A 2xx response without array data throws, so a caller never gets a warning or a TypeError instead.
+     *
+     * @param array<string, mixed> $envelope
+     * @return array<mixed>
+     */
+    public static function data(array $envelope): array
+    {
+        $data = $envelope['data'] ?? null;
+
+        if (is_array($data)) {
+            return $data;
+        }
+
+        $message = $envelope['message'] ?? null;
+
+        throw new BunceException(
+            is_string($message) && $message !== '' ? $message : 'The Bunce API response has no data.'
+        );
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function __debugInfo(): array

@@ -56,4 +56,13 @@ final class BunceEventsTest extends TestCase
         self::assertTrue($bunce->V1->Events->trigger('event-1', []));
         self::assertSame('{"event_id":"event-1","payload":{}}', (string) $this->lastRequest()->getBody());
     }
+    public function testDeleteSendsEventIdInBodyAndReturnsSuccess(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => true])]);
+
+        self::assertTrue($bunce->V1->Events->delete('event-1'));
+        self::assertSame('DELETE', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/events', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"event_id":"event-1"}', (string) $this->lastRequest()->getBody());
+    }
 }

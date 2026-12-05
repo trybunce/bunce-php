@@ -49,4 +49,10 @@ class BunceEvents
 
         return ($response['success'] ?? false) === true;
     }
+    public function delete(string $eventId): bool
+    {
+        $response = $this->client->delete('/events', ['event_id' => $eventId]);
+
+        return ($response['success'] ?? false) === true;
+    }
 }

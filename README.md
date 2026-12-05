@@ -491,6 +491,23 @@ $broadcast = $bunce->V1->Broadcasts->get('9e73ddb2-1a6c-4165-8609-e225413f3226')
 echo $broadcast['subject'], ': ', $broadcast['total_sent'], ' sent', PHP_EOL;
 ```
 
+#### listLogs()
+
+Returns one page of delivery and engagement logs as a `BuncePaginatedResult`, newest first. Every filter is optional: `statuses`, `channel`, `broadcast_id`, `customer_ids`, `from`, `to`, `per_page` and `cursor`. Logs cover the last 3 months. The `broadcast` and `customer` keys of a log are `null` when the record can no longer be resolved.
+
+```php
+$logs = $bunce->V1->Broadcasts->listLogs([
+    'statuses' => ['sent', 'opened'],
+    'customer_ids' => ['CUS-1'],
+    'from' => '2026-11-01',
+    'to' => '2026-11-30',
+]);
+
+foreach ($logs as $log) {
+    echo $log['status'], ' ', $log['action_at'], PHP_EOL;
+}
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

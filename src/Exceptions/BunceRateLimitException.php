@@ -29,10 +29,37 @@ class BunceRateLimitException extends BunceApiException
         return $this->retryAfter;
     }
 
-    private static function parseRetryAfter(string $value): ?int
+    /**
+     * Turns a Retry-After value (delay seconds or an HTTP date) into seconds from $now.
+     *
+     * @param int|null $now Unix time to count from; the current time when null
+     */
+    protected static function parseRetryAfter(string $value, ?int $now = null): ?int
     {
-        if (preg_match('/^[0-9]+$/D', trim($value)) === 1) {
+        $value = trim($value);
+
+        if (preg_match('/^[0-9]+$/D', $value) === 1) {
             return (int) $value;
+        }
+
+        $date = self::parseHttpDate($value);
+
+        return $date === null ? null : max(0, $date - ($now ?? time()));
+    }
+
+    /**
+     * Reads the preferred HTTP date form and the obsolete RFC 850 form.
+     */
+    private static function parseHttpDate(string $value): ?int
+    {
+        foreach (['D, d M Y H:i:s \G\M\T', 'l, d-M-y H:i:s \G\M\T'] as $format) {
+            $date = \DateTimeImmutable::createFromFormat('!' . $format, $value, new \DateTimeZone('UTC'));
+            $errors = \DateTimeImmutable::getLastErrors();
+            $isExact = $errors === false || ($errors['warning_count'] === 0 && $errors['error_count'] === 0);
+
+            if ($date !== false && $isExact) {
+                return $date->getTimestamp();
+            }
         }
 
         return null;

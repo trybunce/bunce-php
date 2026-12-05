@@ -17,27 +17,29 @@ class BunceEvents
     }
     /**
      * @param  array{name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>}  $event
-     * @return array<string, mixed>
+     * @return array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>, company_id?: string, created_at?: ?string, updated_at?: ?string}
      */
     public function create(array $event): array
     {
-        /** @var array<string, mixed> $data */
+        /** @var array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>, company_id?: string, created_at?: ?string, updated_at?: ?string} $data */
         $data = $this->client->post('/events', $event)['data'];
 
         return $data;
     }
     /**
      * @param  array{per_page?: int, cursor?: string}  $query
+     *
+     * Each page item is an event with id, name, description, and parameters.
      */
     public function list(array $query = []): BuncePaginatedResult
     {
         return BuncePaginatedResult::fromResponse($this->client->get('/events', $query));
     }
-    /** @return array<string, mixed> */
+    /** @return array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>, company_id?: string, created_at?: ?string, updated_at?: ?string} */
     public function get(string $eventId): array
     {
         $id = BunceClient::pathSegment($eventId, 'event ID');
-        /** @var array<string, mixed> $data */
+        /** @var array{id: string, name: string, description: string, parameters: list<array{name: string, type: string, required: bool}>, company_id?: string, created_at?: ?string, updated_at?: ?string} $data */
         $data = $this->client->get('/events/' . $id)['data'];
 
         return $data;

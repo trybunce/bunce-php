@@ -14,4 +14,15 @@ class BunceMessaging
     public function __construct(protected readonly BunceClient $client)
     {
     }
+    /**
+     * @param array{subject: string, message: string, channel: string} $template
+     * @return array<string, mixed>
+     */
+    public function createTemplate(array $template): array
+    {
+        /** @var array<string, mixed> $data */
+        $data = $this->client->post('/messaging/transactional/templates', $template)['data'];
+        return $data;
+    }
+
 }

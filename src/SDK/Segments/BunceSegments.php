@@ -60,4 +60,10 @@ class BunceSegments
         $response = $this->client->post('/segments/' . $id . '/customers', ['customers' => $customers]);
         return ($response['success'] ?? false) === true;
     }
+    public function addAllCustomers(string $segmentId): bool
+    {
+        $id = BunceClient::pathSegment($segmentId, 'segment ID');
+        $response = $this->client->post('/segments/' . $id . '/all-customers');
+        return ($response['success'] ?? false) === true;
+    }
 }

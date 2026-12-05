@@ -18,6 +18,14 @@ final class BunceTest extends TestCase
         self::assertSame($bunce->V1, $bunce->V1);
     }
 
+    public function testUnknownPropertiesReturnNull(): void
+    {
+        $bunce = $this->bunce([]);
+
+        self::assertNull($bunce->__get('V2'));
+        self::assertNull($bunce->V1->__get('Nope'));
+    }
+
     public function testExposesTheSdkVersion(): void
     {
         self::assertSame('0.1.0', Bunce::VERSION);

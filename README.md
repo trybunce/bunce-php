@@ -354,6 +354,13 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
+#### create()
+
+```php
+$result = $bunce->V1->Attributes->create(['name' => 'Birthday', 'data_type' => 'timestamp']);
+```
+
+
 ### Broadcasts
 
 Send and inspect broadcasts.

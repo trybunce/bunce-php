@@ -205,6 +205,13 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
+#### getTemplate()
+
+```php
+$result = $bunce->V1->Messaging->getTemplate('template-id');
+```
+
+
 #### listTemplates()
 
 ```php

@@ -62,4 +62,17 @@ class BunceCustomers
         return ($response['success'] ?? false) === true;
     }
 
+    /**
+     * @param  list<array<string, mixed>>  $customers
+     * @return list<array<string, mixed>>
+     */
+    public function bulkUpdate(array $customers): array
+    {
+        $response = $this->client->put('/customers/bulk-update', ['customers' => $customers]);
+        /** @var list<array<string, mixed>> $data */
+        $data = $response['data'];
+
+        return $data;
+    }
+
 }

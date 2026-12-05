@@ -94,4 +94,13 @@ final class BunceCustomersTest extends TestCase
         }
     }
 
+    public function testBulkUpdateSendsTheExpectedRequest(): void
+    {
+        $bunce = $this->bunce([$this->jsonResponse(['success' => true, 'data' => [['customer_id' => '0000']]])]);
+        $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]);
+        self::assertSame('PUT', $this->lastRequest()->getMethod());
+        self::assertSame('https://api.bunce.so/v1/customers/bulk-update', (string) $this->lastRequest()->getUri());
+        self::assertSame('{"customers":[{"customer_id":"0000","first_name":"Ada"}]}', (string) $this->lastRequest()->getBody());
+    }
+
 }

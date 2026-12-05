@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\Exceptions;
+namespace Bunce\Tests\Exceptions;
 
+use Bunce\Exceptions\BunceApiException;
+use Bunce\Exceptions\BunceRateLimitException;
+use Bunce\Tests\TestCase;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
-use trybunce\Bunce\Exceptions\BunceApiException;
-use trybunce\Bunce\Exceptions\BunceRateLimitException;
-use trybunce\Bunce\Tests\TestCase;
 
 final class BunceRateLimitExceptionTest extends TestCase
 {

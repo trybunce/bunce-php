@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Segments;
+namespace Bunce\SDK\Segments;
 
-use trybunce\Bunce\SDK\BunceClient;
+use Bunce\SDK\BunceClient;
 
 /**
  * Access the Bunce segments API.

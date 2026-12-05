@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Webhooks;
+namespace Bunce\SDK\Webhooks;
 
+use Bunce\Exceptions\BunceInvalidArgumentException;
 use JsonException;
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
 
 /**
  * Parses outgoing Bunce webhook payloads.

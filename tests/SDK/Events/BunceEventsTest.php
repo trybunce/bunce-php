@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK\Events;
+namespace Bunce\Tests\SDK\Events;
 
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
-use trybunce\Bunce\Tests\TestCase;
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceInvalidArgumentException;
+use Bunce\Tests\TestCase;
 
 final class BunceEventsTest extends TestCase
 {

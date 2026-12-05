@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK\Broadcasts;
+namespace Bunce\Tests\SDK\Broadcasts;
 
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
-use trybunce\Bunce\Tests\TestCase;
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceInvalidArgumentException;
+use Bunce\Tests\TestCase;
 
 final class BunceBroadcastsTest extends TestCase
 {

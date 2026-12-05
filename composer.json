@@ -26,12 +26,12 @@
     },
     "autoload": {
         "psr-4": {
-            "trybunce\\Bunce\\": "src/"
+            "Bunce\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "trybunce\\Bunce\\Tests\\": "tests/"
+            "Bunce\\Tests\\": "tests/"
         }
     },
     "config": {

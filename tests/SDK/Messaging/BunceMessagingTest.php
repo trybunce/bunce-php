@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK\Messaging;
+namespace Bunce\Tests\SDK\Messaging;
 
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Tests\TestCase;
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceException;
+use Bunce\Tests\TestCase;
 
 final class BunceMessagingTest extends TestCase
 {
@@ -105,7 +105,7 @@ final class BunceMessagingTest extends TestCase
             try {
                 $bunce->V1->Messaging->getTemplate($id);
                 self::fail('Unsafe template ID must be rejected.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -118,7 +118,7 @@ final class BunceMessagingTest extends TestCase
             try {
                 $bunce->V1->Messaging->get($id);
                 self::fail('Unsafe message ID must be rejected.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK\Webhooks;
+namespace Bunce\Tests\SDK\Webhooks;
 
+use Bunce\Exceptions\BunceInvalidArgumentException;
+use Bunce\SDK\Webhooks\BunceWebhookEvents;
+use Bunce\SDK\Webhooks\BunceWebhooks;
 use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
-use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
-use trybunce\Bunce\SDK\Webhooks\BunceWebhooks;
 
 final class BunceWebhooksTest extends TestCase
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Exceptions;
+namespace Bunce\Exceptions;
 
 /**
  * Thrown when a method receives an argument it must not send to the API.

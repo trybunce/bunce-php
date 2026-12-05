@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Segments;
+namespace Bunce\SDK\Segments;
 
 abstract class BunceSegmentTypes
 {

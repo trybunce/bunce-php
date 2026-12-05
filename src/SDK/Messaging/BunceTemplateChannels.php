@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Messaging;
+namespace Bunce\SDK\Messaging;
 
 abstract class BunceTemplateChannels
 {

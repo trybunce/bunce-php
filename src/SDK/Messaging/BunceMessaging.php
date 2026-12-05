@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Messaging;
+namespace Bunce\SDK\Messaging;
 
-use trybunce\Bunce\SDK\BunceClient;
-use trybunce\Bunce\SDK\BuncePaginatedResult;
+use Bunce\SDK\BunceClient;
+use Bunce\SDK\BuncePaginatedResult;
 
 /**
  * Access the Bunce messaging API.

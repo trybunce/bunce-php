@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\Live;
+namespace Bunce\Tests\Live;
 
+use Bunce\Bunce;
 use PHPUnit\Framework\TestCase;
-use trybunce\Bunce\Bunce;
 
 /**
  * Base class for the live smoke tests: read-only calls against the real Bunce API.

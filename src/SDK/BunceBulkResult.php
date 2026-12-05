@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK;
+namespace Bunce\SDK;
 
 class BunceBulkResult
 {

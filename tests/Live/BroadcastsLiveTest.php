@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\Live;
+namespace Bunce\Tests\Live;
 
+use Bunce\SDK\BuncePaginatedResult;
 use PHPUnit\Framework\Attributes\Group;
-use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 #[Group('live')]
 final class BroadcastsLiveTest extends LiveTestCase

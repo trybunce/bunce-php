@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use trybunce\Bunce\Bunce;
+use Bunce\Bunce;
 
 require __DIR__ . '/../vendor/autoload.php';
 

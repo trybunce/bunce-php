@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Broadcasts;
+namespace Bunce\SDK\Broadcasts;
 
 abstract class BunceBroadcastLogStatuses
 {

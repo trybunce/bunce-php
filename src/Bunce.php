@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce;
+namespace Bunce;
 
-use trybunce\Bunce\Versions\BunceAPIV1;
+use Bunce\Versions\BunceAPIV1;
 
 /**
  * Entry point of the Bunce SDK.

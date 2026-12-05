@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK;
+namespace Bunce\Tests\SDK;
 
+use Bunce\Exceptions\BunceException;
+use Bunce\SDK\BuncePaginatedResult;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\SDK\BuncePaginatedResult;
 
 final class BuncePaginatedResultTest extends TestCase
 {

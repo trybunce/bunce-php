@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\Live;
+namespace Bunce\Tests\Live;
 
 use PHPUnit\Framework\Attributes\Group;
 

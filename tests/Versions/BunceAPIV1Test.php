@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\Versions;
+namespace Bunce\Tests\Versions;
 
-use trybunce\Bunce\SDK\Attributes\BunceAttributes;
-use trybunce\Bunce\SDK\Broadcasts\BunceBroadcasts;
-use trybunce\Bunce\SDK\Customers\BunceCustomers;
-use trybunce\Bunce\SDK\Events\BunceEvents;
-use trybunce\Bunce\SDK\Messaging\BunceMessaging;
-use trybunce\Bunce\SDK\Segments\BunceSegments;
-use trybunce\Bunce\Tests\TestCase;
+use Bunce\SDK\Attributes\BunceAttributes;
+use Bunce\SDK\Broadcasts\BunceBroadcasts;
+use Bunce\SDK\Customers\BunceCustomers;
+use Bunce\SDK\Events\BunceEvents;
+use Bunce\SDK\Messaging\BunceMessaging;
+use Bunce\SDK\Segments\BunceSegments;
+use Bunce\Tests\TestCase;
 
 final class BunceAPIV1Test extends TestCase
 {

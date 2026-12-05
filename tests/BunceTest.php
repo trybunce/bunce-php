@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests;
+namespace Bunce\Tests;
 
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceConfigurationException;
-use trybunce\Bunce\Versions\BunceAPIV1;
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceConfigurationException;
+use Bunce\Versions\BunceAPIV1;
 
 final class BunceTest extends TestCase
 {

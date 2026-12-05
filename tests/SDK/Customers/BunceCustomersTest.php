@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK\Customers;
+namespace Bunce\Tests\SDK\Customers;
 
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Tests\TestCase;
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceException;
+use Bunce\Tests\TestCase;
 
 final class BunceCustomersTest extends TestCase
 {
@@ -62,7 +62,7 @@ final class BunceCustomersTest extends TestCase
             try {
                 $bunce->V1->Customers->get($customerId);
                 self::fail('Expected an invalid customer ID exception.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -90,7 +90,7 @@ final class BunceCustomersTest extends TestCase
             try {
                 $bunce->V1->Customers->update($customerId, ['first_name' => 'Ada']);
                 self::fail('Expected an invalid customer ID exception.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -133,7 +133,7 @@ final class BunceCustomersTest extends TestCase
             try {
                 $bunce->V1->Customers->createDevices($customerId, [['device_type' => 'ios', 'device_token' => 'token']]);
                 self::fail('Expected an invalid customer ID exception.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -161,7 +161,7 @@ final class BunceCustomersTest extends TestCase
             try {
                 $bunce->V1->Customers->getDevices($customerId);
                 self::fail('Expected an invalid customer ID exception.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -189,7 +189,7 @@ final class BunceCustomersTest extends TestCase
             try {
                 $bunce->V1->Customers->updateDevice($customerId, ['current_device_token' => 'old', 'device_token' => 'new']);
                 self::fail('Expected an invalid customer ID exception.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }

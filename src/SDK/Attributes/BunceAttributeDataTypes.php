@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK\Attributes;
+namespace Bunce\SDK\Attributes;
 
 abstract class BunceAttributeDataTypes
 {

@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\SDK;
+namespace Bunce\SDK;
 
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceApiException;
+use Bunce\Exceptions\BunceAuthenticationException;
+use Bunce\Exceptions\BunceBadRequestException;
+use Bunce\Exceptions\BunceConfigurationException;
+use Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceInvalidArgumentException;
+use Bunce\Exceptions\BunceNotFoundException;
+use Bunce\Exceptions\BunceRateLimitException;
+use Bunce\Exceptions\BunceServerException;
+use Bunce\Exceptions\BunceTransportException;
+use Bunce\Exceptions\BunceValidationException;
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Exception\TransferException;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceApiException;
-use trybunce\Bunce\Exceptions\BunceAuthenticationException;
-use trybunce\Bunce\Exceptions\BunceBadRequestException;
-use trybunce\Bunce\Exceptions\BunceConfigurationException;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Exceptions\BunceInvalidArgumentException;
-use trybunce\Bunce\Exceptions\BunceNotFoundException;
-use trybunce\Bunce\Exceptions\BunceRateLimitException;
-use trybunce\Bunce\Exceptions\BunceServerException;
-use trybunce\Bunce\Exceptions\BunceTransportException;
-use trybunce\Bunce\Exceptions\BunceValidationException;
 
 class BunceClient
 {

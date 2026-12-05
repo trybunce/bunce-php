@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** @var \trybunce\Bunce\Bunce $bunce */
+/** @var \Bunce\Bunce $bunce */
 $bunce = require __DIR__ . '/../bootstrap.php';
 
 $sent = $bunce->V1->Broadcasts->sendSms([

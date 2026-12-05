@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace trybunce\Bunce\Tests\SDK\Attributes;
+namespace Bunce\Tests\SDK\Attributes;
 
-use trybunce\Bunce\Bunce;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Tests\TestCase;
+use Bunce\Bunce;
+use Bunce\Exceptions\BunceException;
+use Bunce\Tests\TestCase;
 
 final class BunceAttributesTest extends TestCase
 {
@@ -72,7 +72,7 @@ final class BunceAttributesTest extends TestCase
             try {
                 $bunce->V1->Attributes->update($id, ['name' => 'x']);
                 self::fail('Unsafe attribute ID must be rejected.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }
@@ -85,7 +85,7 @@ final class BunceAttributesTest extends TestCase
             try {
                 $bunce->V1->Attributes->delete($id);
                 self::fail('Unsafe attribute ID must be rejected.');
-            } catch (\trybunce\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
+            } catch (\Bunce\Exceptions\BunceInvalidArgumentException $exception) {
                 self::assertSame([], $this->requests());
             }
         }

@@ -62,6 +62,12 @@ final class BunceClientTest extends TestCase
         self::assertSame('https://sandbox.example.test/v1', $client->getBaseUrl());
     }
 
+    public function testStripsTrailingSlashesFromTheBaseUrl(): void
+    {
+        self::assertSame('https://x.test/v1', self::client(['baseUrl' => 'https://x.test/v1/'])->getBaseUrl());
+        self::assertSame('https://x.test/v1', self::client(['baseUrl' => 'https://x.test/v1///'])->getBaseUrl());
+    }
+
     public function testRejectsABaseUrlThatIsNotAString(): void
     {
         $this->expectException(BunceConfigurationException::class);

@@ -57,7 +57,7 @@ class BunceClient
             throw new BunceConfigurationException('The Bunce base URL must be a string.');
         }
 
-        return $baseUrl;
+        return rtrim($baseUrl, '/');
     }
 
     /**

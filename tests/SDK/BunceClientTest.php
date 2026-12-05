@@ -351,6 +351,19 @@ final class BunceClientTest extends TestCase
         self::assertSame($envelope, $client->delete('/customers/0000'));
     }
 
+    public function testReturnsAnEmptyArrayForAnEmptyResponseBody(): void
+    {
+        $client = $this->clientWith([
+            new Response(200, [], ''),
+            new Response(204),
+            new Response(200, [], " \n"),
+        ]);
+
+        self::assertSame([], $client->get('/customers/0000'));
+        self::assertSame([], $client->delete('/customers/0000'));
+        self::assertSame([], $client->get('/segments'));
+    }
+
     /**
      * @return array<string, array{array<string, mixed>, string}>
      */

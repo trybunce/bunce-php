@@ -119,7 +119,13 @@ class BunceClient
      */
     private static function decode(ResponseInterface $response): array
     {
-        return json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $body = trim((string) $response->getBody());
+
+        if ($body === '') {
+            return [];
+        }
+
+        return json_decode($body, true, 512, JSON_THROW_ON_ERROR);
     }
 
     /**

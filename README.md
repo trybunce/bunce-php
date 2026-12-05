@@ -174,6 +174,18 @@ $event = $bunce->V1->Events->get('event-id');
 print_r($event);
 ```
 
+
+#### `trigger()`
+
+```php
+$triggered = $bunce->V1->Events->trigger('event-id', [
+    'email' => 'customer@example.com',
+    'amount' => 42,
+]);
+
+var_dump($triggered);
+```
+
 ### Messaging
 
 Send transactional messages and manage templates.

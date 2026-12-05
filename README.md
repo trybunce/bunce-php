@@ -20,7 +20,7 @@
 
 ## Requirements
 
-- PHP 8.2 or 8.3
+- PHP 8.2 or later (CI tests 8.2 and 8.3)
 - `ext-json`
 - Composer
 - A Bunce secret key (`sk_live_...`)

@@ -451,6 +451,20 @@ $sent = $bunce->V1->Broadcasts->sendPushNotification([
 ]);
 ```
 
+#### sendWhatsapp()
+
+Sends a WhatsApp broadcast. `whatsapp_template_id` is required. Returns `true` when the API reports success.
+
+```php
+$sent = $bunce->V1->Broadcasts->sendWhatsapp([
+    'subject' => 'Order update',
+    'message' => 'Your order has shipped',
+    'whatsapp_template_id' => '77384334',
+    'schedule_type' => 'send-now',
+    'recipients' => ['type' => 'segment', 'segments' => ['seg-1']],
+]);
+```
+
 ### Webhooks
 
 Handle outgoing Bunce webhook events.

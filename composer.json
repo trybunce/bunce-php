@@ -18,5 +18,10 @@
         "php": "^8.2",
         "ext-json": "*",
         "guzzlehttp/guzzle": "^7.9 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "trybunce\\Bunce\\": "src/"
+        }
     }
 }

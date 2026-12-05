@@ -27,4 +27,17 @@ class BunceCustomers
         return $data;
     }
 
+    /**
+     * @param  list<array<string, mixed>>  $customers
+     * @return list<array<string, mixed>>
+     */
+    public function bulkCreate(array $customers): array
+    {
+        $response = $this->client->post('/customers/bulk', ['customers' => $customers]);
+        /** @var list<array<string, mixed>> $data */
+        $data = $response['data'];
+
+        return $data;
+    }
+
 }

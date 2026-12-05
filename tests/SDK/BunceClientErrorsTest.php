@@ -55,6 +55,10 @@ final class BunceClientErrorsTest extends TestCase
                 new Response(422, $json, '{"success":false,"message":"Validation failed","errors":{"email":["required"]}}'),
                 BunceValidationException::class,
             ],
+            '429 rate limit' => [
+                new Response(429, $json + ['Retry-After' => '30'], '{"success":false,"message":"Too many requests"}'),
+                BunceRateLimitException::class,
+            ],
         ];
     }
 

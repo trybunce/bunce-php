@@ -66,7 +66,7 @@ composer require trybunce/bunce-php
 ### Configuration
 
 ```php
-use trybunce\Bunce\Bunce;
+use Bunce\Bunce;
 
 $bunce = new Bunce([
     'authentication' => ['secretKey' => (string) getenv('BUNCE_SECRET_KEY')],
@@ -83,17 +83,17 @@ $bunce = new Bunce([
 
 ## Error handling
 
-Every exception the SDK throws extends `trybunce\Bunce\Exceptions\BunceException`. A response with an error status throws a `BunceApiException` (or a subclass chosen by the status code). A request that gets no usable response throws a `BunceTransportException`. Catch the most specific class first.
+Every exception the SDK throws extends `Bunce\Exceptions\BunceException`. A response with an error status throws a `BunceApiException` (or a subclass chosen by the status code). A request that gets no usable response throws a `BunceTransportException`. Catch the most specific class first.
 
 ```php
-use trybunce\Bunce\Exceptions\BunceApiException;
-use trybunce\Bunce\Exceptions\BunceAuthenticationException;
-use trybunce\Bunce\Exceptions\BunceException;
-use trybunce\Bunce\Exceptions\BunceNotFoundException;
-use trybunce\Bunce\Exceptions\BunceRateLimitException;
-use trybunce\Bunce\Exceptions\BunceServerException;
-use trybunce\Bunce\Exceptions\BunceTransportException;
-use trybunce\Bunce\Exceptions\BunceValidationException;
+use Bunce\Exceptions\BunceApiException;
+use Bunce\Exceptions\BunceAuthenticationException;
+use Bunce\Exceptions\BunceException;
+use Bunce\Exceptions\BunceNotFoundException;
+use Bunce\Exceptions\BunceRateLimitException;
+use Bunce\Exceptions\BunceServerException;
+use Bunce\Exceptions\BunceTransportException;
+use Bunce\Exceptions\BunceValidationException;
 
 try {
     $customer = $bunce->V1->Customers->get('0000');
@@ -271,7 +271,7 @@ var_dump($deleted);
 
 #### Event parameter types
 
-Use `BunceEventParameterTypes::TEXT`, `::NUMERIC`, or `::TIMESTAMP` from the `trybunce\Bunce\SDK\Events` namespace.
+Use `BunceEventParameterTypes::TEXT`, `::NUMERIC`, or `::TIMESTAMP` from the `Bunce\SDK\Events` namespace.
 
 ### Messaging
 
@@ -279,7 +279,7 @@ Send transactional messages and manage templates.
 
 <!-- module:messaging -->
 
-Messaging constants: `BunceTemplateChannels`, `BunceMessageChannels`, and `BuncePushProviders` in the `trybunce\Bunce\SDK\Messaging` namespace.
+Messaging constants: `BunceTemplateChannels`, `BunceMessageChannels`, and `BuncePushProviders` in the `Bunce\SDK\Messaging` namespace.
 
 #### createTemplate()
 
@@ -411,7 +411,7 @@ var_dump($removed);
 
 #### Segment types
 
-Use `BunceSegmentTypes::AUTOMATIC` or `BunceSegmentTypes::MANUAL` from the `trybunce\Bunce\SDK\Segments` namespace. Adding customer objects creates or updates the customer records.
+Use `BunceSegmentTypes::AUTOMATIC` or `BunceSegmentTypes::MANUAL` from the `Bunce\SDK\Segments` namespace. Adding customer objects creates or updates the customer records.
 
 ### Attributes
 
@@ -419,7 +419,7 @@ Manage customer attributes.
 
 <!-- module:attributes -->
 
-`BunceAttributeDataTypes` provides `TEXT`, `TIMESTAMP`, and `NUMERIC` constants in the `trybunce\Bunce\SDK\Attributes` namespace. For timestamp values, use the documented UTC form `YYYY-MM-DDTHH:MM:SSZ`; Bunce skips invalid values. Check `BunceBulkResult::errors` for rejected rows.
+`BunceAttributeDataTypes` provides `TEXT`, `TIMESTAMP`, and `NUMERIC` constants in the `Bunce\SDK\Attributes` namespace. For timestamp values, use the documented UTC form `YYYY-MM-DDTHH:MM:SSZ`; Bunce skips invalid values. Check `BunceBulkResult::errors` for rejected rows.
 
 #### create()
 
@@ -580,9 +580,9 @@ Use these constants instead of string literals.
 | `BunceBroadcastLogStatuses` | `SENT`, `DELIVERED`, `OPENED`, `CLICKED`, `BOUNCED`, `FAILED`, `COMPLAINED`, `UNSUBSCRIBED` |
 
 ```php
-use trybunce\Bunce\SDK\Broadcasts\BunceBroadcastLogStatuses;
-use trybunce\Bunce\SDK\Broadcasts\BunceRecipientTypes;
-use trybunce\Bunce\SDK\Broadcasts\BunceScheduleTypes;
+use Bunce\SDK\Broadcasts\BunceBroadcastLogStatuses;
+use Bunce\SDK\Broadcasts\BunceRecipientTypes;
+use Bunce\SDK\Broadcasts\BunceScheduleTypes;
 
 $bunce->V1->Broadcasts->sendWhatsapp([
     'subject' => 'Order update',
@@ -606,8 +606,8 @@ Handle outgoing Bunce webhook events.
 Turn the raw request body of an incoming webhook into an array. `BunceWebhooks` is a static helper, not a `V1` resource. It needs no secret key and sends no request.
 
 ```php
-use trybunce\Bunce\SDK\Webhooks\BunceWebhookEvents;
-use trybunce\Bunce\SDK\Webhooks\BunceWebhooks;
+use Bunce\SDK\Webhooks\BunceWebhookEvents;
+use Bunce\SDK\Webhooks\BunceWebhooks;
 
 $event = BunceWebhooks::parse((string) file_get_contents('php://input'));
 
@@ -666,7 +666,7 @@ if ($result->hasErrors()) {
 
 ### Exception classes
 
-All classes live in `trybunce\Bunce\Exceptions`.
+All classes live in `Bunce\Exceptions`.
 
 | Class | Status | Thrown when | Extra methods |
 | --- | --- | --- | --- |

@@ -15,25 +15,25 @@ class BunceBroadcasts
     public function __construct(protected readonly BunceClient $client)
     {
     }
-    /** @param array<string, mixed> $broadcast */
+    /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, ...} $broadcast */
     public function sendEmail(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/email', $broadcast);
         return ($response['success'] ?? false) === true;
     }
-    /** @param array<string, mixed> $broadcast */
+    /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, track_links: bool, include_unsubscribe_link: bool, ...} $broadcast */
     public function sendSms(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/sms', $broadcast);
         return ($response['success'] ?? false) === true;
     }
-    /** @param array<string, mixed> $broadcast */
+    /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, ...} $broadcast */
     public function sendPushNotification(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/push-notification', $broadcast);
         return ($response['success'] ?? false) === true;
     }
-    /** @param array<string, mixed> $broadcast */
+    /** @param array{subject: string, message: string, schedule_type: string, all_customers?: bool, recipients?: array{type: string, customers?: list<array<string, mixed>>, segments?: list<string>, ...}, schedule_date?: array{schedule_date: string, timezone: string, ...}, whatsapp_template_id: string, ...} $broadcast */
     public function sendWhatsapp(array $broadcast): bool
     {
         $response = $this->client->post('/broadcast/send/whatsapp', $broadcast);

@@ -99,6 +99,14 @@ Update one customer.
 $result = $bunce->V1->Customers->update('0000', ['first_name' => 'Ada']);
 ```
 
+#### bulkUpdate()
+
+Update multiple customers.
+
+```php
+$result = $bunce->V1->Customers->bulkUpdate([['customer_id' => '0000', 'first_name' => 'Ada']]);
+```
+
 ### Events
 
 Create and trigger events.

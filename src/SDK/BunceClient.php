@@ -57,6 +57,10 @@ class BunceClient
             throw new BunceInvalidArgumentException(sprintf('The %s must not be a dot segment.', $label));
         }
 
+        if (str_contains($value, '/')) {
+            throw new BunceInvalidArgumentException(sprintf('The %s must not contain a slash.', $label));
+        }
+
         return rawurlencode($value);
     }
 

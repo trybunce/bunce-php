@@ -424,6 +424,12 @@ final class BunceClientTest extends TestCase
         }
     }
 
+    public function testRejectsPathSegmentsContainingSlash(): void
+    {
+        $this->expectException(BunceInvalidArgumentException::class);
+        BunceClient::pathSegment('a/b', 'customer ID');
+    }
+
     public function testRejectsJsonResponsesThatAreNotObjects(): void
     {
         foreach (['true', '"ok"', '[]', 'null'] as $body) {

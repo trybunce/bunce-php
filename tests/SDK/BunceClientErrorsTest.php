@@ -68,6 +68,10 @@ final class BunceClientErrorsTest extends TestCase
                 new Response(502, ['Content-Type' => 'text/html'], '<html><body>502 Bad Gateway</body></html>'),
                 BunceServerException::class,
             ],
+            '503 empty body' => [
+                new Response(503),
+                BunceServerException::class,
+            ],
         ];
     }
 

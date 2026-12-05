@@ -288,6 +288,15 @@ $segment = $bunce->V1->Segments->create([
 print_r($segment);
 ```
 
+
+#### `list()`
+
+```php
+$segments = $bunce->V1->Segments->list(['page' => 1, 'per_page' => 20]);
+
+print_r($segments);
+```
+
 ### Attributes
 
 Manage customer attributes.

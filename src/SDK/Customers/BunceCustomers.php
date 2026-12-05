@@ -15,6 +15,9 @@ class BunceCustomers
     {
     }
     /**
+     * Requires first_name, last_name, phone_no, and at least one of customer_id or email.
+     * The returned customer includes customer_id, first_name, last_name, email and phone_no.
+     *
      * @param  array{customer_id?: ?string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}  $customer
      * @return array<string, mixed>
      */
@@ -28,6 +31,9 @@ class BunceCustomers
     }
 
     /**
+     * Each customer requires first_name, last_name, phone_no, and a customer_id or email.
+     * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
+     *
      * @param  list<array{customer_id?: ?string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
      * @return list<array<string, mixed>>
      */
@@ -41,6 +47,8 @@ class BunceCustomers
     }
 
     /**
+     * Returns customer fields such as customer_id, first_name, last_name, email and phone_no.
+     *
      * @return array<string, mixed>
      */
     public function get(string $customerId): array
@@ -63,6 +71,8 @@ class BunceCustomers
     }
 
     /**
+     * Each returned customer includes customer_id, first_name, last_name, email and phone_no.
+     *
      * @param  list<array{customer_id: string, email?: ?string, first_name?: string, last_name?: string, phone_no?: string, devices?: list<array{device_type: string, device_token: string}>|null}>  $customers
      * @return list<array<string, mixed>>
      */
@@ -76,6 +86,8 @@ class BunceCustomers
     }
 
     /**
+     * Each returned device includes device_id, device_type, token and created_at.
+     *
      * @param  list<array{device_type: string, device_token: string}>  $devices
      * @return list<array<string, mixed>>
      */
@@ -89,6 +101,8 @@ class BunceCustomers
     }
 
     /**
+     * Each returned device includes device_id, device_type, token and created_at.
+     *
      * @return list<array<string, mixed>>
      */
     public function getDevices(string $customerId): array
@@ -101,6 +115,8 @@ class BunceCustomers
     }
 
     /**
+     * Returns a device with device_id, device_type, token and created_at.
+     *
      * @param  array{current_device_token: string, device_type?: ?string, device_token?: ?string}  $device
      * @return array<string, mixed>
      */
@@ -114,6 +130,8 @@ class BunceCustomers
     }
 
     /**
+     * Each page item is a customer with fields such as customer_id, first_name, last_name, email and phone_no.
+     *
      * @param  array{per_page?: int, cursor?: string, customer_ids?: string|list<string>, emails?: string|list<string>}  $query
      */
     public function list(array $query = []): \trybunce\Bunce\SDK\BuncePaginatedResult

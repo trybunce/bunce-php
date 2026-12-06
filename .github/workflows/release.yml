@@ -33,7 +33,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
@@ -79,7 +79,7 @@ jobs:
       VERSION: ${{ github.event.inputs.version }}
       VERIFIED_SHA: ${{ needs.verify.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.verify.outputs.sha }}
           fetch-depth: 0
